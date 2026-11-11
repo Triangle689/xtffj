@@ -1,0 +1,10 @@
+{
+  "name": "olefin-metathesis-site",
+  "private": true,
+  "type": "module",
+  "description": "烯烃复分解学术展示站（Cloudflare Pages + Pages Functions）",
+  "scripts": {
+    "dev": "wrangler pages dev",
+    "deploy": "wrangler pages deploy"
+  }
+}

@@ -85,6 +85,7 @@ def main():
     # ---------- 数据 + 取图映射 + fetch 垫片 + 三段 JS
     inline = [
         "<script>",
+        "window.__OFFLINE__ = true;",
         # 不重复存 base64：灯箱直接从页面里已有的 <img data-img> 取同一份 data URI
         "window.__imgFor = function (file) {",
         "  var el = document.querySelector('[data-img=\"' + file + '\"]');",
@@ -144,4 +145,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 

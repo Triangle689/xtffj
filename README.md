@@ -27,21 +27,32 @@
 ## AI 问答
 
 - 抽屉式面板，右下角「AI 问答」或标题栏按钮打开；
-- **只依据站内 81 个文本片段作答**：先本地 BM25 检索，检索不到实词重叠就**不调用模型**，直接说「站内暂无相关内容」；
+- **只依据站内 81 个文本片段作答**：检索不到实词重叠就**不调用模型**，直接说「站内暂无相关内容」；
 - 命中后**先跳转**到最相关章节，再流式输出回答，每个论断带 `[来源 N]`，可点击回跳；
-- 问题与回答存在浏览器本地（localStorage），可回看、单条删除、导出 JSON；
-- 需要自备 DeepSeek API Key（存在本机，不进仓库）。
+- 问题与回答存在浏览器本地（localStorage），可回看、单条删除、导出 JSON。
 
-设计与实现细节见 **[docs/AI问答方案.md](docs/AI问答方案.md)**。
+**两种运行模式**
+
+| 模式 | Key 在哪 | 检索在哪 | 适用 |
+|---|---|---|---|
+| `proxy`（默认） | **Cloudflare Secret**，浏览器拿不到 | 服务端 Function | 公网部署 |
+| `direct` | 浏览器 localStorage，用户自填 | 浏览器本地 | 离线单文件版 |
+
+公网部署后走 `POST /api/ask`，服务端负责检索、命中门控、拼上下文、调 DeepSeek。
+部署步骤见 **[docs/Cloudflare部署.md](docs/Cloudflare部署.md)**，设计说明见
+**[docs/AI问答方案.md](docs/AI问答方案.md)**。
 
 ---
 
 ## 本地预览
 
 ```bash
-# 任意静态服务器都行，必须在 http:// 下打开（页面会 fetch 数据文件）
+# 纯静态预览（AI 会提示没有代理）
 cd site && python -m http.server 4321
-# 浏览器打开 http://127.0.0.1:4321/
+
+# 带函数的完整预览（推荐）：真实 handler + 打桩的 DeepSeek，不需要 Key
+node _tools/mock_cf.mjs 4400
+# 浏览器打开 http://127.0.0.1:4400/
 ```
 
 > 直接双击 `site/index.html` 会被浏览器的 `file://` 策略拦住 `fetch`，页面会给出提示。
@@ -51,14 +62,22 @@ cd site && python -m http.server 4321
 ```bash
 python _tools/build_site_data.py   # site/data/site.json + rag-index.json，并拷贝 23 张图
 python _tools/build_site.py        # 渲染 site/index.html
+python _tools/build_single.py      # 单文件离线版 烯烃复分解.html
 ```
 
 依赖：`python`（含 `openpyxl`、`Pillow`）；数据源为 `_tools/build_index.py`（图元数据）与
 `_tools/build_lit_xlsx.py`（45 篇文献）。
 
-## 部署到 GitHub Pages
+## 部署
 
-仓库已带工作流 `.github/workflows/pages.yml`，推上去后：
+**Cloudflare Pages（推荐，含 AI 代理）** → [docs/Cloudflare部署.md](docs/Cloudflare部署.md)
+
+```powershell
+npx wrangler@latest pages deploy            # 静态 = site/，函数 = functions/
+npx wrangler@latest pages secret put DEEPSEEK_API_KEY
+```
+
+**GitHub Pages（仅静态，AI 需切到直连模式）**：
 
 1. 推到 `main`；
 2. 仓库 **Settings → Pages → Build and deployment → Source** 选 **GitHub Actions**；

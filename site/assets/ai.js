@@ -1,7 +1,9 @@
 ﻿/* ===========================================================================
-   ai.js — 抽屉式 AI 问答（严格基于站内内容）
-   流程：问题 → 本地 BM25 检索 → 命中门控 → 拼装站内片段 → DeepSeek 流式回答
-        → 标注 [来源 n] → 自动跳转到最相关章节 → 问答写入 localStorage
+   ai.js — 抽屉式 AI 问答
+   两种模式：
+     proxy  默认。POST /api/ask {q}，检索、门控、拼上下文、调模型全在服务端；
+            Key 存在 Cloudflare 的加密变量里，浏览器永远拿不到。
+     direct 离线兜底。浏览器本地 BM25 检索 + 用户自备 Key 直连 DeepSeek。
    =========================================================================== */
 (function () {
   "use strict";
@@ -9,30 +11,34 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
-  var LS_SET = "om.ai.settings.v1";
+  var LS_SET = "om.ai.settings.v2";
   var LS_HIS = "om.ai.history.v1";
   var MAX_HISTORY = 120;
   var TOP_K = 5;
 
+  var OFFLINE = (typeof window !== "undefined" && window.__OFFLINE__ === true);
+
   var DEFAULT_SETTINGS = {
+    mode: OFFLINE ? "direct" : "proxy",
+    proxyUrl: "/api/ask",
     apiKey: "",
     model: "deepseek-chat",
-    endpoint: "https://api.deepseek.com/chat/completions",
+    directUrl: "https://api.deepseek.com/chat/completions",
     autoJump: true
   };
 
   var settings = loadSettings();
   var history = loadHistory();
-  var ragIndex = null;      // { chunks, idx }
+  var ragIndex = null;
   var busy = false;
   var lastSources = [];
+  var modeNote = "";
 
   /* ---------------------------------------------------------------- 存储 */
   function loadSettings() {
-    try {
-      var s = JSON.parse(localStorage.getItem(LS_SET) || "{}");
-      return Object.assign({}, DEFAULT_SETTINGS, s);
-    } catch (e) { return Object.assign({}, DEFAULT_SETTINGS); }
+    var s = {};
+    try { s = JSON.parse(localStorage.getItem(LS_SET) || "null") || {}; } catch (e) { s = {}; }
+    return Object.assign({}, DEFAULT_SETTINGS, s);
   }
   function saveSettings() {
     try { localStorage.setItem(LS_SET, JSON.stringify(settings)); } catch (e) {}
@@ -47,12 +53,10 @@
     try {
       if (history.length > MAX_HISTORY) history = history.slice(0, MAX_HISTORY);
       localStorage.setItem(LS_HIS, JSON.stringify(history));
-    } catch (e) {
-      console.warn("[ai] 历史写入失败（可能超出配额）", e);
-    }
+    } catch (e) { console.warn("[ai] 历史写入失败", e); }
   }
 
-  /* ---------------------------------------------------------------- 检索 */
+  /* ---------------------------------------------------------------- 直连模式的本地检索 */
   function loadRag() {
     if (ragIndex) return Promise.resolve(ragIndex);
     return fetch("data/rag-index.json", { cache: "force-cache" })
@@ -62,10 +66,8 @@
         return ragIndex;
       });
   }
-
-  function retrieve(q) {
+  function retrieveLocal(q) {
     var res = Search.search(ragIndex.idx, q, TOP_K);
-    // 只保留相对前几名不至于太弱的，避免噪声
     if (res.length > 1) {
       var cut = res[0].score * 0.18;
       res = res.filter(function (r, i) { return i === 0 || r.score >= cut; });
@@ -73,41 +75,8 @@
     return res;
   }
 
-  /* ---------------------------------------------------------------- 提示词 */
-  var SYSTEM_PROMPT = [
-    "你是「烯烃复分解」学术展示站的站内问答助手。读者正在浏览这座网站。",
-    "",
-    "【硬性规则 · 违反即视为回答失败】",
-    "1. 只能依据用户消息里 <站内资料> 提供的内容作答。",
-    "   禁止使用你自身训练得到的知识、常识补全、推理外推，或任何联网/外部信息。",
-    "2. 如果 <站内资料> 不足以回答问题，只回复：「站内暂无相关内容。」",
-    "   可以在后面用一句话建议 1–2 个站内可尝试的关键词。不要用外部知识勉强作答，不要猜测。",
-    "3. 每个论断后必须用 [来源 N] 标注依据的片段编号（N 为资料中的编号）。",
-    "   没有资料支撑的句子一律不要写。",
-    "4. 不得编造或改写文献作者、年份、卷期页码、DOI、产率、温度等任何数字。",
-    "   资料里没有的数字，一个都不要出现在回答里。",
-    "5. 用简体中文。先给 1–2 句结论，再给 2–4 条依据。总长不超过 220 字。",
-    "6. 不要出现「根据资料」「上下文」「作为 AI」「我无法」这类话术，直接陈述站内内容。",
-    "7. 若问题与本站主题（烯烃复分解及其文献）无关，直接回复「站内暂无相关内容。」"
-  ].join("\n");
-
-  function buildMessages(question, hits) {
-    var blocks = hits.map(function (h, i) {
-      var c = h.doc;
-      return "[来源 " + (i + 1) + "] " + c.title + "（锚点：" + c.anchor + "）\n" + c.text;
-    }).join("\n\n");
-    var user = "<站内资料>\n" + blocks + "\n</站内资料>\n\n问题：" + question;
-    return [
-      { role: "system", content: SYSTEM_PROMPT },
-      { role: "user", content: user }
-    ];
-  }
-
   /* ---------------------------------------------------------------- 渲染 */
-  var NO_HIT = { text: "站内暂无相关内容。" };
-
   function renderRich(text) {
-    // 转义 → **加粗** → [来源 n] 变成可点击 chip → 换行
     var s = esc(text);
     s = s.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
     s = s.replace(/\[来源\s*(\d+)\]/g, function (m, n) {
@@ -115,16 +84,14 @@
     });
     s = s.split(/\n{2,}/).map(function (p) {
       p = p.trim();
-      if (!p) return "";
-      return "<p>" + p.replace(/\n/g, "<br>") + "</p>";
+      return p ? "<p>" + p.replace(/\n/g, "<br>") + "</p>" : "";
     }).join("");
     return s;
   }
 
-  function addMsg(role, html, opts) {
+  function addMsg(role, html) {
     var wrap = document.createElement("div");
     wrap.className = "msg " + role;
-    if (opts && opts.id) wrap.id = opts.id;
     wrap.innerHTML = '<div class="who">' + (role === "user" ? "你" : "站内助手") + "</div>"
       + '<div class="bubble">' + html + "</div>";
     $("#aiBody").appendChild(wrap);
@@ -137,20 +104,33 @@
     el.scrollTop = el.scrollHeight;
   }
 
-  function sourcesHtml(hits) {
-    return '<div class="sources">' + hits.map(function (h, i) {
-      var c = h.doc;
-      return '<button class="source-btn" type="button" data-anchor="' + c.anchor + '" title="'
-        + esc(c.title) + '">' + (i + 1) + " · " + esc(c.title.length > 26 ? c.title.slice(0, 26) + "…" : c.title)
-        + "</button>";
+  function sourcesHtml(list) {
+    return '<div class="sources">' + list.map(function (s, i) {
+      var t = s.title || "";
+      return '<button class="source-btn" type="button" data-anchor="' + s.anchor + '" title="'
+        + esc(t) + '">' + (i + 1) + " · " + esc(t.length > 26 ? t.slice(0, 26) + "…" : t) + "</button>";
     }).join("") + "</div>";
+  }
+
+  function noHitHtml(sugs) {
+    var near = (sugs || []).slice(0, 3).map(function (s) {
+      return '<button class="source-btn" type="button" data-anchor="' + s.anchor + '">'
+        + esc(s.title) + "</button>";
+    }).join("");
+    return '<div class="miss"><b>站内暂无相关内容。</b><br>'
+      + "这个问题在站内资料里找不到足够依据，所以没有调用模型（避免它用外部知识作答）。"
+      + (near ? "<br><br>可能相关：" + near : "") + "</div>";
   }
 
   function renderIntro() {
     var body = $("#aiBody");
+    var how = settings.mode === "direct"
+      ? "当前是<b>浏览器直连</b>模式：用你本机的 Key。"
+      : "当前是<b>站内代理</b>模式：Key 存在 Cloudflare 服务端，浏览器不持有。";
     body.innerHTML = ""
       + '<div class="qa-intro">'
       + "<p>这个助手只读站内内容：45 篇文献、23 张原文图、5 个研究阶段与缺口分析。<b>不会联网，也不会使用模型自己的知识。</b></p>"
+      + "<p>" + how + "</p>"
       + '<div class="rule">回答里如果出现 <b>[来源 n]</b>，点击它会跳转到对应章节；'
       + "站内没有的问题，它会直接说「站内暂无相关内容」，而不是编一个答案。</div>"
       + '<div class="sugg">'
@@ -162,12 +142,9 @@
           return '<button type="button" data-ask="' + esc(q) + '">' + esc(q) + "</button>";
         }).join("")
       + "</div></div>";
-    var cfgMissing = !settings.apiKey;
-    if (cfgMissing) {
+    if (modeNote) {
       body.insertAdjacentHTML("beforeend",
-        '<div class="msg bot" style="margin-top:16px"><div class="bubble">'
-        + '还没有配置 DeepSeek API Key。点右上角 <b>⚙</b> 填入即可（只保存在本机浏览器，不会上传到别处）。'
-        + "</div></div>");
+        '<div class="msg bot" style="margin-top:14px"><div class="bubble">' + modeNote + "</div></div>");
     }
   }
 
@@ -180,11 +157,11 @@
     var html = '<div class="qa-intro"><p>共 ' + history.length + " 条记录（仅存本机）。点任一条回看并跳转。</p></div>";
     html += history.map(function (h) {
       var t = new Date(h.ts);
-      var time = (t.getMonth() + 1) + "/" + t.getDate() + " " + String(t.getHours()).padStart(2, "0")
-        + ":" + String(t.getMinutes()).padStart(2, "0");
+      var tm = (t.getMonth() + 1) + "/" + t.getDate() + " "
+        + String(t.getHours()).padStart(2, "0") + ":" + String(t.getMinutes()).padStart(2, "0");
       return '<div class="hist-item" data-hid="' + h.id + '">'
         + '<span class="q" title="' + esc(h.q) + '">' + esc(h.q) + "</span>"
-        + "<time>" + time + "</time>"
+        + "<time>" + tm + "</time>"
         + '<button class="del" type="button" data-del="' + h.id + '" aria-label="删除">✕</button>'
         + "</div>";
     }).join("");
@@ -198,20 +175,26 @@
     var body = $("#aiBody");
     body.innerHTML = ""
       + '<div class="settings">'
-      + '<p style="margin-top:0">AI 问答需要你自己的 DeepSeek API Key。Key 只写进本机 localStorage，'
-      + "请求直接发往 DeepSeek，本站没有后端。</p>"
-      + '<label for="setKey">DeepSeek API Key</label>'
+      + '<label for="setMode">运行模式</label>'
+      + '<select id="setMode">'
+      + '<option value="proxy">站内代理（Key 在 Cloudflare，推荐）</option>'
+      + '<option value="direct">浏览器直连（用本机 Key，离线用）</option>'
+      + "</select>"
+      + '<div class="hint">代理模式下浏览器不接触 Key；检索与作答约束都在服务端执行。</div>'
+      + '<label for="setProxy">代理地址</label>'
+      + '<input id="setProxy" value="' + esc(settings.proxyUrl) + '">'
+      + '<div class="hint">同源部署时保持 /api/ask。若代理在别处，填完整 URL。</div>'
+      + '<div id="directBox">'
+      + '<label for="setKey">DeepSeek API Key（仅直连模式用）</label>'
       + '<input id="setKey" type="password" placeholder="sk-..." value="' + esc(settings.apiKey) + '" autocomplete="off">'
-      + '<div class="hint">在 <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener">platform.deepseek.com</a> 创建。'
-      + "填入后可点「测试连接」验证。</div>"
       + '<label for="setModel">模型</label>'
       + '<select id="setModel">'
-      + '<option value="deepseek-chat">deepseek-chat（快，够用）</option>'
-      + '<option value="deepseek-reasoner">deepseek-reasoner（慢，推理更强）</option>'
+      + '<option value="deepseek-chat">deepseek-chat</option>'
+      + '<option value="deepseek-reasoner">deepseek-reasoner</option>'
       + "</select>"
-      + '<label for="setEp">接口地址</label>'
-      + '<input id="setEp" value="' + esc(settings.endpoint) + '">'
-      + '<div class="hint">默认直连官方接口（已验证支持浏览器跨域）。若改用自建代理，填代理的完整 URL。</div>'
+      + '<label for="setDirect">直连接口</label>'
+      + '<input id="setDirect" value="' + esc(settings.directUrl) + '">'
+      + "</div>"
       + '<label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:16px">'
       + '<input type="checkbox" id="setJump" style="width:auto;height:auto"'
       + (settings.autoJump ? " checked" : "") + "> 回答时自动跳转到最相关章节</label>"
@@ -222,29 +205,111 @@
       + "</div>"
       + '<div class="hint" id="cfgMsg" style="margin-top:10px"></div>'
       + "</div>";
+
+    $("#setMode").value = settings.mode;
     $("#setModel").value = settings.model;
+    syncMode();
+    $("#setMode").addEventListener("change", syncMode);
+
+    function syncMode() {
+      var direct = $("#setMode").value === "direct";
+      $("#directBox").style.display = direct ? "" : "none";
+    }
   }
 
-  /* ---------------------------------------------------------------- 请求 */
+  /* ---------------------------------------------------------------- 代理模式 */
+  function askProxy(q, bubble) {
+    return fetch(settings.proxyUrl, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ q: q })
+    }).then(function (res) {
+      var ct = res.headers.get("content-type") || "";
+      // 没有 Functions 的静态托管：404 / 405 / 501，或直接回了 HTML
+      if (res.status === 404 || res.status === 405 || res.status === 501
+          || (ct.indexOf("text/html") >= 0 && res.status !== 200)) {
+        var e = new Error("NO_PROXY");
+        e.code = "NO_PROXY";
+        throw e;
+      }
+      if (ct.indexOf("application/json") >= 0) {
+        return res.json().then(function (j) {
+          if (j && j.ok === false && j.reason) {
+            bubble.innerHTML = noHitHtml(j.suggestions);
+            pushHistory(q, "站内暂无相关内容。", []);
+            return;
+          }
+          throw new Error((j && j.message) ? j.message : ("代理返回 " + res.status));
+        });
+      }
+      if (ct.indexOf("text/event-stream") < 0) {
+        throw new Error("代理返回了意外的内容类型：" + ct);
+      }
+      return readSSE(res, q, bubble);
+    });
+  }
+
+  function readSSE(res, q, bubble) {
+    var reader = res.body.getReader();
+    var dec = new TextDecoder("utf-8");
+    var buf = "";
+    var acc = "";
+    var sources = [];
+
+    function handle(line) {
+      var t = line.trim();
+      if (!t || t.indexOf("event:") === 0) return;
+      if (t.indexOf("data:") !== 0) return;
+      var p = t.slice(5).trim();
+      if (p === "[DONE]") return;
+      var j;
+      try { j = JSON.parse(p); } catch (e) { return; }
+      if (j && j.sources) {
+        sources = j.sources;
+        lastSources = sources;
+        if (settings.autoJump && sources[0]) window.Jump(sources[0].anchor, { quiet: true });
+        return;
+      }
+      if (j && j.delta) {
+        acc += j.delta;
+        bubble.innerHTML = renderRich(acc) + (sources.length ? sourcesHtml(sources) : "");
+        scrollBottom();
+        return;
+      }
+      if (j && j.error) {
+        bubble.innerHTML = '<div class="miss">模型流中断：' + esc(j.error) + "</div>";
+      }
+    }
+
+    function pump() {
+      return reader.read().then(function (r) {
+        if (r.done) {
+          if (!acc) bubble.innerHTML = '<div class="miss">代理没有返回内容。</div>';
+          pushHistory(q, acc, sources);
+          return;
+        }
+        buf += dec.decode(r.value, { stream: true });
+        var lines = buf.split("\n");
+        buf = lines.pop() || "";
+        lines.forEach(handle);
+        return pump();
+      });
+    }
+    return pump();
+  }
+
+  /* ---------------------------------------------------------------- 直连模式 */
   function askModel(messages, onDelta) {
     var key = settings.apiKey.trim();
     if (!key) return Promise.reject(new Error("NO_KEY"));
 
-    var body = {
-      model: settings.model,
-      messages: messages,
-      temperature: 0.1,
-      stream: true,
-      max_tokens: 700
-    };
-
-    return fetch(settings.endpoint, {
+    return fetch(settings.directUrl, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": "Bearer " + key
-      },
-      body: JSON.stringify(body)
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + key },
+      body: JSON.stringify({
+        model: settings.model, messages: messages,
+        temperature: 0.1, stream: true, max_tokens: 700
+      })
     }).then(function (res) {
       if (!res.ok) {
         return res.text().then(function (t) {
@@ -253,36 +318,26 @@
           throw err;
         });
       }
-      if (!res.body || !res.body.getReader) {
-        // 不支持流式的环境：退回整体解析
-        return res.json().then(function (j) {
-          var txt = j.choices && j.choices[0] && j.choices[0].message.content || "";
-          onDelta(txt, true);
-          return txt;
-        });
-      }
       var reader = res.body.getReader();
-      var decoder = new TextDecoder("utf-8");
+      var dec = new TextDecoder("utf-8");
       var buf = "";
       var full = "";
-
       function pump() {
         return reader.read().then(function (r) {
           if (r.done) { onDelta("", true); return full; }
-          buf += decoder.decode(r.value, { stream: true });
+          buf += dec.decode(r.value, { stream: true });
           var lines = buf.split("\n");
           buf = lines.pop();
           lines.forEach(function (line) {
             line = line.trim();
             if (!line || line.indexOf("data:") !== 0) return;
-            var payload = line.slice(5).trim();
-            if (payload === "[DONE]") return;
+            var p = line.slice(5).trim();
+            if (p === "[DONE]") return;
             try {
-              var j = JSON.parse(payload);
+              var j = JSON.parse(p);
               var d = j.choices && j.choices[0] && j.choices[0].delta;
-              var piece = d && d.content;
-              if (piece) { full += piece; onDelta(piece, false); }
-            } catch (e) { /* 忽略不完整行 */ }
+              if (d && d.content) { full += d.content; onDelta(d.content, false); }
+            } catch (e) {}
           });
           return pump();
         });
@@ -291,30 +346,78 @@
     });
   }
 
+  var SYSTEM_PROMPT = [
+    "你是「烯烃复分解」学术展示站的站内问答助手。读者正在浏览这座网站。",
+    "",
+    "【硬性规则 · 违反即视为回答失败】",
+    "1. 只能依据用户消息里 <站内资料> 提供的内容作答。",
+    "   禁止使用你自身训练得到的知识、常识补全、推理外推，或任何联网/外部信息。",
+    "2. 如果 <站内资料> 不足以回答问题，只回复：「站内暂无相关内容。」",
+    "   可以在后面用一句话建议 1–2 个站内可尝试的关键词。不要用外部知识勉强作答，不要猜测。",
+    "3. 每个论断后必须用 [来源 N] 标注依据的片段编号（N 为资料中的编号）。",
+    "   没有资料支撑的句子一律不要写。",
+    "4. 不得编造或改写文献作者、年份、卷期页码、DOI、产率、温度等任何数字。",
+    "   资料里没有的数字，一个都不要出现。",
+    "5. 用简体中文。先给 1–2 句结论，再给 2–4 条依据。总长不超过 220 字。",
+    "6. 不要出现「根据资料」「上下文」「作为 AI」「我无法」这类话术，直接陈述站内内容。",
+    "7. 若问题与本站主题（烯烃复分解及其文献）无关，直接回复「站内暂无相关内容。」"
+  ].join("\n");
+
+  function buildMessages(question, hits) {
+    var blocks = hits.map(function (h, i) {
+      return "[来源 " + (i + 1) + "] " + h.doc.title + "（锚点：" + h.doc.anchor + "）\n" + h.doc.text;
+    }).join("\n\n");
+    return [
+      { role: "system", content: SYSTEM_PROMPT },
+      { role: "user", content: "<站内资料>\n" + blocks + "\n</站内资料>\n\n问题：" + question }
+    ];
+  }
+
   function describeError(err) {
     if (err.message === "NO_KEY") {
-      return "还没有填 API Key。点右上角 <b>⚙</b> 填入 DeepSeek 的 Key 后再问。";
+      return "直连模式还没填 Key。点右上角 <b>⚙</b> 填入，或把模式切回「站内代理」。";
     }
-    if (err.status === 401) return "API Key 无效或已过期（401）。请到 ⚙ 里重新填写。";
-    if (err.status === 402) return "DeepSeek 账户余额不足（402）。";
-    if (err.status === 429) return "请求太频繁或额度用尽（429），稍后再试。";
-    if (err.status === 400) return "请求被拒绝（400）：" + esc(err.message.slice(0, 160));
+    if (err.status === 401) return "API Key 无效或已过期（401）。";
+    if (err.status === 402) return "账户余额不足（402）。";
+    if (err.status === 429) return "请求太频繁或额度用尽（429）。";
     if (/Failed to fetch|NetworkError|Load failed/i.test(err.message)) {
-      return "网络请求失败。可能是接口地址被墙/被拦截，或用了不支持跨域的自建代理。"
-        + "可在 ⚙ 里换接口地址后重试。";
+      return "网络请求失败：可能是网络限制或不支持跨域的代理地址。";
     }
-    return "请求出错：" + esc(err.message.slice(0, 200));
+    return esc(err.message.slice(0, 220));
+  }
+
+  function askDirect(q, bubble) {
+    return loadRag().then(function () {
+      var hits = retrieveLocal(q);
+      var g = Search.gate(hits);
+      if (!g.ok) {
+        bubble.innerHTML = noHitHtml(hits.slice(0, 3).map(function (h) {
+          return { anchor: h.doc.anchor, title: h.doc.title };
+        }));
+        pushHistory(q, "站内暂无相关内容。", []);
+        return;
+      }
+      lastSources = hits.map(function (h) {
+        return { anchor: h.doc.anchor, title: h.doc.title, kind: h.doc.kind };
+      });
+      if (settings.autoJump) window.Jump(hits[0].doc.anchor, { quiet: true });
+
+      var acc = "";
+      bubble.innerHTML = "";
+      return askModel(buildMessages(q, hits), function (piece, done) {
+        acc += piece;
+        bubble.innerHTML = renderRich(acc) + (done ? sourcesHtml(lastSources) : "");
+        scrollBottom();
+        if (done) pushHistory(q, acc, lastSources);
+      });
+    });
   }
 
   /* ---------------------------------------------------------------- 提问主流程 */
   function ask(q) {
-    if (busy) return;
+    if (busy) return Promise.resolve();
     q = String(q || "").trim();
-    if (!q) return;
-    if (!settings.apiKey.trim()) {
-      addMsg("bot", '<div class="miss">还没有填 API Key。点右上角 <b>⚙</b> 填入 DeepSeek 的 Key 后再问。</div>');
-      return;
-    }
+    if (!q) return Promise.resolve();
 
     busy = true;
     $("#aiSend").disabled = true;
@@ -325,50 +428,28 @@
     var bot = addMsg("bot", '<span class="typing"><i></i><i></i><i></i></span>');
     var bubble = $(".bubble", bot);
 
-    loadRag().then(function () {
-      var hits = retrieve(q);
-      var g = Search.gate(hits);
+    var run = settings.mode === "direct"
+      ? askDirect(q, bubble).catch(function (err) {
+          bubble.innerHTML = '<div class="miss">' + describeError(err) + "</div>";
+        })
+      : askProxy(q, bubble).catch(function (err) {
+          if (err.code === "NO_PROXY" || err.message === "NO_PROXY") {
+            modeNote = "没有检测到站内代理 /api/ask。在 ⚙ 里切到「浏览器直连」并填 Key 即可继续。";
+            if (settings.apiKey) {
+              settings.mode = "direct";
+              saveSettings();
+              return askDirect(q, bubble).catch(function (e2) {
+                bubble.innerHTML = '<div class="miss">' + describeError(e2) + "</div>";
+              });
+            }
+            bubble.innerHTML = '<div class="miss">站内代理不可用（没有检测到 /api/ask）。'
+              + "在 ⚙ 里把模式切成「浏览器直连」并填入 Key，即可继续提问。</div>";
+            return;
+          }
+          bubble.innerHTML = '<div class="miss">' + describeError(err) + "</div>";
+        });
 
-      if (!g.ok) {
-        // 未命中：不调用模型，直接说明站内没有
-        var near = (hits || []).slice(0, 3).map(function (h) {
-          return '<button class="source-btn" type="button" data-anchor="' + h.doc.anchor + '">'
-            + esc(h.doc.title) + "</button>";
-        }).join("");
-        bubble.innerHTML = '<div class="miss"><b>站内暂无相关内容。</b><br>'
-          + "这个问题在站内资料里找不到足够依据，所以没有调用模型（避免它用外部知识作答）。"
-          + (near ? "<br><br>可能相关：" + near : "")
-          + "</div>";
-        pushHistory(q, "站内暂无相关内容。", []);
-        return;
-      }
-
-      lastSources = hits.map(function (h) {
-        return { anchor: h.doc.anchor, title: h.doc.title, kind: h.doc.kind };
-      });
-
-      // ③ 命中即跳转：滚到最相关章节
-      if (settings.autoJump) {
-        window.Jump(hits[0].doc.anchor, { quiet: true });
-      }
-
-      var acc = "";
-      bubble.innerHTML = "";
-      return askModel(buildMessages(q, hits), function (piece, done) {
-        acc += piece;
-        bubble.innerHTML = renderRich(acc) + (done ? sourcesHtml(hits) : "");
-        scrollBottom();
-        if (done) {
-          pushHistory(q, acc, lastSources);
-        }
-      }).catch(function (err) {
-        bubble.innerHTML = '<div class="miss">' + describeError(err) + "</div>";
-        console.error("[ai]", err);
-      });
-    }).catch(function (err) {
-      bubble.innerHTML = '<div class="miss">站内索引加载失败：' + esc(err.message)
-        + "。请通过 HTTP 访问本页。</div>";
-    }).then(function () {
+    return run.then(function () {
       busy = false;
       $("#aiSend").disabled = false;
       scrollBottom();
@@ -398,7 +479,6 @@
     $("#scrim").classList.remove("on");
     document.body.style.overflow = "";
   }
-
   function autosize() {
     var t = $("#aiInput");
     t.style.height = "auto";
@@ -420,7 +500,6 @@
     });
 
     $("#aiSend").addEventListener("click", function () { ask($("#aiInput").value); });
-
     $("#aiInput").addEventListener("input", autosize);
     $("#aiInput").addEventListener("keydown", function (e) {
       if (e.key === "Enter" && !e.shiftKey) {
@@ -432,12 +511,9 @@
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && $("#drawer").classList.contains("on")
           && !$("#lightbox").classList.contains("open")
-          && !$("#paperModal").classList.contains("open")) {
-        closeDrawer();
-      }
+          && !$("#paperModal").classList.contains("open")) closeDrawer();
     });
 
-    // 抽屉内所有交互（事件委托）
     $("#aiBody").addEventListener("click", function (e) {
       var t = e.target;
 
@@ -461,8 +537,7 @@
 
       var del = t.closest("[data-del]");
       if (del) {
-        var id = del.getAttribute("data-del");
-        history = history.filter(function (h) { return h.id !== id; });
+        history = history.filter(function (h) { return h.id !== del.getAttribute("data-del"); });
         saveHistory();
         renderHistoryPanel();
         return;
@@ -476,8 +551,7 @@
         addMsg("user", esc(h.q));
         var b = addMsg("bot", renderRich(h.a));
         if (h.sources && h.sources.length) {
-          $(".bubble", b).insertAdjacentHTML("beforeend", sourcesHtml(
-            h.sources.map(function (s) { return { doc: s }; })));
+          $(".bubble", b).insertAdjacentHTML("beforeend", sourcesHtml(h.sources));
         }
         lastSources = h.sources || [];
         return;
@@ -485,9 +559,7 @@
 
       if (t.id === "expHist") {
         var blob = new Blob([JSON.stringify({
-          exportedAt: new Date().toISOString(),
-          site: "olefin-metathesis",
-          history: history
+          exportedAt: new Date().toISOString(), site: "olefin-metathesis", history: history
         }, null, 2)], { type: "application/json" });
         var a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
@@ -498,18 +570,19 @@
       }
       if (t.id === "clrHist") {
         if (confirm("清空全部 " + history.length + " 条记录？不可恢复。")) {
-          history = [];
-          saveHistory();
-          renderHistoryPanel();
+          history = []; saveHistory(); renderHistoryPanel();
         }
         return;
       }
 
       if (t.id === "saveCfg") {
-        settings.apiKey = $("#setKey").value.trim();
-        settings.model = $("#setModel").value;
-        settings.endpoint = $("#setEp").value.trim() || DEFAULT_SETTINGS.endpoint;
+        settings.mode = $("#setMode").value;
+        settings.proxyUrl = $("#setProxy").value.trim() || "/api/ask";
+        if ($("#setKey")) settings.apiKey = $("#setKey").value.trim();
+        if ($("#setModel")) settings.model = $("#setModel").value;
+        if ($("#setDirect")) settings.directUrl = $("#setDirect").value.trim() || DEFAULT_SETTINGS.directUrl;
         settings.autoJump = $("#setJump").checked;
+        modeNote = "";
         saveSettings();
         $("#cfgMsg").innerHTML = '<span style="color:#166534">已保存到本机。</span>';
         return;
@@ -517,29 +590,50 @@
       if (t.id === "backCfg") { renderIntro(); return; }
       if (t.id === "testCfg") {
         var msg = $("#cfgMsg");
-        var key = $("#setKey").value.trim();
-        var ep = $("#setEp").value.trim() || DEFAULT_SETTINGS.endpoint;
-        if (!key) { msg.innerHTML = '<span style="color:#b3261e">先填 Key。</span>'; return; }
+        var mode = $("#setMode").value;
         msg.textContent = "测试中…";
-        fetch(ep, {
+        if (mode === "proxy") {
+          fetch($("#setProxy").value.trim() || "/api/ask", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ q: "烯烃复分解" })
+          }).then(function (r) {
+            if (r.status === 404 || r.status === 405) {
+              msg.innerHTML = '<span style="color:#b3261e">没有找到代理（404）——确认已部署 functions/api/ask.js。</span>';
+              return;
+            }
+            var ct = r.headers.get("content-type") || "";
+            if (ct.indexOf("application/json") >= 0) {
+              return r.json().then(function (j) {
+                if (j.ok === false && j.reason) {
+                  msg.innerHTML = '<span style="color:#166534">代理正常（检索与门控可用）。</span>';
+                } else {
+                  msg.innerHTML = '<span style="color:#b3261e">代理返回错误：' + esc(j.message || "") + "</span>";
+                }
+              });
+            }
+            msg.innerHTML = '<span style="color:#166534">代理正常（流式可用）。</span>';
+            try { if (r.body) r.body.cancel(); } catch (e) {}
+          }).catch(function () {
+            msg.innerHTML = '<span style="color:#b3261e">连不上代理。</span>';
+          });
+          return;
+        }
+        var key = $("#setKey").value.trim();
+        if (!key) { msg.innerHTML = '<span style="color:#b3261e">先填 Key。</span>'; return; }
+        fetch($("#setDirect").value.trim() || DEFAULT_SETTINGS.directUrl, {
           method: "POST",
           headers: { "Content-Type": "application/json", "Authorization": "Bearer " + key },
           body: JSON.stringify({
             model: $("#setModel").value,
             messages: [{ role: "user", content: "ping" }],
-            max_tokens: 1,
-            stream: false
+            max_tokens: 1, stream: false
           })
         }).then(function (r) {
-          if (r.ok) {
-            msg.innerHTML = '<span style="color:#166534">连接成功，可以用了。</span>';
-          } else if (r.status === 401) {
-            msg.innerHTML = '<span style="color:#b3261e">Key 无效（401）。</span>';
-          } else if (r.status === 402) {
-            msg.innerHTML = '<span style="color:#b3261e">余额不足（402）。</span>';
-          } else {
-            msg.innerHTML = '<span style="color:#b3261e">返回 ' + r.status + "，请检查模型或接口地址。</span>";
-          }
+          if (r.ok) msg.innerHTML = '<span style="color:#166534">连接成功。</span>';
+          else if (r.status === 401) msg.innerHTML = '<span style="color:#b3261e">Key 无效（401）。</span>';
+          else if (r.status === 402) msg.innerHTML = '<span style="color:#b3261e">余额不足（402）。</span>';
+          else msg.innerHTML = '<span style="color:#b3261e">返回 ' + r.status + "。</span>";
         }).catch(function () {
           msg.innerHTML = '<span style="color:#b3261e">连不上：可能是网络或跨域限制。</span>';
         });
@@ -550,31 +644,30 @@
 
   function boot() {
     bind();
-    // 供自测/排障：在控制台里验证检索与门控，不改变页面行为
     window.__ai = {
       loadRag: loadRag,
       retrieve: function (q) {
         return loadRag().then(function () {
-          var hits = retrieve(q);
+          var hits = retrieveLocal(q);
           return {
             query: q,
             gate: Search.gate(hits),
             hits: hits.map(function (h) {
-              return { score: +h.score.toFixed(2), strong: h.strong,
-                       kind: h.doc.kind, anchor: h.doc.anchor, title: h.doc.title };
+              return { score: +h.score.toFixed(2), strong: h.strong, kind: h.doc.kind,
+                       anchor: h.doc.anchor, title: h.doc.title };
             })
           };
         });
       },
       ask: ask,
-      settings: function () { return settings; }
+      settings: function () { return settings; },
+      mode: function () { return settings.mode; }
     };
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", boot);
-  } else {
-    boot();
-  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
 })();
+
+
 
