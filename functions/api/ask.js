@@ -1,4 +1,4 @@
-/* ===========================================================================
+﻿/* ===========================================================================
    functions/api/ask.js — Cloudflare Pages Function：站内问答代理
    ---------------------------------------------------------------------------
    浏览器只发问题；检索、命中判定、拼上下文、调用 DeepSeek 全部在这边完成。
@@ -90,7 +90,8 @@ export async function onRequestPost({ request, env }) {
   if (!key) {
     return json({
       ok: false, error: "no-key",
-      message: "服务端未配置 DEEPSEEK_API_KEY。请在 Cloudflare Pages 的 Environment variables 中添加并重新部署。",
+      message: "服务端未配置 DEEPSEEK_API_KEY。请确认变量加在 Production 环境（不是 Preview），保存后必须 Redeploy。用 GET /api/health 可自检当前函数看到的变量。",
+      health: "/api/health",
     }, 500);
   }
 
@@ -210,3 +211,4 @@ export async function onRequestOptions() {
 export async function onRequestGet() {
   return json({ ok: false, error: "method", message: "请用 POST" }, 405);
 }
+

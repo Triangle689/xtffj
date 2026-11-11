@@ -27,3 +27,8 @@ __pycache__/
 
 # 单文件产物（由 _tools/build_single.py 生成）
 烯烃复分解.html
+
+# wrangler 本地缓存
+.wrangler/
+node_modules/
+

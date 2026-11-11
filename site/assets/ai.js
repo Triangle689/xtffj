@@ -239,7 +239,9 @@
             pushHistory(q, "站内暂无相关内容。", []);
             return;
           }
-          throw new Error((j && j.message) ? j.message : ("代理返回 " + res.status));
+          var e2 = new Error((j && j.message) ? j.message : ("代理返回 " + res.status));
+          e2.serverCode = j && j.error;
+          throw e2;
         });
       }
       if (ct.indexOf("text/event-stream") < 0) {
@@ -382,6 +384,10 @@
     if (err.status === 429) return "请求太频繁或额度用尽（429）。";
     if (/Failed to fetch|NetworkError|Load failed/i.test(err.message)) {
       return "网络请求失败：可能是网络限制或不支持跨域的代理地址。";
+    }
+    if (err.serverCode === "no-key") {
+      return esc(err.message) + '<br><br><a href="/api/health" target="_blank" rel="noopener">打开 /api/health 自检</a>' +
+        " 可以看到当前函数实际读到的环境变量名。";
     }
     return esc(err.message.slice(0, 220));
   }
@@ -668,6 +674,7 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
 })();
+
 
 
 

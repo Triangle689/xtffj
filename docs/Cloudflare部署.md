@@ -132,15 +132,46 @@ npx wrangler@latest pages deploy
 
 ## 4. 验证
 
-### 4.1 用 curl 打接口
+> ⚠️ **PowerShell 下不要用 `curl.exe -d "{\"q\":\"...\"}"`**。
+> PowerShell 不会把 `\"` 当转义，`-d` 的参数会被拆成好几段，curl 把碎片当成 URL，
+> 结果就是 `URL rejected: Port number was not a decimal number`，
+> 而服务器收到的是残缺 body，返回 `{"error":"bad-json"}`。
+> 下面给的是 PowerShell 原生写法。
+
+### 4.0 先自检：函数到底读到了哪些变量
 
 ```powershell
-curl.exe -X POST "https://<你的项目>.pages.dev/api/ask" `
-  -H "content-type: application/json" `
-  -d "{\"q\":\"Chauvin 的机理为什么难验证？\"}"
+Invoke-RestMethod -Uri "https://<你的项目>.pages.dev/api/health"
 ```
 
-期望看到：
+期望：
+
+```json
+{
+  "ok": true,
+  "key": { "present": true, "length": 35, "looksLikeDeepSeek": true, "hasWhitespace": false },
+  "model": "deepseek-chat",
+  "envVarNames": ["DEEPSEEK_API_KEY", "DEEPSEEK_MODEL"]
+}
+```
+
+三种失败形态，对应三种病因：
+
+| health 返回 | 含义 | 处理 |
+|---|---|---|
+| `present: false`，且 `envVarNames` 里**没有** `DEEPSEEK_API_KEY` | 变量没绑到这个环境 | 见下方「Production 还是 Preview」 |
+| `present: false`，但 `envVarNames` 里**有** | 变量是空的 | 重填值 |
+| `present: true` 但 `hasWhitespace: true` | 粘贴时带了空格/换行 | 重新粘贴，别带前后空白 |
+
+### 4.1 验证命中（会调模型）
+
+```powershell
+$body = @{ q = "Chauvin 的机理为什么难验证？" } | ConvertTo-Json -Compress
+Invoke-WebRequest -Uri "https://<你的项目>.pages.dev/api/ask" -Method Post `
+  -ContentType "application/json" -Body $body | Select-Object -Expand Content
+```
+
+期望看到 SSE：
 
 ```
 event: meta
@@ -150,14 +181,23 @@ data: {"delta":"Chauvin 在 1971 年提出…"}
 data: [DONE]
 ```
 
+想用 curl 的话，把 body 写进文件再发，避免引号问题：
+
+```powershell
+'{ "q": "Chauvin 的机理为什么难验证？" }' | Out-File -Encoding utf8 body.json
+curl.exe -X POST "https://<你的项目>.pages.dev/api/ask" -H "content-type: application/json" --data-binary "@body.json"
+Remove-Item body.json
+```
+
 ### 4.2 验证「未命中不花钱」
 
 ```powershell
-curl.exe -X POST "https://<你的项目>.pages.dev/api/ask" `
-  -H "content-type: application/json" -d "{\"q\":\"今天天气怎么样\"}"
+$body = @{ q = "今天天气怎么样" } | ConvertTo-Json -Compress
+Invoke-RestMethod -Uri "https://<你的项目>.pages.dev/api/ask" -Method Post `
+  -ContentType "application/json" -Body $body
 ```
 
-期望返回 JSON（注意内容类型是 `application/json`，不是流）：
+期望返回对象（不是流）：
 
 ```json
 {"ok":false,"reason":"no-content-term","question":"今天天气怎么样",…}
@@ -172,10 +212,30 @@ curl.exe -X POST "https://<你的项目>.pages.dev/api/ask" `
 
 ---
 
+## 4.5 最容易踩的坑：Production 还是 Preview
+
+Pages 的**变量分环境存两套**：Production 和 Preview。`https://<项目>.pages.dev`
+访问的是 **Production**，所以变量必须加在 Production 那一栏。
+
+判断你当前加在哪儿：
+
+- Dashboard → 项目 → **Settings** → **Variables and Secrets**，
+  页面上方有 `Production` / `Preview` 两个切换；
+- 若你能在某处看到变量、但 health 说没有，八成是加在了 Preview。
+
+另外，**改完变量必须 Redeploy**：变量注入发生在部署时，已经在跑的实例不会热更新。
+Dashboard → Deployments → 最新一条右侧 `⋯` → **Retry deployment**（或本地再跑一次
+`npx wrangler pages deploy`）。
+
+
+---
+
 ## 5. 排错对照表
 
 | 现象 | 原因 | 处理 |
 |---|---|---|
+| 提问报「服务端未配置 DEEPSEEK_API_KEY」 | 变量没绑到 **Production**，或改后没 Redeploy | 先看 `GET /api/health` 的 `key.present` 与 `envVarNames`，再按 §4.5 处理 |
+| `{"error":"bad-json"}`，同时 curl 报 `URL rejected: Port number…` | PowerShell 把 `-d "{\"q\":…}"` 的引号吃掉，body 被拆碎 | 改用 `Invoke-RestMethod`，或 `--data-binary "@body.json"` |
 | 提问后提示「代理返回 404」 | `functions/` 没被部署（拖拽上传 / 输出目录不对） | 换 wrangler 部署，或确认 Build output directory = `site` 且仓库根有 `functions/` |
 | `{"error":"no-key"}` | Secret 没配、名字拼错、或没重新部署 | 检查变量名是否正好 `DEEPSEEK_API_KEY`，然后 Redeploy |
 | `{"error":"upstream","message":"…401…"}` | Key 无效/已删 | 重新生成 Key 并更新 Secret |
@@ -231,4 +291,5 @@ node _tools/mock_cf.mjs 4400
 # 浏览器打开 http://127.0.0.1:4400/
 node _tools/qa_proxy.mjs http://127.0.0.1:4400/
 ```
+
 
