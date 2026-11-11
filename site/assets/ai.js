@@ -1,4 +1,4 @@
-/* ===========================================================================
+﻿/* ===========================================================================
    ai.js — 抽屉式 AI 问答（严格基于站内内容）
    流程：问题 → 本地 BM25 检索 → 命中门控 → 拼装站内片段 → DeepSeek 流式回答
         → 标注 [来源 n] → 自动跳转到最相关章节 → 问答写入 localStorage
@@ -407,7 +407,9 @@
 
   /* ---------------------------------------------------------------- 绑定 */
   function bind() {
-    $("#aiOpen").addEventListener("click", function () { openDrawer("intro"); });
+    $$("[data-ai-open]").forEach(function (b) {
+      b.addEventListener("click", function () { openDrawer("intro"); });
+    });
     $("#aiClose").addEventListener("click", closeDrawer);
     $("#scrim").addEventListener("click", closeDrawer);
     $("#aiHist").addEventListener("click", function () { renderHistoryPanel(); });
@@ -575,3 +577,4 @@
     boot();
   }
 })();
+

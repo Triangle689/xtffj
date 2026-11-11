@@ -165,7 +165,7 @@ await shot("13-paper-modal");
 await evalJS("document.getElementById('paperModal').classList.remove('open'); document.body.style.overflow='';");
 
 // ---- AI 抽屉
-await evalJS("document.getElementById('aiOpen').click()");
+await evalJS("document.querySelector('[data-ai-open]').click()");
 await sleep(700);
 await shot("14-ai-intro");
 
@@ -222,7 +222,7 @@ await evalJS(`localStorage.setItem('om.ai.history.v1', JSON.stringify([
   {id:'h3', q:'Z-选择性是什么时候做出来的？', a:'…', sources:[], ts: Date.now()-86400e3}
 ])); location.reload();`);
 await sleep(2500);
-await evalJS("document.getElementById('aiOpen').click()");
+await evalJS("document.querySelector('[data-ai-open]').click()");
 await sleep(600);
 await evalJS("document.getElementById('aiHist').click()");
 await sleep(400);
@@ -245,4 +245,5 @@ console.log("page errors:", errors);
 ws.close();
 try { child.kill(); } catch {}
 process.exit(0);
+
 
