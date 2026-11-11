@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """Render site/index.html from site/data/site.json（预渲染，无 JS 也能读）。
 
 版式对齐研讨 PPT：标题 → 紫蓝双线 → 蓝色论点 → 内容 → 页底结论条。
@@ -190,7 +190,7 @@ def main():
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(m['title'])} · {esc(m['subtitle'])}</title>
 <meta name="description" content="烯烃复分解反应 1955–2024 研究脉络：45 篇核实文献、23 张原文图、5 个阶段。含站内 AI 问答。">
-<meta name="theme-color" content="#000098">
+<meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
@@ -219,10 +219,10 @@ def main():
 <main>
   <!-- ============================================================ HERO -->
   <section class="hero" id="top">
-    <div class="hero-grid" aria-hidden="true"></div>
     <div class="wrap hero-inner">
       <span class="hero-kicker">{esc(m['course'])}</span>
       <h1>{esc(m['title'])}<span class="thin">{esc(m['subtitle'])}</span></h1>
+      <div class="hero-rule" aria-hidden="true"></div>
       <p class="hero-en">{esc(m['en'])}</p>
       <p class="hero-lede">
         碳碳双键被切开，再以另一种方式拼起来。这个反应 1955 年在三家工业实验室里被各自看见，
@@ -436,3 +436,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
