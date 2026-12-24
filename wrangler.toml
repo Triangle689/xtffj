@@ -2,8 +2,8 @@ name = "olefin-metathesis"
 compatibility_date = "2025-01-01"
 compatibility_flags = ["nodejs_compat"]
 
-# Cloudflare Pages：直接上传 site/ 作为静态资源，functions/ 自动成为 API
-pages_build_output_dir = "site"
+# Cloudflare Pages：直接上传 metathesis-site/ 作为静态资源，functions/ 自动成为 API
+pages_build_output_dir = "metathesis-site"
 
 # 变量请在 Dashboard 里配置（加密），不要写进这个文件：
 #   DEEPSEEK_API_KEY  必填

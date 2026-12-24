@@ -1,5 +1,7 @@
-﻿# 部署到 Cloudflare（公开联网 + 真正的 DeepSeek）
+# 部署到 Cloudflare（公开联网 + 真正的 DeepSeek）
 
+> 历史说明：本文档记录改版前的部署细节；当前输出目录为 `metathesis-site/`，请以根目录 `README.md` 与 `metathesis-site/README.md` 为准。文中片段数、路径与界面截图属于旧版本。
+>
 > 目标：把站点放到公网 `*.pages.dev`，AI 问答真的调 DeepSeek，
 > 而 **API Key 只存在 Cloudflare 的加密变量里**，浏览器永远拿不到。
 

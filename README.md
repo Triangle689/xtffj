@@ -1,135 +1,81 @@
-# 烯烃复分解 · 学术展示站
+# 烯烃复分解反应 · 五份课程报告专题
 
-围绕**烯烃复分解反应**（Olefin Metathesis）的静态学术展示站：1955–2024 年研究脉络、
-45 篇核实文献、23 张取自原文 PDF 的图，外加一个**只读站内内容**的 AI 问答抽屉。
+最终站点：**[metathesis-site/index.html](metathesis-site/index.html)**
 
-> 站点：`site/`（纯静态，无构建、无后端）
-> 内容来源：《现代化学创新思维训练》研讨主题 2「烯烃复分解反应」的文献调研
+本站以五份课程报告为骨架，按报告 01—05 的顺序组织为学术型专题：发现与命名、前周期催化剂、后周期催化剂、立体选择性控制、合成应用。页面采用 EXSY 编辑式长页、科学插图与浅色面板语言；默认图注模式，保留图版、图注、短标签与交互，顶栏可切换全文。
 
----
+- 5 份报告，111 页
+- 35 幅原文献图版（23 幅原文献 + 12 幅报告所引图版）
+- 45 篇参考文献
+- 保留 v1 的阶段时间线、Chauvin 四步、Schrock 配体热点、Ru 催化剂柜、Z/E、Z-时间与自修复交互
+- 顶栏固定悬浮；智能体支持右侧抽屉、全屏与可拖拽 / 缩放的悬浮窗
+- 四步机制图改由 ChemDraw 重绘（Grubbs I 活性物种 + 乙烯示例，CDXML 随站）；六类拓扑改用 Grau 2022 原图
+- Z/E 教学示意校正为 C¹=C² 与 C³→M=C³；Schrock 与 Z/E 模块均提供原图核验入口
+- 新增 ChemDraw 首屏交换方程、图注 / 全文切换、片段高亮、图版与文献档案、移动端阅读模式
+- 站内智能体：四模式、站内检索、来源跳转；图版来源可打开档案并定位到具体图版
 
-## 站点内容
+## 最终站点
 
-| 区块 | 内容 |
-|---|---|
-| 首页 | 一句话概括 + 4 个关键数字 |
-| §1 研究脉络 | 5 个阶段的时间线，可点击跳转 |
-| §2 五个阶段 | 每阶段：导语、4 条核心进展、原文图、关联文献 |
-| §3 催化剂谱系 | 6 组结构图对照（Mo / Ru / Ⅰ 代 / Ⅱ 代 / NHC / 手性） |
-| §4 文献缺口 | 研讨文档 11 条清单的四个缺口 |
-| §5 文献总览 | 45 篇可筛选表格（综述 / 原始 / 文档原列），点开看摘要与 DOI |
-| §6 图片档案 | 23 张图，灯箱放大、左右翻页、逐张标注出处 |
-| §7 方法与出处 | 图的裁切方式、DOI 核实方法、已知局限 |
+```
+metathesis-site/
+  index.html
+  assets/           CSS、JS、检索、字体、hero 结构式、报告图版、35 幅原文献图版
+  data/             site.json、rag-index.json
+  downloads/        五份报告的 PPTX
+  preview/          桌面 / 移动预览
+  README.md
+  DESIGN.md
+```
 
-**每张图都标注原文献出处**（作者、刊名、年份、卷、页、原文页码、章节）。
-**站内搜索**：标题栏搜索框（快捷键 `/`），结果按「阶段 / 文献 / 图 / 缺口」分组并高亮。
+## 化学结构与图版
 
-## AI 问答
+- 首页图 1 采用 ChemDraw 重新绘制，取代 v1 的 EXSY 1D/2D 交换图；结构式与报告 01 图版核对。
+- 报告 05 的 ROMP / 乙烯基加成对照改用报告第 8 页原图，取代 v1 自绘的降冰片烯简图。
+- 交互机理图为教学示意（标注 not to scale）；35 幅原文献图版与 45 篇文献置于“图版 35”档案，可按图号查看大图、图注与出处。
+- 图版用于课堂研讨与教学展示，原始版权归原作者。
 
-- 抽屉式面板，右下角「AI 问答」或标题栏按钮打开；
-- **只依据站内 81 个文本片段作答**：检索不到实词重叠就**不调用模型**，直接说「站内暂无相关内容」；
-- 命中后**先跳转**到最相关章节，再流式输出回答，每个论断带 `[来源 N]`，可点击回跳；
-- 问题与回答存在浏览器本地（localStorage），可回看、单条删除、导出 JSON。
+## 智能体问答
 
-**两种运行模式**
+最终站点内置四模式智能体：`auto`、`extract`、`direct`、`proxy`。默认优先使用同源代理；代理不可用时，如已填 Key 则浏览器直连，否则使用无需 Key 的站内原文抽取。回答/检索只依据站内章节、图版、文献题录与报告原文；模型模式要求 `[来源 N]` 标注。
 
-| 模式 | Key 在哪 | 检索在哪 | 适用 |
-|---|---|---|---|
-| `proxy`（默认） | **Cloudflare Secret**，浏览器拿不到 | 服务端 Function | 公网部署 |
-| `direct` | 浏览器 localStorage，用户自填 | 浏览器本地 | 离线单文件版 |
+API Key、模型与历史记录只保存在浏览器本地。服务端代理位于 `functions/api/ask.js`，使用环境变量 `DEEPSEEK_API_KEY`。部署与预览说明见 **[metathesis-site/README.md](metathesis-site/README.md)**。
 
-公网部署后走 `POST /api/ask`，服务端负责检索、命中门控、拼上下文、调 DeepSeek。
-部署步骤见 **[docs/Cloudflare部署.md](docs/Cloudflare部署.md)**，设计说明见
-**[docs/AI问答方案.md](docs/AI问答方案.md)**。
+## 构建资料
 
----
+- `_site_work/build_v3_page.py`：v3 首屏、顶栏与标题的生成
+- `_site_work/build_atlas.py`：35 幅图版与 45 篇文献档案
+- `_site_work/build_v3_rag.py`：v3 智能体检索索引
+- `_site_work/build_mech_states.py`：Grubbs I / 乙烯四步机制图的 CDXML 生成
+- `_site_work/subset_fonts_v3.py`：v3 字体子集
+- `_site_work/fonts_src/`：用于子集化的 Noto 可变字体源文件
+- `_site_work/prepare_assets.py`：报告图版抽取与网页化
+- `_site_work/build_v2.py`、`_site_work/build_v2_html.py`：v2 学术型页面与数据
+- `site/`：v2 学术型基础站
+- `_archive/`：旧版站点与历史设计
+- `functions/`：Cloudflare Pages 智能体代理与检索函数
+- `.github/workflows/pages.yml`：GitHub Pages 自动发布（输出目录为 `metathesis-site/`）
+- `wrangler.toml`：Cloudflare Pages 输出目录配置
 
 ## 本地预览
 
-```bash
-# 纯静态预览（AI 会提示没有代理）
-cd site && python -m http.server 4321
+直接双击 `metathesis-site/index.html` 即可阅读；站内数据、检索索引、字体与图版均已本地化。智能体在无模型接口时使用原文抽取模式。
 
-# 带函数的完整预览（推荐）：真实 handler + 打桩的 DeepSeek，不需要 Key
-node _tools/mock_cf.mjs 4400
-# 浏览器打开 http://127.0.0.1:4400/
-```
-
-> 直接双击 `site/index.html` 会被浏览器的 `file://` 策略拦住 `fetch`，页面会给出提示。
-
-## 重新生成站点
+带同源代理的本地预览：
 
 ```bash
-python _tools/build_site_data.py   # site/data/site.json + rag-index.json，并拷贝 23 张图
-python _tools/build_site.py        # 渲染 site/index.html
-python _tools/build_single.py      # 单文件离线版 烯烃复分解.html
+python -m http.server 4321
+# 打开 http://127.0.0.1:4321/metathesis-site/
 ```
-
-依赖：`python`（含 `openpyxl`、`Pillow`）；数据源为 `_tools/build_index.py`（图元数据）与
-`_tools/build_lit_xlsx.py`（45 篇文献）。
 
 ## 部署
 
-**Cloudflare Pages（推荐，含 AI 代理）** → [docs/Cloudflare部署.md](docs/Cloudflare部署.md)
-
-```powershell
-npx wrangler@latest pages deploy            # 静态 = site/，函数 = functions/
-npx wrangler@latest pages secret put DEEPSEEK_API_KEY
-```
-
-**GitHub Pages（仅静态，AI 需切到直连模式）**：
-
-1. 推到 `main`；
-2. 仓库 **Settings → Pages → Build and deployment → Source** 选 **GitHub Actions**；
-3. 首次 push 会自动跑 `Deploy site to Pages`，完成后地址形如
-   `https://<用户名>.github.io/<仓库名>/`。
-
-因为站内所有路径都是相对的（`assets/…`、`data/…`），放在**项目子路径**下也能正常工作，不需要改任何配置。
-
-命令行推送（首次）：
+- **GitHub Pages**：`pages.yml` 已指向 `metathesis-site/`。推送到 `main` 后自动发布。GitHub Pages 不提供 `/api/ask`，自动模式会自动跳过代理。
+- **Cloudflare Pages**：`wrangler.toml` 输出目录为 `metathesis-site/`，`functions/` 自动成为 API。请在 Pages 环境变量中配置 `DEEPSEEK_API_KEY`，不要提交到仓库。
 
 ```bash
-git remote add origin https://github.com/<用户名>/<仓库名>.git
-git branch -M main
-git push -u origin main
+npx wrangler@latest pages deploy
 ```
 
----
+## 使用声明
 
-## 目录
-
-```
-site/                       # ← 部署这一个目录即可
-  index.html                #   预渲染，无 JS 也能读
-  assets/style.css
-  assets/search.js          #   BM25（站内搜索与 AI 检索共用）
-  assets/app.js             #   页面交互
-  assets/ai.js              #   AI 抽屉
-  assets/img/               #   23 张图（450 dpi，已去图注与页眉）
-  data/site.json            #   站点数据
-  data/rag-index.json       #   81 个检索片段
-_tools/                     # 构建与 QA 脚本
-docs/AI问答方案.md           # AI 问答的方案规划
-文献调研与研究脉络.md          # 45 篇文献 + 四阶段脉络 + 缺口分析
-文献清单.xlsx                # 可筛选的文献清单（3 个表）
-index.xlsx / index.md       # 图的索引（图号、页码、章节、用法）
-```
-
-## 已知局限
-
-- 《有机化学》5 条中文文献 Crossref 未收录，站内只做索引，**不提供 DOI 链接**，引用前请按 CNKI 核对；
-- AI 回答可能有措辞误差，涉及数字与结论请以图注与原文为准；
-- 站内图片取自期刊原文，仅用于课堂研讨与教学展示；如涉版权问题请自行移除 `site/assets/img/`。
-
-## 单文件版（离线可开）
-
-```bash
-python _tools/build_single.py     # → 烯烃复分解.html
-```
-
-把 CSS / JS / 数据全部内联、23 张图转成 base64，产出一个约 4.4 MB 的**单一 HTML**：
-双击即可打开，不需要服务器、不加载任何外部资源（字体用系统字体，无 CDN）。
-
-- 图片限宽 1400、PNG-8 48 色量化（线稿不虚），总体积 1.5 MB；
-- 与多文件站功能一致：时间线、阶段、图档灯箱、文献表、搜索、AI 抽屉；
-- 唯一区别：AI 提问若在 `file://` 下被接口的跨域策略拒绝，改用本地 http 服务打开即可。
+图版取自课程报告及其引用的原始文献；原始文献出处见各图注与文献题录。图版用于课堂研讨与教学展示，如涉及版权问题请按原文献授权处理。字体使用 Noto Serif SC 与 Noto Sans SC，许可文件位于 `metathesis-site/assets/fonts/OFL.txt`。
