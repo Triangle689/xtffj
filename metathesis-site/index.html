@@ -253,12 +253,133 @@
 
   <!-- ============================================================ ACT 02 -->
   <section class="act act--paper2" id="act-2" aria-labelledby="act2-title">
-    <div class="wrap">
+    <style id="act2-local-style">
+#act-2 .act2-factors-heading { margin: 78px 0 24px; }
+#act-2 .or-section { margin-top: 0; }
+#act-2 .act2-ledger-section { margin-top: 64px; }
+#act-2 .act2-boundary { margin-top: 84px; }
+#act-2 .act2-boundary > .content-sub { margin-bottom: 18px; }
+#act-2 .act2-boundary .ladder-section { margin-top: 0; }
+#act-2 .act2-boundary .ladder-section + section { margin-top: 44px; }
+#act-2 .act2-boundary .open-heading { margin-top: 52px; }
+#act-2 .act2-boundary .open-questions { margin-top: 18px; }
+#act-2 .ladder-note { font: 400 15px/1.75 var(--sans); color: var(--ink-2); max-width: 920px; }
+#act-2 .ladder-cell { gap: 6px; }
+#act-2 .ladder-cell::before {
+  content: attr(data-rank); display: inline-flex; align-items: center; justify-content: center;
+  width: 18px; height: 18px; flex: 0 0 18px; border: 1px solid currentColor; border-radius: 50%;
+  font: 600 9px/1 var(--mono); opacity: .65;
+}
+#act-2 .ladder-cell.is-olefin::before { color: #fff; opacity: .9; }
+#act-2 .chem-selectivity__table {
+  width: 100%; border-collapse: collapse; table-layout: fixed; background: rgba(255,255,255,.55);
+  border: 1px solid var(--rule); font-size: 12.5px; line-height: 1.65;
+}
+#act-2 .chem-selectivity__table th, #act-2 .chem-selectivity__table td {
+  padding: 12px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule-2);
+}
+#act-2 .chem-selectivity__table thead th {
+  background: var(--ink); color: var(--paper-2); font: 600 10px/1.4 var(--mono); letter-spacing: .04em;
+}
+#act-2 .chem-selectivity__table tbody th {
+  width: 18%; color: var(--ink); font: 600 13px/1.5 var(--sans); background: rgba(0,0,0,.02);
+}
+#act-2 .chem-selectivity__table tbody td { color: var(--ink-2); }
+#act-2 .chem-selectivity__table tbody tr:last-child th, #act-2 .chem-selectivity__table tbody tr:last-child td { border-bottom: 0; }
+#act-2 .chem-selectivity__note { margin-top: 12px; font: 11px/1.6 var(--sans); color: var(--ink-3); }
+#act-2 .chem-selectivity__conclusion {
+  margin: 20px 0 0; padding: 14px 18px; border-left: 2px solid var(--accent);
+  background: rgba(255,255,255,.58); color: var(--ink-2); font: 500 14px/1.75 var(--sans);
+}
+@media (max-width: 760px) {
+  #act-2 .act2-factors-heading { margin-top: 56px; }
+  #act-2 .act2-ledger-section { margin-top: 48px; }
+  #act-2 .act2-boundary { margin-top: 62px; }
+  #act-2 .ladder-wrap { overflow-x: visible; padding: 14px 10px 10px; }
+  #act-2 .ladder-caption { min-width: 0; flex-direction: column; gap: 4px; padding-bottom: 10px; }
+  #act-2 .ladder { min-width: 0; }
+  #act-2 .ladder-col { grid-template-rows: 58px repeat(6, 50px); }
+  #act-2 .ladder-head { padding-top: 10px; }
+  #act-2 .ladder-head b { font-size: 21px; }
+  #act-2 .ladder-head small { font-size: 8px; }
+  #act-2 .ladder-cell { padding: 0 2px; font-size: 10px; gap: 3px; }
+  #act-2 .ladder-cell::before { width: 14px; height: 14px; flex-basis: 14px; font-size: 8px; }
+  #act-2 .open-questions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #act-2 .chem-selectivity__table { border: 0; background: transparent; table-layout: auto; }
+  #act-2 .chem-selectivity__table thead { display: none; }
+  #act-2 .chem-selectivity__table, #act-2 .chem-selectivity__table tbody,
+  #act-2 .chem-selectivity__table tr, #act-2 .chem-selectivity__table th,
+  #act-2 .chem-selectivity__table td { display: block; width: 100%; }
+  #act-2 .chem-selectivity__table tbody tr {
+    border: 1px solid var(--rule); background: rgba(255,255,255,.55); margin-bottom: 10px;
+  }
+  #act-2 .chem-selectivity__table tbody th {
+    padding: 10px 12px; border-bottom: 1px solid var(--rule-2); font-size: 12px; background: var(--paper-2);
+  }
+  #act-2 .chem-selectivity__table tbody td { border: 0; padding: 9px 12px; font-size: 12px; }
+  #act-2 .chem-selectivity__table tbody td::before {
+    content: attr(data-label); display: block; margin-bottom: 3px; color: var(--ink-3);
+    font: 600 9px/1.3 var(--mono); letter-spacing: .04em;
+  }
+}
+@media (max-width: 460px) { #act-2 .open-questions { grid-template-columns: 1fr; } }
+
+@media (max-width: 760px) {
+  #act-2 .bp-svg { min-width: 0; }
+  #act-2 .bp-figure .swipe-hint { display: none; }
+  #act-2 .ledger { display: block; border-radius: 8px; }
+  #act-2 .ledger__head { display: none; }
+  #act-2 .ledger__row { display: block; border-bottom: 1px solid var(--rule); }
+  #act-2 .ledger__row > div { border-right: 0; border-bottom: 1px solid var(--rule-2); padding: 8px 12px; }
+  #act-2 .ledger__row > div:last-child { border-bottom: 0; }
+  #act-2 .ledger__row > div:not(.ledger__name)::before {
+    content: attr(data-label); display: block; margin-bottom: 2px; color: var(--ink-3);
+    font: 600 9px/1.3 var(--mono); letter-spacing: .04em;
+  }
+  #act-2 .ledger__name { padding: 12px 12px 7px; font-size: 14px; }
+  #act-2 .chem-selectivity__table tbody th::before {
+    content: attr(data-label); display: block; margin-bottom: 3px; color: var(--ink-3);
+    font: 600 9px/1.3 var(--mono); letter-spacing: .04em;
+  }
+}
+
+@media (max-width: 760px) {
+  #act-2 .ledger { overflow: visible; }
+  #act-2 .ledger__row { min-width: 0; }
+}
+
+@media (max-width: 760px) {
+  #act-2 .bp-figure { padding: 12px 6px 10px; }
+  #act-2 .ledger { border: 0; background: transparent; }
+  #act-2 .ledger__row { min-width: 0; border: 1px solid var(--rule); border-radius: 8px; margin-bottom: 10px; background: var(--paper); }
+  #act-2 .ledger__row:last-child { margin-bottom: 0; }
+  #act-2 .ledger__row.ledger__head { display: none; }
+}
+
+@media (max-width: 900px) {
+  #act-2 .ledger { display: block; border: 0; background: transparent; overflow: visible; border-radius: 0; }
+  #act-2 .ledger__head { display: none; }
+  #act-2 .ledger__row { display: block; min-width: 0; border: 1px solid var(--rule); border-radius: 8px; margin-bottom: 10px; background: var(--paper); }
+  #act-2 .ledger__row:last-child { margin-bottom: 0; }
+  #act-2 .ledger__row > div { border-right: 0; border-bottom: 1px solid var(--rule-2); padding: 8px 12px; }
+  #act-2 .ledger__row > div:last-child { border-bottom: 0; }
+  #act-2 .ledger__row > div:not(.ledger__name)::before {
+    content: attr(data-label); display: block; margin-bottom: 2px; color: var(--ink-3);
+    font: 600 9px/1.3 var(--mono); letter-spacing: .04em;
+  }
+  #act-2 .ledger__name { padding: 12px 12px 7px; font-size: 14px; }
+  #act-2 .open-questions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 460px) { #act-2 .open-questions { grid-template-columns: 1fr; } }
+
+@media (max-width: 900px) { #act-2 .ledger__row.ledger__head { display: none; } }
+</style><div class="wrap">
       <header class="act-head reveal">
         <div class="act-head__no" aria-hidden="true">02</div>
         <div class="act-head__main">
           <p class="act-label eyebrow">PRECISION / Mo · W</p>
-          <h2 id="act2-title">前周期催化剂<span>Mo / W 的配位层设计</span></h2>
+          <h2 id="act2-title">前周期过渡金属<span>分子型烯烃复分解催化剂</span></h2>
         </div>
         <div class="act-head__meta">
           <p>报告 02 · 25 页</p>
@@ -267,21 +388,21 @@
         </div>
       </header>
 
-      <p class="act-lede reveal">工业时代的催化剂是一锅“活性不明”的混合物；Schrock 把它变成了一个可以按配体拆解的分子。活性、稳定性、选择性不再靠试，而是变成了<strong>四配位金属中心上的几根键</strong>。</p>
+      <p class="act-lede reveal">前周期 Mo/W 催化剂以明确的结构和配体环境为特征；将配体与金属中心作为可调变量，使活性、稳定性和选择性的比较更有结构依据。</p>
 
       <section aria-labelledby="bp-title">
         <div class="content-sub reveal">
-          <h3 id="bp-title">Schrock 型催化剂的结构组成</h3>
-          <p>点结构上的配体，或点下面的按钮。每一种颜色，都对应一个可以独立更换的设计变量。</p>
+          <h3 id="bp-title">Schrock 催化剂的配体设计</h3>
+          <p>NAr、OR 与亚烷基配体可分别更换；点击配体或按钮查看各设计变量。</p>
         </div>
 
         <div class="bp-layout reveal">
           <div class="bp-figure">
             <div class="svg-scroll">
-            <svg class="bp-svg" viewbox="0 0 520 470" role="img" aria-label="Schrock 型 Mo 催化剂的结构示意：中心 Mo，上方 NAr，下方 CH–t-Bu，左右两个 OR">
+            <svg class="bp-svg" viewbox="0 0 520 470" role="img" aria-label="经典 Schrock Mo 催化剂的结构示意：中心 Mo，上方 NAr，下方 CHCMe₂Ph，左右两个 OR">
               <circle cx="260" cy="235" r="196" class="bp-ring-bg"></circle>
-              <text x="26" y="34" class="bp-caption">Schrock-type Mo · d⁰ / 14e</text>
-              <text x="494" y="34" text-anchor="end" class="bp-caption">schematic, not to scale</text>
+              <text x="26" y="34" class="bp-caption">经典 Schrock Mo 催化剂 · d⁰ / 14e</text>
+              <text x="494" y="34" text-anchor="end" class="bp-caption">结构示意，不按比例</text>
 
               <g class="bp-part" data-bp-part="metal" tabindex="0" role="button" aria-label="查看金属中心">
                 <circle class="bp-halo" cx="260" cy="235" r="66"></circle>
@@ -297,12 +418,12 @@
                 <text x="260" y="154" text-anchor="middle" class="bp-small">2,6-iPr₂C₆H₃</text>
               </g>
 
-              <g class="bp-part" data-bp-part="chr" tabindex="0" role="button" aria-label="查看亚烷基启动基团 CHR">
+              <g class="bp-part" data-bp-part="chr" tabindex="0" role="button" aria-label="查看启动亚烷基 CHCMe₂Ph">
                 <circle class="bp-halo" cx="260" cy="382" r="82"></circle>
                 <line x1="248" y1="275" x2="248" y2="342" class="bp-bond"></line>
                 <line x1="272" y1="275" x2="272" y2="342" class="bp-bond"></line>
-                <text x="260" y="374" text-anchor="middle" class="bp-label bp-label--coral">CH–t-Bu</text>
-                <text x="260" y="402" text-anchor="middle" class="bp-small">启动基团 · syn / anti</text>
+                <text x="260" y="374" text-anchor="middle" class="bp-label bp-label--coral">CHCMe₂Ph</text>
+                <text x="260" y="402" text-anchor="middle" class="bp-small">启动亚烷基 · syn/anti 构象</text>
               </g>
 
               <g class="bp-part" data-bp-part="or-left" tabindex="0" role="button" aria-label="查看左侧烷氧基配体 OR">
@@ -322,52 +443,52 @@
             </svg>
             </div>
             <p class="swipe-hint">← 左右滑动查看全图 →</p>
-            <p class="fine">只表示连接关系，几何已理想化；真实中心为扭曲四面体，两个 OR 并不等价。NAr = 2,6-二异丙基苯基，OR = OCMe(CF₃)₂。</p>
+            <p class="fine">经典 Schrock Mo 催化剂：Mo(NAr)(CHCMe₂Ph)(OCMe(CF₃)₂)₂。图中只表示连接关系，几何已理想化；真实中心为扭曲四面体。NAr = N-2,6-iPr₂C₆H₃ 亚胺基，OR = OCMe(CF₃)₂。</p>
           </div>
 
           <div class="bp-panel">
-            <div class="bp-tabs" role="tablist" aria-label="选择催化剂零件">
-              <button type="button" class="bp-tab is-active" role="tab" aria-selected="true" data-bp-tab="or">OR 电子开关</button>
+            <div class="bp-tabs" role="tablist" aria-label="选择配体或金属中心">
+              <button type="button" class="bp-tab is-active" role="tab" aria-selected="true" data-bp-tab="or">OR 电子效应</button>
               <button type="button" class="bp-tab" role="tab" aria-selected="false" data-bp-tab="nar">NAr 位阻</button>
-              <button type="button" class="bp-tab" role="tab" aria-selected="false" data-bp-tab="chr">CHR 启动</button>
+              <button type="button" class="bp-tab" role="tab" aria-selected="false" data-bp-tab="chr">CHCMe₂Ph 亚烷基</button>
               <button type="button" class="bp-tab" role="tab" aria-selected="false" data-bp-tab="metal">Mo / W 中心</button>
             </div>
             <div class="bp-detail" data-bp-detail>
               <p class="bp-detail__kicker">ALKOXIDE LIGANDS / 02</p>
               <h4>OR：增强金属亲电性</h4>
-              <p>两个 OR 调节金属的电子性。OCMe(CF₃)₂ 的强吸电子使 Mo/W 更缺电子，烯烃配位与环加成更快；O-t-Bu 则更给电子，活性显著更低。</p>
-              <p class="bp-fact">活性上去，亲氧性也上去：强吸电子 OR 让催化剂更“挑”纯净的底物。</p>
+              <p>两个 OR 配体调节金属中心的电子性。OCMe(CF₃)₂ 的强吸电子效应使 Mo/W 更缺电子，促进烯烃配位与环加成；O-t-Bu 的给电子性较强，活性较低。</p>
+              <p class="bp-fact">吸电子 OR 提高活性，同时提高氧亲和性，降低官能团容忍性；反应通常需要无水无氧条件。</p>
             </div>
-            <div class="bp-source source-line">Schrock, Angew. Chem. Int. Ed. 2006, 45, 3748; Schrock &amp; Hoveyda, Angew. Chem. Int. Ed. 2003, 42, 4592.</div>
+            <div class="bp-source source-line">Schrock, Angew. Chem. Int. Ed. 2006, 45, 3748; Schrock &amp; Hoveyda, Angew. Chem. Int. Ed. 2003, 42, 4592；报告 02 第 10 页。</div>
             <button type="button" class="geo-original-link" data-atlas-figure="5">查看原图 R02_Mo →</button>
           </div>
         </div>
       </section>
 
-      <section class="or-section reveal" aria-labelledby="or-title">
+      <div class="content-sub reveal act2-factors-heading"><h3>影响催化剂性能的因素</h3><p>电子效应、空间位阻、syn/anti 构象、金属中心、手性配体与负载化。</p></div><section class="or-section reveal" aria-labelledby="or-title">
         <div class="data-panel">
           <div class="data-panel__copy">
             <p class="eyebrow">ONE NUMBER / 电子效应</p>
-            <h3 id="or-title">OR 配体的电子效应对活性的影响</h3>
+            <h3 id="or-title">烷氧基（OR）的电子效应</h3>
             <p class="or-number">≈ 3 × 10<sup>4</sup><small>倍</small></p>
-            <p class="lede-note">在 W(NAr)(CH–t-Bu)(OR)₂ 催化的 cis-2-戊烯复分解中（25 °C），把 O-t-Bu 换成 OCMe(CF₃)₂，原文读数从约 2 h⁻¹ 提高到约 6 × 10⁴ h⁻¹。</p>
-            <p class="lede-note">同一根配体效应也把金属变得更亲氧：活性是红利，官能团敏感性是代价。</p>
-            <p class="source-line">数据自 Schrock, Acc. Chem. Res. 1990, 23, 158–165, p.159；横轴为原文标注的“周转数 / h”，按对数刻度绘制。</p>
+            <p class="lede-note">在 W(NAr)(CH–t-Bu)(OR)₂ 催化的 cis-2-戊烯复分解中（25 °C），将 O-t-Bu 换成 OCMe(CF₃)₂，读数由约 2 h⁻¹ 提高到约 6 × 10⁴ h⁻¹。</p>
+            <p class="lede-note">吸电子 OR 在提高活性的同时增强氧亲和性，降低官能团容忍性。</p>
+            <p class="source-line">数据自 Schrock, Acc. Chem. Res. 1990, 23, 158–165, p.159；横轴为原文标注的「周转数 / h」，按对数刻度绘制。该数据体系使用 CH–t-Bu 亚烷基；上方经典 Schrock Mo 催化剂为 CHCMe₂Ph。报告 02 第 14 页。</p>
           </div>
-          <div class="or-chart" aria-label="活性对数条形图：O-t-Bu 约 2 h⁻¹，OCMe(CF3)2 约 6×10^4 h⁻¹">
+          <div class="or-chart" aria-label="活性对数条形图：O-t-Bu 约 2 h⁻¹，OCMe(CF₃)₂ 约 6×10⁴ h⁻¹">
             <div class="or-chart__head">
               <span>W(NAr)(CH–t-Bu)(OR)₂</span>
               <span>25 °C · cis-2-戊烯</span>
             </div>
             <div class="or-chart__body">
-              <div class="or-axis-label">原文读数 / h⁻¹ <span>对数刻度</span></div>
+              <div class="or-axis-label">读数 / h⁻¹ <span>对数刻度</span></div>
               <div class="or-row">
-                <span class="or-label">O-t-Bu<small>R 基给电子</small></span>
-                <div class="or-track" style="--w:6.5%"><i class="or-fill or-fill--ink"></i><b class="or-value or-value--after">2</b></div>
+                <span class="or-label">O-t-Bu<small>给电子</small></span>
+                <div class="or-track" style="--w:6.5%"><i class="or-fill or-fill--ink"></i><b class="or-value or-value--after">≈ 2</b></div>
               </div>
               <div class="or-row">
-                <span class="or-label">OCMe(CF₃)₂<small>R 基强吸电子</small></span>
-                <div class="or-track" style="--w:95.6%"><i class="or-fill or-fill--blue"></i><b class="or-value or-value--end">6 × 10⁴</b></div>
+                <span class="or-label">OCMe(CF₃)₂<small>强吸电子</small></span>
+                <div class="or-track" style="--w:95.6%"><i class="or-fill or-fill--blue"></i><b class="or-value or-value--end">≈ 6 × 10⁴</b></div>
               </div>
               <div class="or-ticks" aria-hidden="true">
                 <span>10⁰</span><span>10¹</span><span>10²</span><span>10³</span><span>10⁴</span><span>10⁵</span>
@@ -375,75 +496,87 @@
             </div>
             <div class="or-chart__foot">
               <span class="or-chip">活性 ↑</span>
-              <span class="or-chip or-chip--warm">亲氧性 ↑ · 官能团容忍性 ↓</span>
+              <span class="or-chip or-chip--warm">氧亲和性 ↑ · 官能团容忍性 ↓</span>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="ladder-section reveal" aria-labelledby="ladder-title">
-        <div class="content-sub">
-          <h3 id="ladder-title">活性与官能团兼容性的权衡</h3>
-          <p>把同一种金属中心对烯烃和常见官能团的相对反应性排成一张梯子。烯烃越靠上，催化剂越能放心地带着官能团工作。</p>
-        </div>
-        <div class="ladder-wrap">
-          <div class="ladder-caption">
-            <span>与金属中心的相对反应性 ↑</span>
-            <span>越靠上，越容易与金属中心作用</span>
-          </div>
-          <div class="ladder" role="table" aria-label="Ti、W、Mo、Ru 催化剂对官能团的相对反应性">
-            <div class="ladder-col" role="columnheader">
-              <div class="ladder-head"><b>Ti</b><small>钛</small></div>
-              <div class="ladder-cell">酸</div><div class="ladder-cell">醇 · 水</div><div class="ladder-cell">醛</div><div class="ladder-cell">酮</div><div class="ladder-cell">酯 · 酰胺</div><div class="ladder-cell is-olefin">烯烃</div>
-            </div>
-            <div class="ladder-col">
-              <div class="ladder-head"><b>W</b><small>钨</small></div>
-              <div class="ladder-cell">酸</div><div class="ladder-cell">醇 · 水</div><div class="ladder-cell">醛</div><div class="ladder-cell">酮</div><div class="ladder-cell is-olefin">烯烃</div><div class="ladder-cell">酯 · 酰胺</div>
-            </div>
-            <div class="ladder-col">
-              <div class="ladder-head"><b>Mo</b><small>钼</small></div>
-              <div class="ladder-cell">酸</div><div class="ladder-cell">醇 · 水</div><div class="ladder-cell">醛</div><div class="ladder-cell is-olefin">烯烃</div><div class="ladder-cell">酮</div><div class="ladder-cell">酯 · 酰胺</div>
-            </div>
-            <div class="ladder-col ladder-col--late">
-              <div class="ladder-head"><b>Ru</b><small>钌</small></div>
-              <div class="ladder-cell is-olefin">烯烃</div><div class="ladder-cell">酸</div><div class="ladder-cell">醇 · 水</div><div class="ladder-cell">醛</div><div class="ladder-cell">酮</div><div class="ladder-cell">酯 · 酰胺</div>
-            </div>
-          </div>
-        </div>
-        <p class="ladder-note"><strong>前周期金属的边界，就写在这张排序里。</strong> Ti、W、Mo 仍把酸、醇、水、醛等放在烯烃之前；Ru 则把烯烃放在最上方。亲氧性既是前周期金属高活性的来源，也是它们必须避开官能团的原因。</p>
-        <p class="source-line">据 Trnka &amp; Grubbs, Acc. Chem. Res. 2001, 34, 18–29（报告 02 图 22）重排；沿箭头方向为相对反应性升高。</p>
-      </section>
-
-      <section aria-labelledby="ledger-title">
+      <section aria-labelledby="ledger-title" class="act2-ledger-section reveal">
         <div class="content-sub reveal">
-          <h3 id="ledger-title">配体设计的权衡</h3>
-          <p>催化剂设计从来不是“所有指标一起变好”。每一行都是一个需要拿捏的天平。</p>
+          <h3 id="ledger-title">设计变量与性能权衡</h3>
+          <p>设计变量与活性、稳定性、选择性的对应关系见下表。</p>
         </div>
         <div class="ledger reveal" role="table" aria-label="设计变量与活性、稳定性、选择性的关系">
           <div class="ledger__row ledger__head" role="row">
             <div class="ledger__name">设计变量</div><div>活性</div><div>稳定性</div><div>选择性</div>
           </div>
-          <div class="ledger__row" role="row"><div class="ledger__name">电子效应<small>OR</small></div><div>吸电子 OR 提高活性</div><div>亲氧性增强，稳定性下降</div><div>影响较小</div></div>
-          <div class="ledger__row" role="row"><div class="ledger__name">空间位阻<small>NAr / OR</small></div><div>位阻过大降低底物接近</div><div>抑制双分子分解，稳定性提高</div><div>手性环境增强时可提高</div></div>
-          <div class="ledger__row" role="row"><div class="ledger__name">syn / anti<small>构象</small></div><div>影响引发与增长速率</div><div>影响中间体稳定性</div><div>影响底物接近面与产物立构</div></div>
-          <div class="ledger__row" role="row"><div class="ledger__name">金属中心<small>Mo / W / Re</small></div><div>Mo 通常活性更高</div><div>W 较稳定，Re 有独特反应性</div><div>依赖配体与底物</div></div>
-          <div class="ledger__row" role="row"><div class="ledger__name">手性二醇<small>chiral diol</small></div><div>取决于配体</div><div>提供手性环境</div><div>提高不对称 RCM / ROMP 选择性</div></div>
-          <div class="ledger__row" role="row"><div class="ledger__name">负载化<small>SiO₂</small></div><div>位点隔离后活性改变</div><div>抑制双分子失活</div><div>取决于载体与配体</div></div>
+          <div class="ledger__row" role="row"><div class="ledger__name">电子效应<small>OR</small></div><div data-label="活性">吸电子 OR 提高活性</div><div data-label="稳定性">氧亲和性增强，稳定性下降</div><div data-label="选择性">影响较小</div></div>
+          <div class="ledger__row" role="row"><div class="ledger__name">空间位阻<small>NAr / OR</small></div><div data-label="活性">位阻过大降低底物接近速率</div><div data-label="稳定性">抑制双分子失活，稳定性提高</div><div data-label="选择性">手性环境增强时可提高选择性</div></div>
+          <div class="ledger__row" role="row"><div class="ledger__name">syn / anti<small>构象</small></div><div data-label="活性">影响引发与增长速率</div><div data-label="稳定性">影响中间体稳定性</div><div data-label="选择性">影响底物接近面与产物立构</div></div>
+          <div class="ledger__row" role="row"><div class="ledger__name">金属中心<small>Mo / W / Re</small></div><div data-label="活性">Mo 通常活性更高</div><div data-label="稳定性">W 较稳定，Re 具有独特反应性</div><div data-label="选择性">依赖配体与底物</div></div>
+          <div class="ledger__row" role="row"><div class="ledger__name">手性二醇<small>chiral diol</small></div><div data-label="活性">对活性影响取决于配体</div><div data-label="稳定性">手性环境提供立体控制</div><div data-label="选择性">提高不对称 RCM / ROMP 选择性</div></div>
+          <div class="ledger__row" role="row"><div class="ledger__name">负载化<small>SiO₂</small></div><div data-label="活性">位点隔离后活性改变</div><div data-label="稳定性">抑制双分子失活，提高稳定性</div><div data-label="选择性">取决于载体与配体</div></div>
         </div>
-        <div class="pull-quote reveal">
-          <span class="pull-quote__mark">“</span>
-          <p>没有免费的午餐。前周期金属给了你分子级别的设计精度，也把“怕水、怕氧、怕官能团”一起写进了配体。</p>
-          <div class="pull-quote__source">报告 02 · 设计变量与性能权衡</div>
-        </div>
-        <ul class="open-questions reveal">
-          <li><b>氧亲和性</b><span>高活性与官能团容忍性仍然拉扯；反应常需无水无氧。</span></li>
-          <li><b>活性 vs 寿命</b><span>双分子失活路径仍需抑制；负载化是解法之一，不是终点。</span></li>
-          <li><b>手性范围</b><span>不对称 RCM / ROMP 的底物范围与对映选择性仍待拓展。</span></li>
-          <li><b>表面化学</b><span>将明确催化剂接枝到 SiO₂，把均相配体设计延伸到表面有机金属化学。</span></li>
-        </ul>
-        <p class="source-line">Schrock, Angew. Chem. Int. Ed. 2006, 45, 3748; Schrock &amp; Hoveyda, Angew. Chem. Int. Ed. 2003, 42, 4592; Basset, Copéret 等负载化工作。</p>
+        <p class="source-line">Schrock, Angew. Chem. Int. Ed. 2006, 45, 3748; Schrock &amp; Hoveyda, Angew. Chem. Int. Ed. 2003, 42, 4592; Basset, Copéret 等负载化工作；报告 02 第 20 页。</p>
       </section>
-    </div>
+    <section class="act2-boundary reveal" aria-labelledby="boundary-title"><div class="content-sub reveal"><h3 id="boundary-title">前周期体系的边界</h3></div><section class="ladder-section reveal" aria-labelledby="ladder-title">
+        <div class="content-sub">
+          <h3 id="ladder-title">官能团容忍性</h3>
+          <p>按金属排序的相对反应性排名：每列对应一种金属中心，排名 1 为相对反应性最高，6 为最低。</p>
+        </div>
+        <div class="ladder-wrap">
+          <div class="ladder-caption">
+            <span>相对反应性排名（每列独立）：1 最高 → 6 最低</span>
+            <span>按金属中心排序；同一列中越靠上，相对反应性越高</span>
+          </div>
+          <div class="ladder" role="table" aria-label="Ti、W、Mo、Ru 催化剂对官能团的相对反应性">
+            <div class="ladder-col" role="columnheader">
+              <div class="ladder-head"><b>Ti</b><small>钛</small></div>
+              <div class="ladder-cell" data-rank="1">酸</div><div class="ladder-cell" data-rank="2">醇 · 水</div><div class="ladder-cell" data-rank="3">醛</div><div class="ladder-cell" data-rank="4">酮</div><div class="ladder-cell" data-rank="5">酯 · 酰胺</div><div class="ladder-cell is-olefin" data-rank="6">烯烃</div>
+            </div>
+            <div class="ladder-col">
+              <div class="ladder-head"><b>W</b><small>钨</small></div>
+              <div class="ladder-cell" data-rank="1">酸</div><div class="ladder-cell" data-rank="2">醇 · 水</div><div class="ladder-cell" data-rank="3">醛</div><div class="ladder-cell" data-rank="4">酮</div><div class="ladder-cell is-olefin" data-rank="5">烯烃</div><div class="ladder-cell" data-rank="6">酯 · 酰胺</div>
+            </div>
+            <div class="ladder-col">
+              <div class="ladder-head"><b>Mo</b><small>钼</small></div>
+              <div class="ladder-cell" data-rank="1">酸</div><div class="ladder-cell" data-rank="2">醇 · 水</div><div class="ladder-cell" data-rank="3">醛</div><div class="ladder-cell is-olefin" data-rank="4">烯烃</div><div class="ladder-cell" data-rank="5">酮</div><div class="ladder-cell" data-rank="6">酯 · 酰胺</div>
+            </div>
+            <div class="ladder-col ladder-col--late">
+              <div class="ladder-head"><b>Ru</b><small>钌</small></div>
+              <div class="ladder-cell is-olefin" data-rank="1">烯烃</div><div class="ladder-cell" data-rank="2">酸</div><div class="ladder-cell" data-rank="3">醇 · 水</div><div class="ladder-cell" data-rank="4">醛</div><div class="ladder-cell" data-rank="5">酮</div><div class="ladder-cell" data-rank="6">酯 · 酰胺</div>
+            </div>
+          </div>
+        </div>
+        <p class="ladder-note">Ti、W、Mo 对酸、醇、水、醛、酮、酯、酰胺等官能团的相对反应性高于烯烃；Ru 的相对反应性排序不同，烯烃位于最高位。前周期金属的氧亲和性使反应通常需要无水无氧条件，限制了应用范围；Ru 催化剂对官能团的容忍性更高。</p>
+        <p class="source-line">据 Trnka &amp; Grubbs, Acc. Chem. Res. 2001, 34, 18–29（报告 02 第 22 页）整理；每列独立排序，1 为相对反应性最高，6 为最低。</p>
+      </section>
+
+      <section class="chem-selectivity reveal" aria-labelledby="selectivity-title">
+  <div class="content-sub">
+    <h3 id="selectivity-title">化学选择性的边界</h3>
+    <p>以下按控制层次列出典型现象及对化学选择性的意义。</p>
+  </div>
+  <table class="chem-selectivity__table">
+    <thead><tr><th scope="col">控制层次</th><th scope="col">典型现象</th><th scope="col">对化学选择性的意义</th></tr></thead>
+    <tbody>
+      <tr><th scope="row" data-label="控制层次">底物电子效应</th><td data-label="典型现象">富电子苯乙烯 + 末端烯烃 → 交叉复分解；缺电子硝基苯乙烯 → 约 40% 同二聚体</td><td data-label="对化学选择性的意义">电子匹配设定基本竞争顺序</td></tr>
+      <tr><th scope="row" data-label="控制层次">底物位阻与环张力</th><td data-label="典型现象">末端烯烃通常快于内部烯烃；张力环优先开环</td><td data-label="对化学选择性的意义">底物接近与环张力主导</td></tr>
+      <tr><th scope="row" data-label="控制层次">催化剂金属中心</th><td data-label="典型现象">Mo 3d 不与丙二烯发生交叉复分解；Ru 58a 可以</td><td data-label="对化学选择性的意义">金属本身可改变化学选择性</td></tr>
+      <tr><th scope="row" data-label="控制层次">催化剂配体</th><td data-label="典型现象">OR 电子效应、NAr/OR 位阻可调</td><td data-label="对化学选择性的意义">可调，但系统数据有限</td></tr>
+    </tbody>
+  </table>
+  <p class="chem-selectivity__note">Mo 3d 与 Ru 58a 为原文中的催化剂编号；丙二烯为 allene。</p>
+  <p class="chem-selectivity__conclusion">前周期 Mo/W 的化学选择性多由底物控制；催化剂系统的调控有限。化学选择性的系统调控仍是前周期体系的边界之一。</p>
+  <p class="source-line">Schrock &amp; Hoveyda, Angew. Chem. Int. Ed. 2003, 42, 4592–4633, Section 4.1; Schrock, Acc. Chem. Res. 1990, 23, 158–165；报告 02 第 23 页。</p>
+</section><div class="content-sub reveal open-heading"><h3 id="open2-title">尚未解决的问题</h3></div><ul class="open-questions reveal">
+          <li><b>氧亲和性</b><span>前周期金属的氧亲和性与官能团敏感性仍然存在。</span></li>
+          <li><b>高活性与长寿命</b><span>高活性与长寿命难以兼得；双分子失活路径仍需抑制。</span></li>
+          <li><b>手性催化剂</b><span>手性催化剂的底物范围与对映选择性仍需拓展。</span></li>
+          <li><b>负载化与回收</b><span>负载化、催化剂回收与原位生成方法仍有改进空间。</span></li>
+        </ul>
+        <p class="source-line">Grubbs, Angew. Chem. Int. Ed. 2006, 45, 3760–3765; Hoveyda &amp; Zhugralin, Nature 2007, 450, 243–251；报告 02 第 24 页。</p></section></div>
   </section>
 
   <!-- ============================================================ ACT 03 -->

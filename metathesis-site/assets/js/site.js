@@ -319,26 +319,26 @@
       metal: {
         kicker: 'THE CENTER / 01',
         title: '高氧化态 Mo / W 中心',
-        text: 'd⁰、四配位、14e 的 Mo/W 中心具有较强亲电性，并保留一个空配位点。烯烃由该空位配位，金属的 Lewis 酸性促进环加成。',
-        fact: 'Mo 的金属杂环丁烷通常更易开环，活性较高；同时更亲氧，对水氧更敏感。'
+        text: 'd⁰、四配位、14e 的 Mo/W 中心具有强亲电性和空配位点；烯烃在该空位配位，金属的 Lewis 酸性促进环加成。',
+        fact: 'Mo 的金属杂环丁烷更易开环，Mo 类似物通常活性更高；同时氧亲和性更强，对水、氧更敏感。'
       },
       or: {
         kicker: 'ALKOXIDE LIGANDS / 02',
         title: 'OR：增强金属亲电性',
-        text: '两个 OR 配体调节金属中心的电子性。OCMe(CF₃)₂ 的强吸电子效应使 Mo/W 更缺电子，促进烯烃配位与环加成；O-t-Bu 给电子性更强，活性显著较低。',
-        fact: '吸电子 OR 提高活性，也提高亲氧性，因此需要更严格的无水无氧条件。'
+        text: '两个 OR 配体调节金属中心的电子性质。OCMe(CF₃)₂ 的强吸电子效应使 Mo/W 更缺电子，促进烯烃配位与环加成；O-t-Bu 的给电子性较强，活性较低。',
+        fact: '吸电子 OR 提高活性，同时提高氧亲和性，降低官能团容忍性；反应通常需要无水无氧条件。'
       },
       nar: {
         kicker: 'IMIDO LIGAND / 03',
-        title: 'NAr：空间位阻屏蔽',
-        text: '2,6-二异丙基苯基亚胺基（NAr）与两个 OR 一起限定底物接近面；它屏蔽金属中心的一部分，同时保留空位。',
-        fact: '改变 NAr 取代基可调节活性、稳定性与选择性。'
+        title: 'NAr：空间位阻与金属中心保护',
+        text: 'NAr（2,6-iPr₂C₆H₃）亚胺基配体提供位阻并保护金属中心，同时保留空配位点；NAr 与 OR 共同限定底物接近面。',
+        fact: '大位阻 NAr/OR 抑制双分子失活；位阻过小导致双分子失活，位阻过大阻碍底物接近。'
       },
       chr: {
         kicker: 'ALKYLIDENE / 04',
-        title: 'CHR：启动基团与构象',
-        text: 'CH–t-Bu 是启动基团，也是催化循环的起点。syn/anti 构象中 R 基取向不同，底物接近面与产物构型随之改变。',
-        fact: '室温下 syn 构象通常占优；构象互变速率影响选择性的保留。'
+        title: 'CHCMe₂Ph：启动亚烷基与 syn/anti 构象',
+        text: '经典 Schrock 催化剂中，Mo=CHCMe₂Ph 为启动亚烷基；syn/anti 构象中 R 基取向不同，底物接近面与产物立构随之改变。',
+        fact: '室温下 syn 构象通常占多数，syn/anti 互变可能较慢；OR 可改变 Mo=C 旋转速率。'
       }
     };
     function setBlueprint(key, immediate = false) {
