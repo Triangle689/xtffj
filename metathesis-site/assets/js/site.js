@@ -244,25 +244,31 @@
   if (stageRoot) {
     const tabs = $$('[data-stage-tab]', stageRoot);
     const panels = $$('[data-stage-panel]', stageRoot);
-    function setStage(n) {
+    function markStage(n) {
       tabs.forEach(tab => {
         const active = tab.dataset.stageTab === String(n);
         tab.classList.toggle('is-active', active);
         tab.setAttribute('aria-selected', active ? 'true' : 'false');
       });
-      panels.forEach(panel => {
-        const active = panel.dataset.stagePanel === String(n);
-        panel.hidden = !active;
-        if (active) {
-          panel.classList.remove('is-switching');
-          // restart the subtle swap animation
-          void panel.offsetWidth;
-          panel.classList.add('is-switching');
-        }
-      });
     }
-    tabs.forEach(tab => tab.addEventListener('click', () => setStage(tab.dataset.stageTab)));
-    setStage(1);
+    function scrollToStage(n) {
+      const panel = panels.find(p => p.dataset.stagePanel === String(n));
+      if (panel) panel.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+    }
+    tabs.forEach(tab => tab.addEventListener('click', () => {
+      markStage(tab.dataset.stageTab);
+      scrollToStage(tab.dataset.stageTab);
+    }));
+    panels.forEach(panel => { panel.hidden = false; });
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) markStage(entry.target.dataset.stagePanel);
+        });
+      }, { rootMargin: '-18% 0px -62% 0px', threshold: 0.01 });
+      panels.forEach(panel => io.observe(panel));
+    }
+    markStage(1);
   }
 
   /* ---------------------------------------------------------------- mechanism lab */

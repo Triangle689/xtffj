@@ -120,7 +120,27 @@
   <!-- ============================================================ ACT 01 -->
 
   <section class="act" id="act-1" aria-labelledby="act1-title">
-    <div class="wrap">
+    <style id="act1-local-style">
+#act-1 .stage { overflow: visible; }
+#act-1 .stage__tabs { position: sticky; top: 84px; align-self: start; background: var(--paper-2); z-index: 2; }
+#act-1 .stage__panel + .stage__panel { border-top: 1px solid var(--rule); }
+#act-1 .stage__panel { scroll-margin-top: 84px; }
+#act-1 .stage__evidence { margin-top: 22px; }
+#act-1 .stage__evidence > .content-sub { display: block; margin-bottom: 10px; }
+#act-1 .stage__evidence .evidence { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 0; }
+#act-1 .stage__evidence .evidence__item:nth-child(2) { border-right: 0; }
+#act-1 .stage__evidence .evidence__item:nth-child(3), #act-1 .stage__evidence .evidence__item:nth-child(4) { border-top: 1px solid var(--rule); }
+#act-1 .stage__evidence .evidence__item:nth-child(3) { padding-left: 0; }
+#act-1 .stage__evidence .evidence__conclusion { margin-top: 12px; }
+@media (max-width: 980px) { #act-1 .stage__tabs { position: static; } }
+@media (max-width: 760px) {
+  #act-1 .stage__evidence .evidence { grid-template-columns: 1fr; }
+  #act-1 .stage__evidence .evidence__item, #act-1 .stage__evidence .evidence__item:not(:first-child), #act-1 .stage__evidence .evidence__item:nth-child(3) { padding: 14px 0; border-right: 0; border-top: 1px solid var(--rule); }
+  #act-1 .stage__evidence .evidence__item:first-child { border-top: 0; }
+}
+
+body.mode-atlas #act-1 p { display: block !important; }
+</style><div class="wrap">
       <header class="act-head reveal">
         <div class="act-head__no" aria-hidden="true">01</div>
         <div class="act-head__main">
@@ -139,7 +159,7 @@
       <section aria-labelledby="stage-title">
         <div class="content-sub reveal">
           <h3 id="stage-title">路线图：四个阶段</h3>
-          <p>从工业观察到诺奖方法。点击左侧时间片切换。</p>
+          <p>左侧为四个阶段索引；点击可定位到对应阶段。</p>
         </div>
 
         <div class="stage reveal" data-stage>
@@ -158,36 +178,43 @@
                 <p class="stage__place">发现：三个实验室，三种「重排」</p>
                 <ul class="stage__events">
                   <li><b>DuPont 1955/1960</b><span>降冰片烯聚合 · Ti</span></li><li><b>Natta 1964</b><span>环戊烯开环聚合 · Mo/W</span></li><li><b>Banks and Bailey 1964</b><span>丙烯歧化 · Mo/W</span></li><li><b>1967</b><span>Calderon、Chen、Scott 首次使用「metathesis」；把 ROMP 与无环烯烃歧化统一为同一反应</span></li><li><b>1972</b><span>Acc. Chem. Res.：早期领域的系统总结</span></li></ul>
-                <div class="stage__media"><figure class="stage-fig"><img src="assets/plates/early-labs.webp" alt="早期 Mo/W 体系的开环/交叉产物" loading="lazy"><figcaption>报告 01 第 4 页：Mo/W 体系的开环与交叉产物</figcaption></figure><figure class="stage-fig"><img src="assets/plates/calderon-1967.webp" alt="Calderon 1967 的两种提议机理" loading="lazy"><figcaption>报告 01 第 5 页：Calderon 1967 的两种提议机理</figcaption></figure></div><p class="stage__quote">本质都是 C=C 键的重新分配。命名 = 概念操作：把分散的现象变成「一个领域」。</p>
+                <div class="stage__media"><figure class="stage-fig"><img src="assets/plates/early-labs.webp" alt="早期 Mo/W 体系的开环/交叉产物" loading="lazy"><figcaption>报告 01 第 4 页：Mo/W 体系的开环与交叉产物</figcaption></figure><figure class="stage-fig"><img src="assets/plates/calderon-1967.webp" alt="Calderon 1967 的两种提议机理" loading="lazy"><figcaption>报告 01 第 5 页：Calderon 1967 的两种提议机理</figcaption></figure><figure class="stage-fig"><img src="assets/plates/early-history.webp" alt="早期工业、均相与金属卡宾三条路线" loading="lazy"><figcaption>报告 01 第 4 页：多相/均相/金属卡宾三条早期路线</figcaption></figure></div><p class="stage__quote">本质都是 C=C 键的重新分配。命名 = 概念操作：把分散的现象变成「一个领域」。</p>
                 <p class="stage__cite source-line">Anderson &amp; Merckling, U.S. Patent 2,721,189, 1955; Truett et al., J. Am. Chem. Soc. 1960, 82, 2337; Natta et al., Angew. Chem. Int. Ed. 1964, 3, 723; Banks &amp; Bailey, Ind. Eng. Chem. Prod. Res. Dev. 1964, 3, 170; Calderon, Chen &amp; Scott, Tetrahedron Lett. 1967, 8, 3327; Calderon, Acc. Chem. Res. 1972, 5, 127.</p>
               </div>
             </div>
 
-            <div class="stage__panel" role="tabpanel" data-stage-panel="2" hidden>
+            <div class="stage__panel" role="tabpanel" data-stage-panel="2">
               <div class="stage__year">1971–1980<small>02 / MECHANISM</small></div>
               <div class="stage__body">
                 <h3>Chauvin 的推理：从「成对交换」到「亚烷基交换」</h3>
                 <p class="stage__place">旧模型：准环丁烷（成对交换）；旧模型解释不了产物分布</p>
                 <ul class="stage__events">
                   <li><b>1971</b><span>Hérisson &amp; Chauvin：金属卡宾 / 金属杂环丁烷机理</span></li><li><b>1974</b><span>Casey：金属卡宾 + 烯烃 → 金属杂环丁烷/环丙烷</span></li><li><b>1975/76</b><span>Grubbs：独立的机理实验，支持金属卡宾机理</span></li><li><b>1978/80</b><span>Tebbe 试剂；钛体系分步复分解</span></li></ul>
-                <div class="stage__media"><figure class="stage-fig"><img src="assets/plates/pairwise-model.webp" alt="旧模型：成对交换" loading="lazy"><figcaption>报告 01 第 7 页：旧模型「成对交换」</figcaption></figure><figure class="stage-fig"><img src="assets/plates/chauvin-simple.webp" alt="金属卡宾—金属杂环丁烷循环" loading="lazy"><figcaption>报告 01 第 9 页：金属卡宾—金属杂环丁烷循环</figcaption></figure></div><p class="stage__quote">不饱和片段在催化剂上守恒；产物呈统计分布；反应不是「成对、连续」的交换。C9 : C10 : C11 = 1 : 2 : 1。</p>
+                <div class="stage__media"><figure class="stage-fig"><img src="assets/plates/pairwise-model.webp" alt="旧模型：成对交换" loading="lazy"><figcaption>报告 01 第 7 页：旧模型「成对交换」</figcaption></figure><figure class="stage-fig"><img src="assets/plates/chauvin-simple.webp" alt="金属卡宾—金属杂环丁烷循环" loading="lazy"><figcaption>报告 01 第 9 页：金属卡宾—金属杂环丁烷循环</figcaption></figure><figure class="stage-fig"><img src="assets/plates/historical-models.webp" alt="早期提出后被否决的中间体" loading="lazy"><figcaption>报告 01 第 7 页：早期提出后被否决的中间体（WRONG TURNS）</figcaption></figure><figure class="stage-fig"><img src="assets/plates/c9-distribution.webp" alt="环戊烯与 2-戊烯共反应：C9 : C10 : C11 = 1 : 2 : 1" loading="lazy"><figcaption>报告 01 第 8 页：环戊烯与 2-戊烯共反应，C9 : C10 : C11 = 1 : 2 : 1</figcaption></figure><figure class="stage-fig"><img src="assets/plates/validation-evidence.webp" alt="验证：同位素、模型卡宾与钛体系" loading="lazy"><figcaption>报告 01 第 10 页：Grubbs 同位素实验、Casey/Katz 模型卡宾、Tebbe/Howard 钛体系</figcaption></figure></div><p class="stage__quote">不饱和片段在催化剂上守恒；产物呈统计分布；反应不是「成对、连续」的交换。C9 : C10 : C11 = 1 : 2 : 1。</p>
                 <p class="stage__cite source-line">Hérisson &amp; Chauvin, Makromol. Chem. 1971, 141, 161; Chauvin, Angew. Chem. Int. Ed. 2006, 45, 3740; Casey &amp; Burkhardt, J. Am. Chem. Soc. 1974, 96, 7808; Grubbs et al., J. Am. Chem. Soc. 1975, 97, 3265; 1976, 98, 3478; Tebbe et al., J. Am. Chem. Soc. 1978, 100, 3611; Howard, Lee &amp; Grubbs, J. Am. Chem. Soc. 1980, 102, 6876.</p>
-              </div>
+              <div class="stage__evidence reveal"><div class="content-sub reveal"><h3>验证：独立实验、金属卡宾模型、金属杂环丁烷</h3><p>旧模型解释不了产物分布。</p></div><section class="evidence reveal" aria-label="独立证据">
+        <div class="evidence__item"><span class="year">1974</span><h4>Casey</h4><p>Casey 与 Katz 的模型卡宾配合物提供旁证；金属卡宾 + 烯烃 → 金属杂环丁烷/环丙烷。</p></div>
+        <div class="evidence__item"><span class="year">1975–76</span><h4>Grubbs</h4><p>1,7-辛二烯的氘代 RCM 实验，乙烯同位素分布支持金属卡宾机理。</p></div>
+        <div class="evidence__item"><span class="year">1978</span><h4>Tebbe</h4><p>Tebbe 试剂</p></div>
+        <div class="evidence__item"><span class="year">1980</span><h4>Howard</h4><p>钛体系分步复分解</p></div>
+      </section>
+
+      <div class="evidence__conclusion">共同结论：金属卡宾/金属杂环丁烷是关键中间体。</div><p class="source-line">原始文献：Grubbs et al., <i>J. Am. Chem. Soc.</i> 1975, 97, 3265; 1976, 98, 3478; Katz &amp; McGinnis, <i>J. Am. Chem. Soc.</i> 1975, 97, 1592; Casey &amp; Burkhardt, <i>J. Am. Chem. Soc.</i> 1974, 96, 7808; Tebbe et al., <i>J. Am. Chem. Soc.</i> 1978, 100, 3611; Howard, Lee &amp; Grubbs, <i>J. Am. Chem. Soc.</i> 1980, 102, 6876；报告 01 第 10 页。</p></div></div>
             </div>
 
-            <div class="stage__panel" role="tabpanel" data-stage-panel="3" hidden>
+            <div class="stage__panel" role="tabpanel" data-stage-panel="3">
               <div class="stage__year">1990–2002<small>03 / CATALYSTS</small></div>
               <div class="stage__body">
                 <h3>Schrock 的精确与 Grubbs 的实用：谁丰富了催化剂？</h3>
                 <p class="stage__place">Schrock 的关键词：precision（精确）；Grubbs 的关键词：practicality（实用）</p>
                 <ul class="stage__events">
                   <li><b>1990</b><span>Mo(NAr)(CHR)(OR′)₂；Well-defined：每个配体、每个位点都已知；活性/选择性可设计：ROMP、不对称复分解</span></li><li><b>1992</b><span>Grubbs I：(PCy₃)₂Cl₂Ru=CHPh</span></li><li><b>1999</b><span>Grubbs II：NHC 配体</span></li><li><b>2001 之后</b><span>NHC、手性、Z-选择性——催化剂越来越「可编程」；ADC–Ru / Adamantyl chelate / Dithiolate</span></li></ul>
-                <div class="stage__media"><figure class="stage-fig"><img src="assets/plates/catalyst-gallery.webp" alt="催化剂家族树" loading="lazy"><figcaption>报告 01 第 14 页：催化剂家族树</figcaption></figure><figure class="stage-fig"><img src="assets/plates/grubbs-ii.webp" alt="Grubbs II：NHC 配体" loading="lazy"><figcaption>报告 01 第 13 页：Grubbs II（NHC 配体）</figcaption></figure></div><p class="stage__quote">从配体到选择性：催化剂设计成为一门学问，一个共同体持续迭代。</p>
+                <div class="stage__media"><figure class="stage-fig"><img src="assets/plates/catalyst-gallery.webp" alt="催化剂家族树" loading="lazy"><figcaption>报告 01 第 14 页：催化剂家族树</figcaption></figure><figure class="stage-fig"><img src="assets/plates/grubbs-ii.webp" alt="Grubbs II：NHC 配体" loading="lazy"><figcaption>报告 01 第 13 页：Grubbs II（NHC 配体）</figcaption></figure><figure class="stage-fig"><img src="assets/plates/schrock-catalyst.webp" alt="Schrock 的 Mo/W 亚烷基催化剂" loading="lazy"><figcaption>报告 01 第 12 页：Schrock 的 Mo/W 亚烷基催化剂</figcaption></figure></div><p class="stage__quote">从配体到选择性：催化剂设计成为一门学问，一个共同体持续迭代。</p>
                 <p class="stage__cite source-line">Schrock et al., J. Am. Chem. Soc. 1990, 112, 3875; Nguyen et al., J. Am. Chem. Soc. 1992, 114, 3974; Scholl et al., Org. Lett. 1999, 1, 953; Grubbs, Angew. Chem. Int. Ed. 2006, 45, 3760; Samojłowicz et al., Chem. Rev. 2009, 109, 3708; Vougioukalakis &amp; Grubbs, Chem. Rev. 2010, 110, 1746.</p>
               </div>
             </div>
 
-            <div class="stage__panel" role="tabpanel" data-stage-panel="4" hidden>
+            <div class="stage__panel" role="tabpanel" data-stage-panel="4">
               <div class="stage__year">2005<small>04 / NOBEL</small></div>
               <div class="stage__body">
                 <h3>诺奖三人组：三条链，一个方法</h3>
@@ -202,14 +229,7 @@
         </div>
       </section>
 
-      <div class="content-sub reveal"><h3>验证：独立实验、金属卡宾模型、金属杂环丁烷</h3><p>旧模型解释不了产物分布。</p></div><section class="evidence reveal" aria-label="独立证据">
-        <div class="evidence__item"><span class="year">1974</span><h4>Casey</h4><p>金属卡宾 + 烯烃 → 金属杂环丁烷/环丙烷</p></div>
-        <div class="evidence__item"><span class="year">1975–76</span><h4>Grubbs</h4><p>独立的机理实验，支持金属卡宾机理</p></div>
-        <div class="evidence__item"><span class="year">1978</span><h4>Tebbe</h4><p>Tebbe 试剂</p></div>
-        <div class="evidence__item"><span class="year">1980</span><h4>Howard</h4><p>钛体系分步复分解</p></div>
-      </section>
-
-      <div class="evidence__conclusion">共同结论：金属卡宾/金属杂环丁烷是关键中间体。</div><section class="lab reveal" aria-labelledby="lab-title">
+      <section class="lab reveal" aria-labelledby="lab-title">
         <div class="lab__head">
           <div>
             <p class="eyebrow">MECHANISM BENCH / CHAUVIN CYCLE</p>
@@ -581,7 +601,50 @@
 
   <!-- ============================================================ ACT 03 -->
   <section class="act" id="act-3" aria-labelledby="act3-title">
-    <div class="wrap">
+    <style id="act3-local-style">
+#act-3 .r03-detail { margin-top: 54px; }
+#act-3 .r03-detail > .content-sub { margin-bottom: 18px; }
+#act-3 .r03-detail > .r03-header { margin-top: 0; }
+#act-3 .r03-slide {
+  display: grid; grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr); gap: 22px;
+  margin-top: 16px; padding: 20px 22px; border: 1px solid var(--rule); border-radius: 8px;
+  background: rgba(255,255,255,.55);
+}
+#act-3 .r03-slide__head {
+  grid-column: 1 / -1; display: flex; align-items: baseline; gap: 12px;
+  border-bottom: 1px solid var(--rule); padding-bottom: 11px;
+}
+#act-3 .r03-slide__no { font: 600 10px/1.3 var(--mono); color: var(--ink-3); letter-spacing: .06em; white-space: nowrap; }
+#act-3 .r03-slide h4 { margin: 0; font: 600 20px/1.4 var(--serif); letter-spacing: -.02em; }
+#act-3 .r03-slide__copy ul { margin: 0; padding: 0; list-style: none; }
+#act-3 .r03-slide__copy li { position: relative; padding-left: 15px; margin-top: 8px; color: var(--ink-2); font-size: 13px; line-height: 1.7; }
+#act-3 .r03-slide__copy li::before { content: ""; position: absolute; left: 0; top: .7em; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+#act-3 .r03-slide__caption { margin-top: 12px; color: var(--ink-3); font-size: 11px; line-height: 1.55; }
+#act-3 .r03-slide__source { margin-top: 10px; color: var(--ink-3); font-size: 10.5px; line-height: 1.55; }
+#act-3 .r03-slide__figs { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; align-items: start; }
+#act-3 .r03-slide__figs img { display: block; width: 100%; height: auto; border: 1px solid var(--rule-2); background: #fff; }
+#act-3 .r03-slide--text .r03-slide__copy { grid-column: 1 / -1; }
+#act-3 .r03-slide--text .r03-slide__copy ul { columns: 2; column-gap: 34px; }
+#act-3 .r03-slide--text .r03-slide__copy li { break-inside: avoid; }
+@media (max-width: 900px) {
+  #act-3 .r03-slide { grid-template-columns: 1fr; gap: 16px; }
+  #act-3 .r03-slide__figs { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 560px) {
+  #act-3 .r03-slide { padding: 15px 14px; }
+  #act-3 .r03-slide__figs { grid-template-columns: 1fr; }
+  #act-3 .r03-slide--text .r03-slide__copy ul { columns: 1; }
+  #act-3 .r03-slide h4 { font-size: 17px; }
+}
+
+#act-3 .r03-slide__figs .r03-slide__caption { grid-column: 1 / -1; }
+#act-3 .r03-apps { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 24px; }
+#act-3 .r03-apps h5 { margin: 0 0 8px; font: 600 14px/1.4 var(--sans); color: var(--ink); }
+#act-3 .r03-apps p { margin: 0 0 9px; color: var(--ink-2); font-size: 12.5px; line-height: 1.7; }
+@media (max-width: 900px) { #act-3 .r03-apps { grid-template-columns: 1fr; } }
+
+body.mode-atlas #act-3 p { display: block !important; }
+</style><div class="wrap">
       <header class="act-head reveal">
         <div class="act-head__no" aria-hidden="true">03</div>
         <div class="act-head__main">
@@ -607,7 +670,11 @@
 </div><figure class="ppt-wide reveal">
   <img src="assets/plates/five-classes.webp" alt="五类代表性分子型复分解催化剂的结构与取代关系" loading="lazy">
   <figcaption>图 1　五类代表性分子型复分解催化剂的结构与取代关系；Schrock 型（Mo）仅作对照，Grubbs 型（Ru）为本报告对象。报告 03 第 3 页；Grau et al., Chem. Eur. J. 2022, 28, e202201414。</figcaption>
-</figure><section aria-labelledby="criteria-title">
+</figure><section class="r03-detail reveal"><article class="r03-slide" id="r03-s4">
+  <div class="r03-slide__head"><span class="r03-slide__no">报告 03 · 04</span><h4>Chauvin 循环的四步</h4></div>
+  <div class="r03-slide__copy"><ul><li>① 烯烃配位</li><li>② 环加成</li><li>③ 环消除</li><li>④ 释放</li></ul><p class="r03-slide__source">Chauvin, Y. Angew. Chem. Int. Ed. 2006, 45, 3740</p></div>
+  <div class="r03-slide__figs"><figure><img src="assets/report03/s04_02.webp" alt="Chauvin 循环的四步" loading="lazy"></figure><p class="r03-slide__caption">图 2 Chauvin 循环的四个基元步骤</p></div>
+</article></section><section aria-labelledby="criteria-title">
         <div class="content-sub reveal">
           <h3 id="criteria-title">判定催化循环的三条判据</h3>
           <p>三条判据回答「机理是否成立」，不回答「能否用于合成」；闭合循环必须靠 TON 独立确认。</p>
@@ -677,7 +744,11 @@
         <p class="source-line topology-source source-line--keep">图 4–6 取自 Grau, B. W. et al. <i>Chem. Eur. J.</i> 2022, 28, e202201414；报告 03 第 6–8 页。</p>
       </section>
 
-      <section class="cabinet-section reveal" aria-labelledby="cab-title">
+      <section class="r03-detail reveal"><article class="r03-slide" id="r03-s9">
+  <div class="r03-slide__head"><span class="r03-slide__no">报告 03 · 09</span><h4>杂环丁烷的分岔</h4></div>
+  <div class="r03-slide__copy"><ul><li>上支：开环 → 复分解</li><li>下支：还原消除 → 环丙烷</li></ul><p class="r03-slide__source">Koh, M. J.; Hoveyda, A. H. Nature 2015, 517, 181</p></div>
+  <div class="r03-slide__figs"><figure><img src="assets/report03/s09_10.webp" alt="杂环丁烷的分岔" loading="lazy"></figure><p class="r03-slide__caption">图 7 同一杂环丁烷的两条出口</p></div>
+</article></section><section class="cabinet-section reveal" aria-labelledby="cab-title">
         <div class="cabinet">
           <div class="cabinet__head">
             <div>
@@ -719,7 +790,59 @@
         </div>
       </section>
 
-      <section aria-labelledby="metal-title">
+      <section class="r03-detail reveal"><div class="content-sub reveal"><h3>钌与锇：逐页结构</h3><p>报告 03 第 10–22 页（原文标题与图注）</p></div><article class="r03-slide" id="r03-s10">
+  <div class="r03-slide__head"><span class="r03-slide__no">报告 03 · 10</span><h4>Ru-1：前两个结构</h4></div>
+  <div class="r03-slide__copy"><ul><li>苯基亚甲基：首个可称量</li><li>共轭烯基：稳定性再进一步</li></ul><p class="r03-slide__source">Grubbs, R. H. Angew. Chem. Int. Ed. 2006, 45, 3760</p></div>
+  <div class="r03-slide__figs"><figure><img src="assets/report03/s10_11.webp" alt="Ru-1：前两个结构" loading="lazy"></figure><figure><img src="assets/report03/s10_12.webp" alt="Ru-1：前两个结构" loading="lazy"></figure><p class="r03-slide__caption">图 8 Ru-1 的前两个：PCy3 双膦 + 苯基亚甲基</p></div>
+</article><article class="r03-slide" id="r03-s11">
+  <div class="r03-slide__head"><span class="r03-slide__no">报告 03 · 11</span><h4>Ru-1：后两个结构</h4></div>
+  <div class="r03-slide__copy"><ul><li>甲基卡宾：换成小位阻</li><li>螯合醚：无需膦即可引发</li></ul><p class="r03-slide__source">Grubbs, R. H. Angew. Chem. Int. Ed. 2006, 45, 3760</p></div>
+  <div class="r03-slide__figs"><figure><img src="assets/report03/s11_13.webp" alt="Ru-1：后两个结构" loading="lazy"></figure><figure><img src="assets/report03/s11_14.webp" alt="Ru-1：后两个结构" loading="lazy"></figure><p class="r03-slide__caption">图 9 Ru-1 的后两个：由单齿膦走向螯合醚</p></div>
+</article><article class="r03-slide" id="r03-s12">
+  <div class="r03-slide__head"><span class="r03-slide__no">报告 03 · 12</span><h4>Ru-2：NHC 进入配位层</h4></div>
+  <div class="r03-slide__copy"><ul><li>NHC 换掉一个膦</li><li>NHC 与螯合醚第一次同框</li></ul><p class="r03-slide__source">Chen, Y. et al. Chem. Soc. Rev. 2018, 47, 4510</p></div>
+  <div class="r03-slide__figs"><figure><img src="assets/report03/s12_15.webp" alt="Ru-2：NHC 进入配位层" loading="lazy"></figure><figure><img src="assets/report03/s12_16.webp" alt="Ru-2：NHC 进入配位层" loading="lazy"></figure><p class="r03-slide__caption">图 10 Ru-2 的前两个：NHC 替换一个膦</p></div>
+</article><article class="r03-slide" id="r03-s13">
+  <div class="r03-slide__head"><span class="r03-slide__no">报告 03 · 13</span><h4>Ru-2：N-芳基换成苯基</h4></div>
+  <div class="r03-slide__copy"><ul><li>N-芳基由 Mes 缩到 Ph</li><li>Ph 与螯合醚的组合</li></ul><p class="r03-slide__source">Chen, Y. et al. Chem. Soc. Rev. 2018, 47, 4510</p></div>
+  <div class="r03-slide__figs"><figure><img src="assets/report03/s13_17.webp" alt="Ru-2：N-芳基换成苯基" loading="lazy"></figure><figure><img src="assets/report03/s13_18.webp" alt="Ru-2：N-芳基换成苯基" loading="lazy"></figure><p class="r03-slide__caption">图 11 Ru-2 的第三、四个：N-芳基由 Mes 换为 Ph</p></div>
+</article><article class="r03-slide" id="r03-s14">
+  <div class="r03-slide__head"><span class="r03-slide__no">报告 03 · 14</span><h4>Ru-2：Dipp 的大位阻</h4></div>
+  <div class="r03-slide__copy"><ul><li>N-芳基换 Dipp，位阻加大</li><li>Dipp 与螯合醚的组合</li></ul><p class="r03-slide__source">Chen, Y. et al. Chem. Soc. Rev. 2018, 47, 4510</p></div>
+  <div class="r03-slide__figs"><figure><img src="assets/report03/s14_19.webp" alt="Ru-2：Dipp 的大位阻" loading="lazy"></figure><figure><img src="assets/report03/s14_20.webp" alt="Ru-2：Dipp 的大位阻" loading="lazy"></figure><p class="r03-slide__caption">图 12 Ru-2 的第五、六个：Dipp 把位阻推到极限</p></div>
+</article><article class="r03-slide" id="r03-s15">
+  <div class="r03-slide__head"><span class="r03-slide__no">报告 03 · 15</span><h4>Ru-2：N-芳基的电子效应</h4></div>
+  <div class="r03-slide__copy"><ul><li>邻氟：拉电子，活性升高</li><li>t-Bu：强给电子</li><li>邻甲苯基：弱给电子</li></ul><p class="r03-slide__source">Chen, Y. et al. Chem. Soc. Rev. 2018, 47, 4510</p></div>
+  <div class="r03-slide__figs"><figure><img src="assets/report03/s15_21.webp" alt="Ru-2：N-芳基的电子效应" loading="lazy"></figure><figure><img src="assets/report03/s15_22.webp" alt="Ru-2：N-芳基的电子效应" loading="lazy"></figure><figure><img src="assets/report03/s15_23.webp" alt="Ru-2：N-芳基的电子效应" loading="lazy"></figure><p class="r03-slide__caption">图 13 Ru-2 的第七至九：拉电子到给电子的扫描</p></div>
+</article><article class="r03-slide" id="r03-s16">
+  <div class="r03-slide__head"><span class="r03-slide__no">报告 03 · 16</span><h4>Ru-3：以吡啶替代膦</h4></div>
+  <div class="r03-slide__copy"><ul><li>两个吡啶替代一个膦</li><li>吡啶加 Br，位阻微调</li></ul><p class="r03-slide__source">Grubbs, R. H. Angew. Chem. Int. Ed. 2006, 45, 3760</p></div>
+  <div class="r03-slide__figs"><figure><img src="assets/report03/s16_24.webp" alt="Ru-3：以吡啶替代膦" loading="lazy"></figure><figure><img src="assets/report03/s16_25.webp" alt="Ru-3：以吡啶替代膦" loading="lazy"></figure><p class="r03-slide__caption">图 14 Ru-3：去掉一个膦，换成两个吡啶给体</p></div>
+</article><article class="r03-slide" id="r03-s17">
+  <div class="r03-slide__head"><span class="r03-slide__no">报告 03 · 17</span><h4>Ru-4：完全无膦</h4></div>
+  <div class="r03-slide__copy"><ul><li>Et 取代：无膦、可回收</li><li>i-Pr 取代：引发更快</li><li>Me 与 i-Pr 混配</li></ul><p class="r03-slide__source">Koh, M. J.; Hoveyda, A. H. Nature 2015, 517, 181</p></div>
+  <div class="r03-slide__figs"><figure><img src="assets/report03/s17_26.webp" alt="Ru-4：完全无膦" loading="lazy"></figure><figure><img src="assets/report03/s17_27.webp" alt="Ru-4：完全无膦" loading="lazy"></figure><figure><img src="assets/report03/s17_28.webp" alt="Ru-4：完全无膦" loading="lazy"></figure><p class="r03-slide__caption">图 15 Ru-4：靠螯合醚引发，配位层不含膦</p></div>
+</article><article class="r03-slide" id="r03-s18">
+  <div class="r03-slide__head"><span class="r03-slide__no">报告 03 · 18</span><h4>Ru-5：手性 NHC 的三种骨架</h4></div>
+  <div class="r03-slide__copy"><ul><li>手性 N-芳基引入</li><li>联萘骨架：轴手性</li><li>脂肪骨架：点手性</li></ul><p class="r03-slide__source">Koh, M. J.; Hoveyda, A. H. Nature 2015, 517, 181</p></div>
+  <div class="r03-slide__figs"><figure><img src="assets/report03/s18_29.webp" alt="Ru-5：手性 NHC 的三种骨架" loading="lazy"></figure><figure><img src="assets/report03/s18_30.webp" alt="Ru-5：手性 NHC 的三种骨架" loading="lazy"></figure><figure><img src="assets/report03/s18_31.webp" alt="Ru-5：手性 NHC 的三种骨架" loading="lazy"></figure><p class="r03-slide__caption">图 16 Ru-5 前三：手性信息写在 NHC 骨架上</p></div>
+</article><article class="r03-slide" id="r03-s19">
+  <div class="r03-slide__head"><span class="r03-slide__no">报告 03 · 19</span><h4>Ru-5：阴离子参与配位</h4></div>
+  <div class="r03-slide__copy"><ul><li>硝酸根参与配位</li><li>Dipp 与硝酸根并存</li></ul><p class="r03-slide__source">Koh, M. J.; Hoveyda, A. H. Nature 2015, 517, 181</p></div>
+  <div class="r03-slide__figs"><figure><img src="assets/report03/s19_32.webp" alt="Ru-5：阴离子参与配位" loading="lazy"></figure><figure><img src="assets/report03/s19_33.webp" alt="Ru-5：阴离子参与配位" loading="lazy"></figure><p class="r03-slide__caption">图 17 Ru-5 后两：强配位阴离子进入配位层</p></div>
+</article><article class="r03-slide" id="r03-s20">
+  <div class="r03-slide__head"><span class="r03-slide__no">报告 03 · 20</span><h4>Ru-6：二硫代配体锁定构型</h4></div>
+  <div class="r03-slide__copy"><ul><li>Mes：上下两硫锁 Z 构型</li><li>Dipp：位阻更大</li></ul><p class="r03-slide__source">Koh, M. J.; Hoveyda, A. H. Nature 2015, 517, 181</p></div>
+  <div class="r03-slide__figs"><figure><img src="assets/report03/s20_34.webp" alt="Ru-6：二硫代配体锁定构型" loading="lazy"></figure><figure><img src="assets/report03/s20_35.webp" alt="Ru-6：二硫代配体锁定构型" loading="lazy"></figure><p class="r03-slide__caption">图 18 Ru-6 前两：上下两个硫把 Z-构型固定住</p></div>
+</article><article class="r03-slide" id="r03-s21">
+  <div class="r03-slide__head"><span class="r03-slide__no">报告 03 · 21</span><h4>Ru-6：N-芳基的氟取代</h4></div>
+  <div class="r03-slide__copy"><ul><li>邻氟：进一步收窄构型</li><li>双氟：构型分布最窄</li></ul><p class="r03-slide__source">Koh, M. J.; Hoveyda, A. H. Nature 2015, 517, 181</p></div>
+  <div class="r03-slide__figs"><figure><img src="assets/report03/s21_36.webp" alt="Ru-6：N-芳基的氟取代" loading="lazy"></figure><figure><img src="assets/report03/s21_37.webp" alt="Ru-6：N-芳基的氟取代" loading="lazy"></figure><p class="r03-slide__caption">图 19 Ru-6 后两：N-芳基加氟，进一步收窄构型分布</p></div>
+</article><article class="r03-slide" id="r03-s22">
+  <div class="r03-slide__head"><span class="r03-slide__no">报告 03 · 22</span><h4>锇：稳定性的代价</h4></div>
+  <div class="r03-slide__copy"><ul><li>起点低 16.5 kcal/mol：Os=CHR 比 Fe=CHR 稳定得多，M–P 键也更强，膦解离慢两个数量级以上。</li><li>稳定换来的是活性损失：卡宾越稳，杂环丁烷形成越慢，TON 随之下降一个量级。</li></ul><p class="r03-slide__source">Esteruelas, M. A.; López, A. M. Chem. Rev. 2023, 123, 9132</p></div>
+  <div class="r03-slide__figs"><figure><img src="assets/report03/s22_38.webp" alt="锇：稳定性的代价" loading="lazy"></figure><p class="r03-slide__caption">图 20 同一配体骨架下 M = Fe / Ru / Os 的势能面对比</p></div>
+</article></section><section aria-labelledby="metal-title">
         <div class="content-sub reveal">
           <h3 id="metal-title">锇与第一行金属</h3>
           <p>铁的预测与证据；镍的三条出口；钴的现状。</p>
@@ -755,7 +878,43 @@
         </div>
       </section>
 
-      <section class="proof-section reveal" aria-labelledby="proof-title">
+      <section class="r03-detail reveal"><div class="content-sub reveal"><h3>第一行金属：逐页证据</h3><p>报告 03 第 23–31 页（原文标题与图注）</p></div><article class="r03-slide" id="r03-s23">
+  <div class="r03-slide__head"><span class="r03-slide__no">报告 03 · 23</span><h4>铁卡宾：预测先于实验</h4></div>
+  <div class="r03-slide__copy"><p class="r03-slide__source">Grau, B. W. et al. Chem. Eur. J. 2022, 28, e202201414</p></div>
+  <div class="r03-slide__figs"><figure><img src="assets/report03/s23_39.webp" alt="铁卡宾：预测先于实验" loading="lazy"></figure><p class="r03-slide__caption">图 21 铁卡宾：计算预测与实验实现的对应关系</p></div>
+</article><article class="r03-slide" id="r03-s24">
+  <div class="r03-slide__head"><span class="r03-slide__no">报告 03 · 24</span><h4>铁体系的结构证据：卡宾分离</h4></div>
+  <div class="r03-slide__copy"><ul><li>Fe=CHR 可分离、可测键长</li></ul><p class="r03-slide__source">Lincoln, Z. S.; Iluc, V. M. J. Am. Chem. Soc. 2024, 146, 17595</p></div>
+  <div class="r03-slide__figs"><figure><img src="assets/report03/s24_40.webp" alt="铁体系的结构证据：卡宾分离" loading="lazy"></figure><p class="r03-slide__caption">图 22 卡宾分离：三个课题组各自拿到可分离的铁卡宾</p></div>
+</article><article class="r03-slide" id="r03-s25">
+  <div class="r03-slide__head"><span class="r03-slide__no">报告 03 · 25</span><h4>铁体系的结构证据：环加成产物</h4></div>
+  <div class="r03-slide__copy"><ul><li>[2+2] 产物可结晶</li></ul><p class="r03-slide__source">Lincoln, Z. S.; Iluc, V. M. J. Am. Chem. Soc. 2024, 146, 17595</p></div>
+  <div class="r03-slide__figs"><figure><img src="assets/report03/s25_41.webp" alt="铁体系的结构证据：环加成产物" loading="lazy"></figure><p class="r03-slide__caption">图 23 环加成产物：铁杂环丁烷被分离并结晶</p></div>
+</article><article class="r03-slide" id="r03-s26">
+  <div class="r03-slide__head"><span class="r03-slide__no">报告 03 · 26</span><h4>铁体系的结构证据：β-H 消除</h4></div>
+  <div class="r03-slide__copy"><ul><li>失活走消除，而非环化逆转</li></ul><p class="r03-slide__source">Lincoln, Z. S.; Iluc, V. M. J. Am. Chem. Soc. 2024, 146, 17595</p></div>
+  <div class="r03-slide__figs"><figure><img src="assets/report03/s26_42.webp" alt="铁体系的结构证据：β-H 消除" loading="lazy"></figure><p class="r03-slide__caption">图 24 β-H 消除：标记实验与计算同时指向 β-H 消除</p></div>
+</article><article class="r03-slide" id="r03-s27">
+  <div class="r03-slide__head"><span class="r03-slide__no">报告 03 · 27</span><h4>铁的引发路径</h4></div>
+  <div class="r03-slide__copy"><ul><li>44：N2 配位的预催化剂</li><li>45：降冰片烯配位</li><li>46：水解进入循环</li></ul><p class="r03-slide__source">Grau, B. W. et al. Chem. Eur. J. 2022, 28, e202201414</p></div>
+  <div class="r03-slide__figs"><figure><img src="assets/report03/s27_43.webp" alt="铁的引发路径" loading="lazy"></figure><p class="r03-slide__caption">图 25 铁预催化剂的引发：膦与 N2 离去先于烯烃配位</p></div>
+</article><article class="r03-slide" id="r03-s28">
+  <div class="r03-slide__head"><span class="r03-slide__no">报告 03 · 28</span><h4>铁催化 ROMP 的增长</h4></div>
+  <div class="r03-slide__copy"><ul><li>不同单体的转化率差异：增长步受单体配位能力控制。</li></ul><p class="r03-slide__source">Grau, B. W. et al. Chem. Eur. J. 2022, 28, e202201414</p></div>
+  <div class="r03-slide__figs"><figure><img src="assets/report03/s28_44.webp" alt="铁催化 ROMP 的增长" loading="lazy"></figure><p class="r03-slide__caption">图 26 铁卡宾催化 ROMP 的增长阶段</p></div>
+</article><article class="r03-slide" id="r03-s29">
+  <div class="r03-slide__head"><span class="r03-slide__no">报告 03 · 29</span><h4>镍：一个中间体，三种产物</h4></div>
+  <div class="r03-slide__copy"><ul><li>入口：Ni=CHR + C=C</li><li>成环之后有三条出口，走哪条由共配体决定。</li></ul><p class="r03-slide__source">Rybak, C. M.; Fogg, D. E. J. Am. Chem. Soc. 2025, 147, 24225</p></div>
+  <div class="r03-slide__figs"><figure><img src="assets/report03/s29_45.webp" alt="镍：一个中间体，三种产物" loading="lazy"></figure><p class="r03-slide__caption">图 27 镍杂环丁烷的三条出口</p></div>
+</article><article class="r03-slide" id="r03-s30">
+  <div class="r03-slide__head"><span class="r03-slide__no">报告 03 · 30</span><h4>镍：共配体改写势垒</h4></div>
+  <div class="r03-slide__copy"><ul><li>左：MeCN 配位 → 环消除占优，走复分解</li><li>右：CO 配位 → 还原消除占优，走环丙烷化</li></ul><p class="r03-slide__source">Rybak, C. M.; Fogg, D. E. J. Am. Chem. Soc. 2025, 147, 24225</p></div>
+  <div class="r03-slide__figs"><figure><img src="assets/report03/s30_46.webp" alt="镍：共配体改写势垒" loading="lazy"></figure><p class="r03-slide__caption">图 28 同一镍杂环丁烷在两种共配体下的能量曲线</p></div>
+</article><article class="r03-slide r03-slide--text" id="r03-s31">
+  <div class="r03-slide__head"><span class="r03-slide__no">报告 03 · 31</span><h4>钴：结构成立，催化未成立</h4></div>
+  <div class="r03-slide__copy"><ul><li>已经拿到的</li><li>· Co(III) 卡宾：单晶结构</li><li>键长与 Ru 同系物可比</li><li>· 杂环丁烷：可分离</li><li>环加成步成立</li><li>· 烷基与卤素共存</li><li>配位层可调</li><li>始终缺的一环</li><li>· 催化量下未见闭合循环</li><li>全部报道停在化学计量</li><li>· 转化数停在 1 附近</li><li>判据三不成立</li><li>· Co–C 键优先 β-H 消除</li><li>与铁同一失活通道</li><li>卡宾与杂环丁烷两段都成立、循环却不闭合——这正是判据三（TON 远大于 1）要拦下来的情形。</li></ul><p class="r03-slide__source">Esteruelas, M. A.; López, A. M. Chem. Rev. 2023, 123, 9132</p></div>
+  
+</article></section><section class="proof-section reveal" aria-labelledby="proof-title">
         <div class="content-sub">
           <h3 id="proof-title">五个体系的成熟度对照</h3>
           </div>
@@ -783,7 +942,15 @@
           <article><span class="op-no">B</span><h4>判据层面：结构证据到此为止</h4><p>三条判据回答「机理是否成立」，不回答「能否用于合成」；闭合循环必须靠 TON 独立确认。</p></article>
           <article><span class="op-no">C</span><h4>计算层面：结论依赖方法</h4><p>第一行金属的自旋态使势能面复杂化，不同泛函给出定性不同的结论，势垒数值不可直接横向比较。</p></article>
         </div>
-        <div class="chapter-close">
+        <section class="r03-detail reveal"><article class="r03-slide r03-slide--text" id="r03-s34">
+  <div class="r03-slide__head"><span class="r03-slide__no">报告 03 · 34</span><h4>合成与工业场景</h4></div>
+  <div class="r03-slide__copy"><div class="r03-apps">
+  <div><h5>药物与天然产物</h5><p>大环内酯与多肽骨架的 RCM 关环已进入工艺路线：关键在于高稀释条件下分子内关环快于分子间二聚。</p><p>Z-选择性体系（Ru-6 的二硫代配体）制备顺式双键；手性 NHC 实现去对称化关环，一步建两个手性中心。</p></div>
+  <div><h5>高分子与材料</h5><p>ROMP 制备聚降冰片烯与官能化聚烯烃，活性可控使嵌段共聚成为常规手段；ADMET 在主链引入可降解片段。</p><p>瓶颈在金属残留：食品接触与医用材料要求 ppm 级以下，负载化与极性介质两路线并行推进。</p></div>
+  <div><h5>工业与工艺</h5><p>烯烃歧化（三烯烃法丙烯）已在工业规模运行数十年，是复分解唯一的大宗化工应用。</p><p>连续流与水相体系降低了催化剂用量与金属残留；但 Grubbs 型在精细合成中的成本仍高于 Pd 偶联。</p></div>
+</div><p class="r03-slide__source">Grubbs, R. H. Angew. Chem. Int. Ed. 2006, 45, 3760; Hoveyda, A. H.; Zhugralin, A. R. Nature 2007, 450, 243</p></div>
+  
+</article></section><div class="chapter-close">
           <p>从 Ru 到第一行金属，催化剂的边界从“配体设计”推进到“<strong>循环是否闭合</strong>”。下一幕，把目光移到双键的两端：为什么同一个四元环，有时给 Z，有时给 E？</p>
           <a class="btn btn--line" href="#act-4">进入第四幕 <svg viewbox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
         </div>
