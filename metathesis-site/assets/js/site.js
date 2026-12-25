@@ -71,20 +71,20 @@
 
   /* ---------------------------------------------------------------- search */
   const SEARCH_INDEX = [
-    { id: 'act-1', group: '01 发现与命名', title: '发现与命名：从工业歧化到金属亚烷基机理', desc: '1955—2005：从工业观察到 Chauvin 机理与诺贝尔奖', keys: '1955 1967 1971 1990 2005 DuPont Natta Phillips Calderon Chauvin Schrock Grubbs Nobel 诺奖 发现' },
-    { id: 'stage-title', group: '01 发现与命名', title: '四个阶段：从工业观察到机理验证', desc: '发现与命名、机理与验证、催化剂、诺奖与讨论', keys: '阶段 时间线 四个 命名 metathesis 机理 验证 催化剂 诺奖' },
-    { id: 'lab-title', group: '01 发现与命名', title: '催化循环的四个基元步骤', desc: '以 RuCl₂(PCy₃)(=CHPh) 与乙烯为例：配位、环加成、环消除、释放', keys: 'Chauvin 循环 配位 环加成 环消除 释放 四元环 金属杂环丁烷 [2+2] 卡宾 机理' },
+    { id: 'act-1', group: '01 发现与发展', title: '发现与发展：从「歧化」到「复分解」', desc: '1955—2005：从工业观察到 Chauvin 机理与诺贝尔奖', keys: '1955 1967 1971 1990 2005 DuPont Natta Banks and Bailey Banks Bailey Calderon Chauvin Schrock Grubbs Nobel 诺奖 发现' },
+    { id: 'stage-title', group: '01 发现与发展', title: '路线图：四个阶段', desc: '从工业观察到诺奖方法', keys: '阶段 时间线 四个 命名 metathesis 机理 验证 催化剂 诺奖' },
+    { id: 'lab-title', group: '01 发现与发展', title: 'Chauvin 循环的四步', desc: '烯烃配位、环加成、环消除、释放；以 RuCl₂(PCy₃)(=CHPh) 与乙烯为例', keys: 'Chauvin 循环 配位 环加成 环消除 释放 四元环 金属杂环丁烷 [2+2] 卡宾 机理' },
     { id: 'act-2', group: '02 前周期', title: '前周期催化剂：Mo / W 的配位层设计', desc: 'Mo / W 催化剂的配体设计、活性与兼容性边界', keys: 'Schrock Mo W 前周期 金属 催化剂 配体 NAr OR CHR 手性 负载化' },
     { id: 'bp-title', group: '02 前周期', title: 'Schrock 型催化剂的结构组成', desc: 'NAr、OR、CHR 与 Mo / W 中心构成四个独立的设计变量', keys: 'Schrock 结构 配体 NAr OR CHR Mo W d0 14e syn anti 亚胺基 烷氧基 亚烷基' },
     { id: 'or-title', group: '02 前周期', title: 'OR 配体的电子效应', desc: 'O-t-Bu 约 2 h⁻¹，OCMe(CF₃)₂ 约 6×10⁴ h⁻¹', keys: '电子效应 活性 OR O-t-Bu OCMe(CF3)2 亲氧性 官能团 容忍性 30000' },
     { id: 'ladder-title', group: '02 前周期', title: '活性与官能团兼容性的权衡', desc: 'Ti、W、Mo 与 Ru 对烯烃和官能团的相对反应性', keys: '官能团 容忍性 Ti W Mo Ru 酸 醇 水 醛 酮 酯 酰胺 烯烃 亲氧性' },
     { id: 'ledger-title', group: '02 前周期', title: '设计变量的代价', desc: '电子、位阻、syn/anti、金属、手性、负载化的性能权衡', keys: '设计变量 性能 活性 稳定性 选择性 syn anti 手性 二醇 负载化 SiO2' },
-    { id: 'act-3', group: '03 后周期', title: '后周期催化剂：Ru 与第一过渡系金属', desc: 'Ru 的配体演化、三项判据与第一过渡系金属', keys: '后周期 Ru Os Fe Ni Co 钌 锇 铁 镍 钴 催化剂' },
-    { id: 'criteria-title', group: '03 后周期', title: '分子型复分解催化剂的三项判据', desc: '结构证据、计量化学、循环闭合', keys: '判据 结构证据 计量化学 循环闭合 TON 催化循环' },
-    { id: 'topo-title', group: '03 后周期', title: '六类复分解反应与共同的四元环中间体', desc: 'ROMP、ADMET、RCM、CM、ROM、YNE-ENE', keys: 'ROMP ADMET RCM CM ROM YNE-ENE 烯炔 反应类型 拓扑 开环 关环 交叉复分解' },
-    { id: 'cab-title', group: '03 后周期', title: 'Ru 催化剂的配体演化', desc: '膦、NHC、吡啶、无膦、手性 NHC、二硫醇盐', keys: '钌 催化剂 结构 Ru-1 Ru-2 Ru-3 Ru-4 Ru-5 Ru-6 膦 NHC 吡啶 二硫醇盐 手性 Z-选择性' },
-    { id: 'metal-title', group: '03 后周期', title: 'Os 与第一行金属：结构证据的边界', desc: 'Fe 的预测与证据、Ni 的三条出口、Co 的结构与未闭合循环', keys: 'Os Fe Ni Co 锇 铁 镍 钴 第一行 自旋 β-H 环丙烷化 环加成 卡宾' },
-    { id: 'proof-title', group: '03 后周期', title: '五类金属体系的证据成熟度', desc: 'Ru、Os、Fe、Ni、Co 的 TON 与循环闭合', keys: '成熟度 TON Ru Os Fe Ni Co 循环闭合 结构证据 计量交换 工业可用 概念验证' },
+    { id: 'act-3', group: '03 后周期', title: '后周期过渡金属：分子型烯烃复分解催化剂', desc: '报告框架、Ru 与锇、第一行金属、判断与应用', keys: '后周期 Ru Os Fe Ni Co 钌 锇 铁 镍 钴 催化剂' },
+    { id: 'criteria-title', group: '03 后周期', title: '判定催化循环的三条判据', desc: '结构证据、计量化学、循环闭合', keys: '判据 结构证据 计量化学 循环闭合 TON 催化循环' },
+    { id: 'topo-title', group: '03 后周期', title: '六类反应的拓扑', desc: 'ROMP 与 ADMET、RCM 与 CM、ROM 与 YNE-ENE', keys: 'ROMP ADMET RCM CM ROM YNE-ENE 烯炔 反应类型 拓扑 开环 关环 交叉复分解' },
+    { id: 'cab-title', group: '03 后周期', title: '四代配体逐结构看', desc: 'Ru-1 至 Ru-6：苯基亚甲基、NHC、吡啶、无膦螯合醚、手性 NHC、二硫代配体', keys: '钌 催化剂 结构 Ru-1 Ru-2 Ru-3 Ru-4 Ru-5 Ru-6 膦 NHC 吡啶 二硫醇盐 手性 Z-选择性' },
+    { id: 'metal-title', group: '03 后周期', title: '锇与第一行金属', desc: '铁的预测与证据；镍的三条出口；钴的现状', keys: 'Os Fe Ni Co 锇 铁 镍 钴 第一行 自旋 β-H 环丙烷化 环加成 卡宾' },
+    { id: 'proof-title', group: '03 后周期', title: '五个体系的成熟度对照', desc: 'Ru、Os、Fe、Ni、Co 的结构证据、计量化学、循环闭合与定位', keys: '成熟度 TON Ru Os Fe Ni Co 循环闭合 结构证据 计量交换 工业可用 概念验证' },
     { id: 'act-4', group: '04 选择性', title: '立体选择性：E/Z 与对映选择性控制', desc: 'E/Z 与对映选择性的来源与调控', keys: '立体选择性 Z E R S 对映选择性 E/Z 双键 选择性' },
     { id: 'ratio-title', group: '04 选择性', title: '交叉复分解的 E/Z 基线', desc: '非手性 Ru 催化剂的交叉复分解 E/Z 基线', keys: '85 15 E Z 商品化 Ru 交叉复分解 热力学 混合物 Grubbs Scheme 7' },
     { id: 'geom-title', group: '04 选择性', title: '金属杂环丁烷的两种构型', desc: '同侧取代基生成 Z，异侧生成 E；配体改变相对活化能', keys: '金属杂环丁烷 四元环 同侧 异侧 cis trans Z E 相对活化能 立体金属中心' },
@@ -376,40 +376,40 @@
   if (cabinet) {
     const CATALYSTS = {
       ru1: {
-        kicker: 'PHOSPHINE / BENZYLIDENE', code: 'Ru-1', index: '01',
-        name: '膦配位层：Ru 催化剂的起点',
-        text: 'RuCl₂(=CHPh)(PCy₃)₂ 是第一代可分离的 Ru 亚烷基催化剂。PCy₃ 在活性与稳定性之间提供平衡，苯亚甲基参与启动。',
-        tags: ['PCy₃', 'Cl₂', '=CHPh'], img: 'assets/plates/ru1-grubbs.webp', alt: 'Ru-1 钌催化剂结构'
+        kicker: 'Ru-1 / SLIDES 10–11', code: 'Ru-1', index: '01',
+        name: '苯基亚甲基 / 共轭烯基 / 甲基卡宾 / 螯合醚',
+        text: '苯基亚甲基：首个可称量；共轭烯基：稳定性再进一步；甲基卡宾：换成小位阻；螯合醚：无需膦即可引发。',
+        tags: ['苯基亚甲基', '共轭烯基', '甲基卡宾', '螯合醚'], img: 'assets/plates/ru1-grubbs.webp', alt: 'Ru-1 钌催化剂结构'
       },
       ru2: {
-        kicker: 'NHC / N-ARYL', code: 'Ru-2', index: '02',
-        name: 'NHC 配位层',
-        text: '以一个 NHC 取代一个膦配体，提高给电子能力并改变引发速率；N-芳基取代基可进一步调节空间与电子效应。',
-        tags: ['NHC', 'N-aryl', 'Grubbs II'], img: 'assets/plates/ru2-nhc.webp', alt: 'Ru-2 NHC 钌催化剂结构'
+        kicker: 'Ru-2 / SLIDES 12–15', code: 'Ru-2', index: '02',
+        name: 'NHC 进入配位层',
+        text: 'NHC 换掉一个膦；NHC 与螯合醚第一次同框；N-芳基由 Mes 缩到 Ph；N-芳基换 Dipp，位阻加大；邻氟：拉电子，活性升高；t-Bu：强给电子；邻甲苯基：弱给电子。',
+        tags: ['NHC', 'N-芳基', '邻氟', 't-Bu'], img: 'assets/plates/ru2-nhc.webp', alt: 'Ru-2 NHC 钌催化剂结构'
       },
       ru3: {
-        kicker: 'PYRIDINE / BROMIDE', code: 'Ru-3', index: '03',
-        name: '吡啶配体',
-        text: '以两个吡啶配体取代一个膦配体，改变配位层与引发行为；吡啶取代基可继续调节位阻。',
-        tags: ['2 Py', 'Br', 'N-donor'], img: 'assets/plates/ru3-pyridine.webp', alt: 'Ru-3 吡啶钌催化剂结构'
+        kicker: 'Ru-3 / SLIDE 16', code: 'Ru-3', index: '03',
+        name: '以吡啶替代膦',
+        text: '两个吡啶替代一个膦；吡啶加 Br，位阻微调。',
+        tags: ['吡啶', 'Br'], img: 'assets/plates/ru3-pyridine.webp', alt: 'Ru-3 吡啶钌催化剂结构'
       },
       ru4: {
-        kicker: 'PHOSPHINE-FREE / CHELATE', code: 'Ru-4', index: '04',
-        name: '无膦螯合醚体系',
-        text: '通过螯合醚的配位与解离引发，不含 Ru–P 键；醚取代基影响引发速率。',
-        tags: ['chelate ether', 'no phosphine', 'Hoveyda-type'], img: 'assets/plates/ru4-phosphine-free.webp', alt: 'Ru-4 无膦钌催化剂结构'
+        kicker: 'Ru-4 / SLIDE 17', code: 'Ru-4', index: '04',
+        name: '完全无膦',
+        text: 'Et 取代：无膦、可回收；i-Pr 取代：引发更快；Me 与 i-Pr 混配。',
+        tags: ['Et', 'i-Pr', 'Me'], img: 'assets/plates/ru4-phosphine-free.webp', alt: 'Ru-4 无膦钌催化剂结构'
       },
       ru5: {
-        kicker: 'CHIRAL NHC', code: 'Ru-5', index: '05',
-        name: '手性 NHC 配体',
-        text: '将联萘轴手性或骨架点手性引入 NHC，使手性信息传递到金属中心，形成不对称配位环境。',
-        tags: ['chiral NHC', 'binaphthyl', 'point chirality'], img: 'assets/plates/ru5-chiral.webp', alt: 'Ru-5 手性 NHC 钌催化剂结构'
+        kicker: 'Ru-5 / SLIDES 18–19', code: 'Ru-5', index: '05',
+        name: '手性 NHC 的三种骨架',
+        text: '手性 N-芳基引入；联萘骨架：轴手性；脂肪骨架：点手性；硝酸根参与配位；Dipp 与硝酸根并存。',
+        tags: ['联萘骨架', '脂肪骨架', '硝酸根'], img: 'assets/plates/ru5-chiral.webp', alt: 'Ru-5 手性 NHC 钌催化剂结构'
       },
       ru6: {
-        kicker: 'DITHIOLATE / Z-SELECTIVE', code: 'Ru-6', index: '06',
-        name: '二硫醇盐配体',
-        text: '两个硫原子与 Ru 配位，与大位阻 NHC 共同形成不对称配位环境；N-芳基取代基可进一步调节构型分布。',
-        tags: ['S,S', 'Z-selective', 'N-aryl F'], img: 'assets/plates/ru6-dithiolate.webp', alt: 'Ru-6 二硫醇盐钌催化剂结构'
+        kicker: 'Ru-6 / SLIDES 20–21', code: 'Ru-6', index: '06',
+        name: '二硫代配体锁定构型',
+        text: 'Mes：上下两硫锁 Z 构型；Dipp：位阻更大；邻氟：进一步收窄构型；双氟：构型分布最窄。',
+        tags: ['Mes', 'Dipp', '邻氟', '双氟'], img: 'assets/plates/ru6-dithiolate.webp', alt: 'Ru-6 二硫代配体钌催化剂结构'
       }
     };
     const buttons = $$('[data-cat]', cabinet);

@@ -22,40 +22,40 @@
       "anchor": "#act-1",
       "kind": "章节",
       "title": "烯烃复分解反应的发现与发展（1955–2005）",
-      "text": "从工业催化中的独立观察到统一的反应概念，再到金属亚烷基—金属杂环丁烷机理的提出与验证，五十年间的核心进展构成了烯烃复分解的方法学基础。 20 世纪 50 至 60 年代，DuPont、Natta 与 Phillips 等分别在开环聚合与烯烃歧化中观察到碳碳双键重新分配的现象。1955 年，DuPont 以 TiCl4/AlEt3 催化降冰片烯开环聚合；1964 年，Natta 等报道 WCl6/AlEt3 与 MoCl6/AlEt3 催化环戊烯开环聚合，Phillips 公司则报道 Mo/W 氧化物催化丙烯歧化。上述体系的活性中心均为混合物，反应也未获得统一名称。 1967 年，Calderon 等以可溶性 WCl6/烷基铝/乙醇体系催化 2-戊烯复分解，并使用 olefin metathesis 命名该反应；1972 年，Calderon 进一步把环烯烃开环聚合与无环烯烃歧化归入同一反应类型。1971 年，Hérisson 与 Chauvin 提出金属亚烷基（M=CHR）与金属杂环丁烷交替形成的催化循环。该假设随后获得模型金属亚烷基配合物、同位素标记实验以及亚甲基转移反应的证据支持。2005 年，诺贝尔化学奖授予 Y. Chauvin、R. R. Schrock 与 R. H. Grubbs，以表彰其在烯烃复分解反应机理与催化剂发展中的贡献。 烯烃复分解由若干独立工业反应逐步统一；Chauvin 机理将其纳入金属有机化学框架，并为此后的催化剂设计提供了明确对象。",
-      "keys": "工业观察 命名与分类 机理提出 方法学认可 烯烃复分解反应的发现与发展（1955–2005） Chauvin Hérisson Calderon Natta Phillips DuPont 机理 实验证据 同位素标记 亚甲基转移 模型配合物 诺贝尔 1955 2005"
+      "text": "路线图：四个阶段；从工业观察到诺奖方法。发现：三个实验室，三种「重排」——DuPont 1955/1960：降冰片烯聚合 · Ti；Natta 1964：环戊烯开环聚合 · Mo/W；Banks and Bailey 1964：丙烯歧化 · Mo/W；本质都是 C=C 键的重新分配。命名：Calderon 与 metathesis——1967 年 Calderon、Chen、Scott 首次使用 metathesis，把 ROMP 与无环烯烃歧化统一为同一反应；1972 年 Acc. Chem. Res. 系统总结。机理与验证：Chauvin 的推理，金属卡宾—金属杂环丁烷；不饱和片段在催化剂上守恒，产物呈统计分布，反应不是成对、连续的交换；Grubbs 1975/1976 独立机理实验、Casey 1974 模型卡宾、Tebbe 1978 / Howard 1980，共同结论是金属卡宾/金属杂环丁烷为关键中间体。催化剂：Schrock 1990 的 Mo(NAr)(CHR)(OR′)₂；Grubbs 1992/1999 的 Ru；催化剂家族树。诺奖：2005 年 Chauvin、Schrock、Grubbs，官方理由 for the development of the metathesis method in organic synthesis。",
+      "keys": "工业观察 命名与分类 机理提出 方法学认可 烯烃复分解反应的发现与发展（1955–2005） Chauvin Hérisson Calderon Natta Banks and Bailey Banks Bailey DuPont 机理 实验证据 同位素标记 亚甲基转移 模型配合物 诺贝尔 1955 2005"
     },
     {
       "id": "point-r1-1",
       "anchor": "#act-1",
       "kind": "要点",
-      "title": "报告 01 · 工业观察",
-      "text": "1955 年 DuPont 的 TiCl4/AlEt3 体系催化降冰片烯开环聚合；1964 年 Natta 与 Phillips 分别报道环戊烯开环聚合与丙烯歧化。",
-      "keys": "烯烃复分解反应的发现与发展（1955–2005） 工业观察 Chauvin Hérisson Calderon Natta Phillips DuPont 机理 实验证据 同位素标记 亚甲基转移 模型配合物 诺贝尔 1955 2005"
+      "title": "发现：三个实验室，三种「重排」",
+      "text": "DuPont 1955/1960：降冰片烯聚合 · Ti；Natta 1964：环戊烯开环聚合 · Mo/W；Banks and Bailey 1964：丙烯歧化 · Mo/W；本质都是 C=C 键的重新分配。",
+      "keys": "烯烃复分解反应的发现与发展（1955–2005） 工业观察 Chauvin Hérisson Calderon Natta Banks and Bailey Banks Bailey DuPont 机理 实验证据 同位素标记 亚甲基转移 模型配合物 诺贝尔 1955 2005"
     },
     {
       "id": "point-r1-2",
       "anchor": "#act-1",
       "kind": "要点",
-      "title": "报告 01 · 命名与分类",
-      "text": "1967 年 Calderon 等使用 olefin metathesis；1972 年将该反应类型扩展至环烯烃开环聚合与无环烯烃歧化。",
-      "keys": "烯烃复分解反应的发现与发展（1955–2005） 命名与分类 Chauvin Hérisson Calderon Natta Phillips DuPont 机理 实验证据 同位素标记 亚甲基转移 模型配合物 诺贝尔 1955 2005"
+      "title": "命名：Calderon 与「metathesis」",
+      "text": "1967 年 Calderon、Chen、Scott 首次使用 metathesis；把 ROMP 与无环烯烃歧化统一为同一反应；1972 年 Acc. Chem. Res.：早期领域的系统总结。",
+      "keys": "烯烃复分解反应的发现与发展（1955–2005） 命名与分类 Chauvin Hérisson Calderon Natta Banks and Bailey Banks Bailey DuPont 机理 实验证据 同位素标记 亚甲基转移 模型配合物 诺贝尔 1955 2005"
     },
     {
       "id": "point-r1-3",
       "anchor": "#act-1",
       "kind": "要点",
-      "title": "报告 01 · 机理提出",
-      "text": "1971 年 Hérisson 与 Chauvin 提出金属亚烷基/金属杂环丁烷循环；此后由模型配合物、同位素标记与亚甲基转移实验获得支持。",
-      "keys": "烯烃复分解反应的发现与发展（1955–2005） 机理提出 Chauvin Hérisson Calderon Natta Phillips DuPont 机理 实验证据 同位素标记 亚甲基转移 模型配合物 诺贝尔 1955 2005"
+      "title": "Chauvin 的推理",
+      "text": "不饱和片段在催化剂上守恒；产物呈统计分布；反应不是「成对、连续」的交换；C9 : C10 : C11 = 1 : 2 : 1。",
+      "keys": "烯烃复分解反应的发现与发展（1955–2005） 机理提出 Chauvin Hérisson Calderon Natta Banks and Bailey Banks Bailey DuPont 机理 实验证据 同位素标记 亚甲基转移 模型配合物 诺贝尔 1955 2005"
     },
     {
       "id": "point-r1-4",
       "anchor": "#act-1",
       "kind": "要点",
-      "title": "报告 01 · 方法学认可",
-      "text": "2005 年诺贝尔化学奖授予 Chauvin、Schrock 与 Grubbs，确认该反应在机理研究、催化剂设计与合成应用中的方法学意义。",
-      "keys": "烯烃复分解反应的发现与发展（1955–2005） 方法学认可 Chauvin Hérisson Calderon Natta Phillips DuPont 机理 实验证据 同位素标记 亚甲基转移 模型配合物 诺贝尔 1955 2005"
+      "title": "诺奖与讨论",
+      "text": "2005 年诺贝尔化学奖授予 Chauvin、Schrock、Grubbs；Chauvin 1971 机理、Schrock 1990 Mo/W 催化剂、Grubbs 1992/1999 Ru 催化剂；三个人覆盖概念—工具—实用化。",
+      "keys": "烯烃复分解反应的发现与发展（1955–2005） 方法学认可 Chauvin Hérisson Calderon Natta Banks and Bailey Banks Bailey DuPont 机理 实验证据 同位素标记 亚甲基转移 模型配合物 诺贝尔 1955 2005"
     },
     {
       "id": "chapter-r2",
@@ -101,40 +101,40 @@
       "id": "chapter-r3",
       "anchor": "#act-3",
       "kind": "章节",
-      "title": "后周期过渡金属的分子型烯烃复分解催化剂",
-      "text": "Ru 亚烷基催化剂的发展使复分解成为高官能团兼容性的合成工具；Os 与第一过渡系金属的研究则区分了结构证据与催化循环闭合这两个不同层次。 后周期催化剂以 Ru 的亚烷基配合物为主体。Grubbs 等通过改变配位层，实现了从双膦 RuCl2(=CHPh)(PCy3)2（Grubbs I）到含 NHC 的 Grubbs II 型、螯合醚型 Hoveyda–Grubbs 催化剂以及手性 NHC 与二硫醇盐配体的结构演化。Ru 催化剂在含水、含氧和多种官能团存在下仍具有较高活性，因而成为合成实验室中使用最广的复分解催化剂。 对于分子型复分解催化剂，至少需要三类证据：可分离的金属亚烷基或金属杂环丁烷结构、化学计量的片段交换实验，以及转化数（TON）远大于 1 的闭合催化循环。上述判据用于区分 Ru、Os、Fe、Ni、Co 体系的证据水平。Os 的金属亚烷基更稳定，但膦解离和催化周转较慢；Fe、Ni、Co 虽有可分离的亚烷基或金属杂环丁烷，但 β-H 消除、环丙烷化等竞争路径以及自旋态效应使催化循环尚未普遍闭合。 在反应类型上，ROMP、ADMET、RCM、CM、ROM 与烯炔复分解共享 [2+2] 环加成/环消除的基本机理，差别在于分子内/分子间关系、开环/关环方向以及是否引入炔烃。后周期金属的配体设计还允许对 Z/E 与对映选择性进行调控，相关讨论见第 4 节。 Ru 体系已成为合成实验室的通用工具；Os 与第一过渡系金属的研究表明，结构证据与催化循环闭合是两个独立问题，后者仍是催化剂设计的核心挑战。",
+      "title": "后周期过渡金属分子型烯烃复分解催化剂",
+      "text": "报告框架：01 范围与判据——五类催化剂的结构谱、Chauvin 循环四步、三条判据；02 机理与反应类型——六类反应的拓扑、杂环丁烷的分岔；03 钌与锇——四代配体逐结构看、锇的代价；04 第一行金属——铁的预测与证据、镍的三条出口、钴的现状；05 判断与应用——成熟度、尚未解决、合成与工业场景。三条判据：结构证据（M=CHR 可分离并测键长）、计量化学（标记烯烃两侧真交换）、循环闭合（TON 远大于 1，催化量可重复）。Ru 的六个结构族；第一行金属中 Fe、Ni、Co 的结构证据与闭合循环需分开判断。",
       "keys": "Ru 配体演化 三项判据 反应类型 第一过渡系 后周期过渡金属的分子型烯烃复分解催化剂 Ru Grubbs Hoveyda NHC 后周期 Os Fe Ni Co 催化循环 TON ROMP ADMET RCM CM 烯炔"
     },
     {
       "id": "point-r3-1",
       "anchor": "#act-3",
       "kind": "要点",
-      "title": "报告 03 · Ru 配体演化",
-      "text": "双膦、NHC、螯合醚、吡啶、无膦螯合、手性 NHC 与二硫醇盐配体构成 Ru 催化剂的结构系列。",
+      "title": "Ru-1 至 Ru-6：四代配体逐结构看",
+      "text": "Ru-1：苯基亚甲基、共轭烯基、甲基卡宾、螯合醚；Ru-2：NHC 进入配位层；Ru-3：以吡啶替代膦；Ru-4：完全无膦；Ru-5：手性 NHC 的三种骨架；Ru-6：二硫代配体锁定构型。",
       "keys": "后周期过渡金属的分子型烯烃复分解催化剂 Ru 配体演化 Ru Grubbs Hoveyda NHC 后周期 Os Fe Ni Co 催化循环 TON ROMP ADMET RCM CM 烯炔"
     },
     {
       "id": "point-r3-2",
       "anchor": "#act-3",
       "kind": "要点",
-      "title": "报告 03 · 三项判据",
-      "text": "结构证据、化学计量复分解与催化循环闭合（TON ≫ 1）需分别检验。",
+      "title": "判定催化循环的三条判据",
+      "text": "结构证据：M=CHR 可分离并测键长；计量化学：标记烯烃两侧真交换；循环闭合：TON 远大于 1，催化量可重复。",
       "keys": "后周期过渡金属的分子型烯烃复分解催化剂 三项判据 Ru Grubbs Hoveyda NHC 后周期 Os Fe Ni Co 催化循环 TON ROMP ADMET RCM CM 烯炔"
     },
     {
       "id": "point-r3-3",
       "anchor": "#act-3",
       "kind": "要点",
-      "title": "报告 03 · 反应类型",
-      "text": "ROMP、ADMET、RCM、CM、ROM 与烯炔复分解共享 [2+2] 环加成/环消除机理。",
+      "title": "六类反应的拓扑",
+      "text": "ROMP 与 ADMET：聚合与关环；RCM 与 CM：关环与交换；ROM 与 YNE-ENE：开环与烯炔；杂环丁烷的分岔：上支开环 → 复分解，下支还原消除 → 环丙烷。",
       "keys": "后周期过渡金属的分子型烯烃复分解催化剂 反应类型 Ru Grubbs Hoveyda NHC 后周期 Os Fe Ni Co 催化循环 TON ROMP ADMET RCM CM 烯炔"
     },
     {
       "id": "point-r3-4",
       "anchor": "#act-3",
       "kind": "要点",
-      "title": "报告 03 · 第一过渡系",
-      "text": "Fe、Ni、Co 的亚烷基与金属杂环丁烷提供了结构证据，但催化量循环仍是主要挑战；Os 为机理参照体系。",
+      "title": "第一行金属",
+      "text": "铁的预测与证据；镍：一个中间体，三种产物；钴：结构成立，催化未成立。Os 稳定性的代价：Os=CHR 起点低 16.5 kcal/mol，膦解离慢两个数量级以上，TON 下降一个量级。",
       "keys": "后周期过渡金属的分子型烯烃复分解催化剂 第一过渡系 Ru Grubbs Hoveyda NHC 后周期 Os Fe Ni Co 催化循环 TON ROMP ADMET RCM CM 烯炔"
     },
     {
