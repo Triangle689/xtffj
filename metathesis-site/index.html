@@ -394,6 +394,63 @@ body.mode-atlas #act-1 p { display: block !important; }
 @media (max-width: 460px) { #act-2 .open-questions { grid-template-columns: 1fr; } }
 
 @media (max-width: 900px) { #act-2 .ledger__row.ledger__head { display: none; } }
+
+
+#act-2 .act2-synthesis { margin-top: 58px; }
+#act-2 .act2-synthesis > .content-sub { margin-bottom: 18px; }
+#act-2 .act2-synthesis__grid {
+  display: grid; grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr); gap: 24px;
+  border: 1px solid var(--rule); background: var(--paper); padding: 22px; border-radius: 8px;
+}
+#act-2 .act2-synthesis__copy .eyebrow { margin: 0 0 9px; }
+#act-2 .act2-synthesis__copy h4 { margin: 0 0 12px; font: 600 19px/1.4 var(--serif); letter-spacing: -.02em; }
+#act-2 .act2-synthesis__copy ul { margin: 0; padding: 0; list-style: none; }
+#act-2 .act2-synthesis__copy li { position: relative; padding-left: 16px; margin-top: 8px; color: var(--ink-2); font-size: 13px; line-height: 1.68; }
+#act-2 .act2-synthesis__copy li::before { content: ""; position: absolute; left: 0; top: .68em; width: 5px; height: 5px; border-radius: 50%; background: var(--coral); }
+#act-2 .act2-synthesis__core { margin: 14px 0 0; padding-left: 14px; border-left: 2px solid var(--accent); color: var(--ink); font: 500 13.5px/1.7 var(--sans); }
+#act-2 .act2-synthesis__figure { margin: 0; }
+#act-2 .act2-synthesis__figure img { display: block; width: 100%; height: auto; border: 1px solid var(--rule-2); background: #fff; }
+#act-2 .act2-synthesis__figure figcaption { margin-top: 9px; color: var(--ink-3); font-size: 11px; line-height: 1.55; }
+#act-2 .act2-factor-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; margin-top: 28px; }
+#act-2 .act2-factor {
+  display: flex; flex-direction: column; border: 1px solid var(--rule); border-radius: 8px;
+  background: rgba(255,255,255,.55); padding: 18px 20px 16px;
+}
+#act-2 .act2-factor--wide {
+  grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr);
+  column-gap: 24px; row-gap: 10px;
+}
+#act-2 .act2-factor__head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 12px; }
+#act-2 .act2-factor__head span { font: 600 9px/1.3 var(--mono); color: var(--ink-3); letter-spacing: .06em; white-space: nowrap; }
+#act-2 .act2-factor__head h4 { margin: 0; font: 600 18px/1.4 var(--serif); letter-spacing: -.02em; }
+#act-2 .act2-factor__figure { margin: 0 0 12px; }
+#act-2 .act2-factor__figure img { display: block; width: 100%; height: auto; border: 1px solid var(--rule-2); background: #fff; }
+#act-2 .act2-factor__figure figcaption { margin-top: 7px; color: var(--ink-3); font-size: 10.5px; line-height: 1.5; }
+#act-2 .act2-factor ul { margin: 0; padding: 0; list-style: none; }
+#act-2 .act2-factor li { position: relative; padding-left: 16px; margin-top: 8px; color: var(--ink-2); font-size: 12.5px; line-height: 1.68; }
+#act-2 .act2-factor li::before { content: ""; position: absolute; left: 0; top: .68em; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+#act-2 .act2-factor__source { margin-top: auto; padding-top: 12px; }
+#act-2 .act2-factor--wide .act2-factor__head { grid-column: 1 / -1; }
+#act-2 .act2-factor--wide .act2-factor__figure { margin: 0; }
+#act-2 .act2-factor--wide .act2-factor__body { padding-top: 2px; }
+#act-2 .act2-factor--wide .act2-factor__body .act2-factor__source { margin-top: 12px; }
+body.mode-atlas #act-2 .act2-synthesis p,
+body.mode-atlas #act-2 .act2-factor p { display: block !important; }
+@media (max-width: 900px) {
+  #act-2 .act2-synthesis__grid { grid-template-columns: 1fr; gap: 18px; }
+  #act-2 .act2-factor--wide { grid-template-columns: 1fr; }
+  #act-2 .act2-factor--wide .act2-factor__figure { margin-bottom: 12px; }
+}
+@media (max-width: 760px) {
+  #act-2 .act2-factor-grid { grid-template-columns: 1fr; gap: 14px; }
+  #act-2 .act2-factor, #act-2 .act2-factor--wide { padding: 15px 14px 14px; }
+  #act-2 .act2-factor__head h4 { font-size: 16px; }
+  #act-2 .act2-factor__head span { font-size: 8px; }
+  #act-2 .act2-synthesis { margin-top: 44px; }
+  #act-2 .act2-synthesis__grid { padding: 15px 14px; }
+}
+
+#act-2 .act2-synthesis { padding-bottom: 8px; }
 </style><div class="wrap">
       <header class="act-head reveal">
         <div class="act-head__no" aria-hidden="true">02</div>
@@ -485,7 +542,30 @@ body.mode-atlas #act-1 p { display: block !important; }
         </div>
       </section>
 
-      <div class="content-sub reveal act2-factors-heading"><h3>影响催化剂性能的因素</h3><p>电子效应、空间位阻、syn/anti 构象、金属中心、手性配体与负载化。</p></div><section class="or-section reveal" aria-labelledby="or-title">
+      <section class="act2-synthesis reveal" aria-labelledby="synthesis-title">
+  <div class="content-sub">
+    <h3 id="synthesis-title">合成与结构证据</h3>
+    <p>W 与 Mo 两条路线均通过配体交换分别更换 NAr、OR 与亚烷基；结构证据来自单晶衍射、金属杂环丁烷分离及动力学/同位素实验。</p>
+  </div>
+  <div class="act2-synthesis__grid">
+    <div class="act2-synthesis__copy">
+      <p class="eyebrow">SYNTHESIS / STRUCTURE</p>
+      <h4>W 与 Mo 的合成路线</h4>
+      <ul>
+        <li><b>W 路线：</b>WCl₆ 与新戊基格氏试剂反应，经 HCl/DME 处理得到亚胺基（NAr）中间体，再与 LiOR 交换。</li>
+        <li><b>Mo 路线：</b>Mo(NAr)(CH–t-Bu)(OTf)₂(dme) 与 2 当量 LiOR 反应。</li>
+        <li>该路线可分别更换 NAr、OR 和亚烷基，用于构建催化剂库。</li>
+        <li><b>结构证据：</b>单晶衍射（XRD）、金属杂环丁烷中间体的分离与表征、动力学或同位素实验。</li>
+      </ul>
+      <p class="act2-synthesis__core">亚胺基、烷氧基和亚烷基三个模块可分别更换，是这类催化剂设计的核心。</p>
+    </div>
+    <figure class="act2-synthesis__figure">
+      <img src="assets/plates/synthesis-wmo.webp" alt="W 路线示例（Scheme 7）：WCl₆ 经新戊基格氏试剂、HCl/DME 与 LiOR；Mo 路线见左栏（Mo(NAr)(CH–t-Bu)(OTf)₂(dme) 与 LiOR）" loading="lazy">
+      <figcaption>Schrock &amp; Hoveyda, Angew. Chem. Int. Ed. 2003, 42, 4592–4633, Scheme 7（W 路线；Mo 路线见左栏）；报告 02 第 11 页。</figcaption>
+    </figure>
+  </div>
+  <p class="source-line">Schrock &amp; Hoveyda, <i>Angew. Chem. Int. Ed.</i> 2003, 42, 4592–4633；Schrock, <i>Angew. Chem. Int. Ed.</i> 2006, 45, 3748–3759；报告 02 第 11 页。</p>
+</section><div class="content-sub reveal act2-factors-heading"><h3>影响催化剂性能的因素</h3><p>电子效应、空间位阻、syn/anti 构象、金属中心、手性配体与负载化。</p></div><section class="or-section reveal" aria-labelledby="or-title">
         <div class="data-panel">
           <div class="data-panel__copy">
             <p class="eyebrow">ONE NUMBER / 电子效应</p>
@@ -522,7 +602,81 @@ body.mode-atlas #act-1 p { display: block !important; }
         </div>
       </section>
 
-      <section aria-labelledby="ledger-title" class="act2-ledger-section reveal">
+      <div class="act2-factor-grid reveal">
+  <article class="act2-factor">
+    <div class="act2-factor__head"><span>STERIC</span><h4>配体空间位阻的影响</h4></div>
+    <figure class="act2-factor__figure">
+      <img src="assets/plates/steric-nar-or.webp" alt="NAr 与 OR 配体的空间位阻示意图" loading="lazy">
+      <figcaption>Schrock &amp; Hoveyda, Angew. Chem. Int. Ed. 2003, 42, 4592–4633, Fig. 5；报告 02 第 15 页。</figcaption>
+    </figure>
+    <ul>
+      <li>大位阻 OR 与 NAr 亚胺基配体抑制双分子失活，提高稳定性。</li>
+      <li>位阻过小导致双分子失活；位阻过大阻碍底物接近，降低活性。</li>
+      <li>NAr 配体保护金属中心，同时保留空配位点。</li>
+      <li>空间位阻与活性、稳定性之间存在权衡。</li>
+    </ul>
+    <p class="source-line act2-factor__source">Schrock &amp; Hoveyda, <i>Angew. Chem. Int. Ed.</i> 2003, 42, 4592–4633；报告 02 第 15 页。</p>
+  </article>
+
+  <article class="act2-factor">
+    <div class="act2-factor__head"><span>SYN / ANTI</span><h4>syn/anti 构象的影响</h4></div>
+    <figure class="act2-factor__figure">
+      <img src="assets/plates/syn-anti-scheme16.webp" alt="syn 与 anti 构象下 R 基取向及底物接近面不同（Scheme 16）" loading="lazy">
+      <figcaption>Schrock &amp; Hoveyda, Angew. Chem. Int. Ed. 2003, 42, 4592–4633, Scheme 16；报告 02 第 16 页。</figcaption>
+    </figure>
+    <ul>
+      <li>anti 构象中 R 背向 NAr，syn 构象中 R 朝向 NAr；底物接近面不同。</li>
+      <li>在 −78 °C，anti-3d 与 NBDF6 的首次插入比 syn-3d 快至少 100 倍，生成 trans 烯烃。</li>
+      <li>syn-3d 的插入需在 0 °C 以上，生成 cis 烯烃；差异来自 R 基对底物接近面的阻碍。</li>
+      <li>室温下 syn 通常占多数，syn/anti 互变可能较慢；OR 可改变 Mo=C 旋转速率。</li>
+    </ul>
+    <p class="source-line act2-factor__source">Schrock &amp; Hoveyda, <i>Angew. Chem. Int. Ed.</i> 2003, 42, 4592–4633；Schrock, <i>Angew. Chem. Int. Ed.</i> 2006, 45, 3748–3759；报告 02 第 16 页。</p>
+  </article>
+
+  <article class="act2-factor">
+    <div class="act2-factor__head"><span>METAL CENTER</span><h4>金属中心的影响</h4></div>
+    <figure class="act2-factor__figure">
+      <img src="assets/plates/metal-center-mo-w-re.webp" alt="Mo、W、Re 金属中心与金属杂环丁烷中间体的差异" loading="lazy">
+      <figcaption>Schrock, Angew. Chem. Int. Ed. 2006, 45, 3748–3759, Fig. 10；报告 02 第 17 页。</figcaption>
+    </figure>
+    <ul>
+      <li>Mo–配体键相对较弱，钼杂环丁烷更容易开环释放烯烃；Mo 类似物通常活性更高。</li>
+      <li>W 类似物有时停留在较稳定的钨杂环丁烷中间体，周转较慢。</li>
+      <li>Re(VII) 的 alkylidene/alkylidyne 双烷氧基体系拓展了明确的复分解催化剂范围（1990 年首次报道，1992 年拓展）。</li>
+    </ul>
+    <p class="source-line act2-factor__source">Schrock, <i>Angew. Chem. Int. Ed.</i> 2006, 45, 3748–3759；报告 02 第 17 页。</p>
+  </article>
+
+  <article class="act2-factor">
+    <div class="act2-factor__head"><span>CHIRAL DIOL</span><h4>手性配体与对映选择性</h4></div>
+    <figure class="act2-factor__figure">
+      <img src="assets/plates/chiral-diols.webp" alt="手性二醇与 Mo 配位形成手性环境" loading="lazy">
+      <figcaption>Schrock, Angew. Chem. Int. Ed. 2006, 45, 3748–3759, Fig. 8；报告 02 第 18 页。</figcaption>
+    </figure>
+    <ul>
+      <li>手性二醇（binaphtholate/biphenolate）与 Mo 配位形成手性环境；NAr 与取代基调节电子和位阻。</li>
+      <li>该类催化剂用于不对称 RCM/ROMP；部分体系可达 &gt;99% ee（Schrock &amp; Hoveyda 2003; Schrock 2006）。</li>
+      <li>亚胺基、二醇和亚烷基三个模块可分别更换。</li>
+    </ul>
+    <p class="source-line act2-factor__source">Schrock &amp; Hoveyda, <i>Angew. Chem. Int. Ed.</i> 2003, 42, 4592–4633；Schrock, <i>Angew. Chem. Int. Ed.</i> 2006, 45, 3748–3759；报告 02 第 18 页。</p>
+  </article>
+
+  <article class="act2-factor act2-factor--wide">
+    <div class="act2-factor__head"><span>IMMOBILIZED</span><h4>催化剂的负载化</h4></div>
+    <figure class="act2-factor__figure">
+      <img src="assets/plates/loading-fig9.webp" alt="前周期金属（Ta、Mo/W、Re）的分子配合物结构示例（报告 02 图 9）；SiO₂ 负载化见正文" loading="lazy">
+      <figcaption>Schrock, Angew. Chem. Int. Ed. 2006, 45, 3748–3759, Fig. 9（相关前周期金属配合物示例；SiO₂ 负载化见正文）；报告 02 第 19 页。</figcaption>
+    </figure>
+    <div class="act2-factor__body">
+      <ul>
+        <li>将结构明确的催化剂接枝到 SiO₂ 可实现位点隔离，抑制双分子失活。</li>
+        <li>单烷氧基和单新戊基物种活性较高。</li>
+        <li>负载化将均相配体设计延伸到表面有机金属化学；前周期金属的氧亲和性和官能团敏感性仍然存在。</li>
+      </ul>
+      <p class="source-line act2-factor__source">Schrock, <i>Angew. Chem. Int. Ed.</i> 2006, 45, 3748–3759；Basset, Copéret 等负载化工作；报告 02 第 19 页。</p>
+    </div>
+  </article>
+</div><section aria-labelledby="ledger-title" class="act2-ledger-section reveal">
         <div class="content-sub reveal">
           <h3 id="ledger-title">设计变量与性能权衡</h3>
           <p>设计变量与活性、稳定性、选择性的对应关系见下表。</p>
