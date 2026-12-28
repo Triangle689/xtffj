@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>烯烃复分解反应 · 五份课程报告</title>
 <meta name="description" content="烯烃复分解反应：反应机理、前周期与后周期催化剂、立体选择性控制及合成应用。基于五份课程报告的互动专题。">
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/site.css"><link rel="stylesheet" href="assets/css/glossary.css">
 <link rel="stylesheet" href="assets/css/v3.css"><link rel="stylesheet" href="assets/css/lab-images.css"><link rel="stylesheet" href="assets/css/ai.css"><link rel="stylesheet" href="assets/css/ai-modes.css"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#f3f1e9">
 <script>document.documentElement.classList.add('js');</script>
@@ -1233,6 +1233,17 @@ body.mode-atlas #act-3 p { display: block !important; }
 #act-4 .act4-principle__grid img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); background: #fff; }
 #act-4 .act4-principle__grid figcaption { margin-top: 9px; color: var(--ink-3); font-size: 11px; line-height: 1.6; }
 #act-4 .design-bp__detail.is-switching { opacity: .5; }
+
+#act-4 .hl { color: var(--accent); font-weight: 700; }
+#act-4 .hl--blue { color: var(--blue); }
+#act-4 .act4-callout { margin: 16px 0 0; padding: 13px 16px; border-left: 2px solid var(--accent); background: rgba(255,255,255,.62); color: var(--ink); font-size: 13px; line-height: 1.75; }
+#act-4 .act4-retention__flow { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; margin-top: 20px; }
+#act-4 .act4-retention__flow article { border: 1px solid var(--rule); border-radius: 8px; background: rgba(255,255,255,.55); padding: 14px 16px; }
+#act-4 .act4-retention__flow span { font: 600 10px/1.4 var(--mono); color: var(--ink-3); letter-spacing: .04em; }
+#act-4 .act4-retention__flow h5 { margin: 7px 0 6px; font: 600 17px/1.35 var(--serif); letter-spacing: -.02em; }
+#act-4 .act4-retention__flow p { margin: 0; color: var(--ink-2); font-size: 12px; line-height: 1.65; }
+#act-4 .act4-retention__flow strong { color: var(--ink); }
+@media (max-width: 900px) { #act-4 .act4-retention__flow { grid-template-columns: 1fr; } }
 </style><div class="wrap">
       <header class="act-head reveal">
         <div class="act-head__no" aria-hidden="true">04</div>
@@ -1256,6 +1267,7 @@ body.mode-atlas #act-3 p { display: block !important; }
             <h3 id="ratio-title">交叉复分解的 E/Z 基线</h3>
             <p class="ratio-copy__body">无手性的商品化 Grubbs/Hoveyda 型 Ru 催化剂缺乏优先稳定 Z-生成路径的配体环境，交叉复分解通常得到 E/Z 混合物；1-己烯与 6-乙酰氧基-1-己烯的交叉复分解在 50% 收率下给出 E/Z = 85:15。该结果不表示催化剂存在内禀的 Z-偏好：Z-烯烃可重新配位并异构化，最终比例受底物结构及 E/Z 的热力学平衡控制。</p>
             <p class="ratio-cite">Grubbs, Angew. Chem. Int. Ed. 2006, 45, 3760, Scheme 7 · 50% 收率</p>
+            <p class="ratio-cite" style="margin-top:10px">平衡换算（298 K）：2-丁烯 E:Z = 86:14（实验，ΔG° ≈ 1.1 kcal/mol）；85:15 若为平衡比则约 1.0 kcal/mol。Wiberg 等的计算表明 Z-烯烃通常显著不如 E-烯烃稳定，但 1-取代丙烯（X = F, OMe, Cl, Br, SMe）可出现 Z 更稳定：1-氟丙烯 E:Z = 24:76（计算）。Wiberg et al., J. Chem. Theory Comput. 2009, 5, 1033; Nguyen et al., Science 2016, 352, 569, Fig. 1B.</p>
           </div>
           <div class="ratio-figure" role="img" aria-label="商品化 Ru 催化剂的 E/Z 比例约为 85 比 15">
             <div class="ratio-numbers">
@@ -1264,7 +1276,7 @@ body.mode-atlas #act-3 p { display: block !important; }
               <div class="ratio-z"><span>Z</span><b>15</b></div>
             </div>
             <div class="ratio-bar"><i class="ratio-bar__e"></i><i class="ratio-bar__z"></i></div>
-            <div class="ratio-keys"><span><i class="dot dot--coral"></i>热力学倾向：E-烯烃通常更稳定</span><span><i class="dot dot--blue"></i>目标构型：Z-烯烃</span></div>
+            <div class="ratio-keys"><span><i class="dot dot--coral"></i>热力学倾向：E-烯烃通常更稳定（≈ 1 kcal/mol）</span><span><i class="dot dot--blue"></i>目标构型：Z-烯烃</span></div>
           </div>
         </div>
       <figure class="ratio-reaction reveal">
@@ -1272,8 +1284,8 @@ body.mode-atlas #act-3 p { display: block !important; }
     <p class="eyebrow">THE REACTION / SCHEME 7</p>
     <h4>1-己烯与 6-乙酰氧基-1-己烯的交叉复分解</h4>
   </div>
-  <img src="assets/plates/cross-metathesis-85-15.webp" alt="1-己烯与 6-乙酰氧基-1-己烯在 Ru 催化下交叉复分解，生成癸-5-烯-1-醇乙酸酯；50% 收率，E/Z = 85:15；该混合物为桃枝小卷蛾信息素。" loading="lazy">
-  <figcaption>报告 04 图 1：1-己烯与 6-乙酰氧基-1-己烯在 Ru 催化下交叉复分解，生成癸-5-烯-1-醇乙酸酯；50% 收率，E/Z = 85:15。该混合物为桃枝小卷蛾信息素。Grubbs, <i>Angew. Chem. Int. Ed.</i> 2006, 45, 3760, Scheme 7；第 4 页。</figcaption>
+  <img src="assets/plates/cross-metathesis-85-15.webp" alt="1-己烯与 6-乙酰氧基-1-己烯在 Ru 催化下交叉复分解，生成癸-5-烯-1-醇乙酸酯；50% 收率，E/Z = 85:15。" loading="lazy">
+  <figcaption>报告 04 图 1：1-己烯与 6-乙酰氧基-1-己烯在 Ru 催化下交叉复分解，生成癸-5-烯-1-醇乙酸酯；50% 收率，E/Z = 85:15。Grubbs, Angew. Chem. Int. Ed. 2006, 45, 3760, Scheme 7；第 4 页。</figcaption>
 </figure></section>
 
       <section class="geom-section reveal" aria-labelledby="geom-title">
@@ -1443,8 +1455,8 @@ body.mode-atlas #act-3 p { display: block !important; }
     <div class="act4-principle__copy">
       <p class="eyebrow">THE DESIGN PRINCIPLE / FIG. 6</p>
       <h4>大 / 小配体差与立体金属中心</h4>
-      <p>大位阻、可旋转的芳氧基与小位阻亚胺基之间形成尺寸差，使金属杂环丁烷优先采取全顺式构型，从而实现动力学 Z-选择性。</p>
-      <p>报告 04 指出：当时报道的 Mo/W/Ru Z-选择性催化剂均为立体金属中心（stereogenic-at-metal）；配体交换受到限制，金属中心的构型可以被锁定。</p>
+      <p>大位阻、可旋转的芳氧基与小位阻亚胺基之间形成<strong>尺寸差</strong>，使金属杂环丁烷优先采取<strong>全顺式</strong>构型，从而实现<strong>动力学 Z-选择性</strong>。</p>
+      <p>报告 04 指出：当时报道的 Mo/W/Ru Z-选择性催化剂均为<strong>立体金属中心（stereogenic-at-metal）</strong>；配体交换受到限制，金属中心的构型可以被锁定。</p>
     </div>
   </div>
 </div><div class="design-cards">
@@ -1484,16 +1496,15 @@ body.mode-atlas #act-3 p { display: block !important; }
       <img src="assets/plates/ru-nhc-dithiolate.webp" alt="Ru–NHC/二硫醇盐催化剂的设计、合成与 X-ray 结构" loading="lazy">
       <figcaption>Ru–NHC/二硫醇盐的设计、合成与 X-ray；报告 04 第 12 页。</figcaption>
     </figure>
-    <div>
-      <h4>大位阻 NHC + 小位阻 S,S：进步在哪里</h4>
-      <p><strong>Mo MAP：</strong>大芳氧基 + 小亚胺基形成立体金属中心；ROCM 可同时达到 85% 收率、Z:E &gt;98:2、对映体比 98.5:1.5。Mo 体系通常需手套箱，W 类似物可在空气中称量。</p>
-      <p><strong>Ru–S,S：</strong>大位阻 NHC 与螯合二硫醇盐在 Ru 上重建大/小配体差；两个硫原子锁定配位几何，X-ray 确认结构。Ru 作为后周期金属，对水和多数官能团更耐受，可拓展到 ROMP 与 ROCM。</p>
-      <ul>
-        <li>ROMP：&gt;98% Z；ROCM：88–96% Z。优势主要来自 Ru 的官能团耐受性与可操作的配体环境，而不是单纯提高 Z 选择性。</li>
-        <li>高转化率下仍会发生 Z→E 异构化；底物范围较 Mo/W 窄。Mo/W 体系仍保持更高的 Z 选择性与对映选择性上限。</li>
-        <li>进步：把“大/小配体差”从高氧化态前周期金属迁移到后周期 Ru，并形成可分离、可结晶的明确催化剂。</li>
-      </ul>
-    </div>
+    <div><h4>大位阻 NHC + 小位阻 S,S：<span class="hl">进步</span>在哪里</h4>
+<p><strong>Mo MAP：</strong>大芳氧基 + 小亚胺基形成<strong>立体金属中心</strong>；ROCM 可同时达到 85% 收率、Z:E &gt;98:2、对映体比 98.5:1.5。Mo 体系通常需手套箱，W 类似物可在空气中称量。</p>
+<p><strong>Ru–S,S：</strong>大位阻 NHC 与螯合二硫醇盐在 Ru 上重建大/小配体差；两个硫原子<strong>锁定配位几何</strong>，X-ray 确认结构。Ru 作为后周期金属，对水和多数官能团更耐受，可拓展到 ROMP 与 ROCM。</p>
+<ul>
+  <li><strong class="hl">催化上的优势：</strong>把大/小配体差迁移到后周期 Ru，在保持 Z-选择性的同时获得<strong class="hl">更宽的官能团耐受性</strong>与<strong class="hl">可操作窗口</strong>，并可拓展到 ROMP/ROCM；其意义不是单纯提高 Z 选择性。</li>
+  <li><strong>代价：</strong>高转化率下仍会发生 Z→E 异构化；底物范围较 Mo/W 窄。Mo/W 体系仍保持更高的<strong>Z 选择性与对映选择性上限</strong>。</li>
+  <li><strong class="hl hl--blue">结构上的进步：</strong>Ru–S,S 可分离、可结晶，X-ray 确认 NHC/二硫醇盐配位环境；其意义是<strong>结构明确与可验证</strong>，不是催化性能的充分指标。</li>
+</ul>
+<p class="act4-callout"><strong>所以：</strong>问<strong class="hl">催化性能</strong>，进步是<strong>官能团耐受性与可操作窗口</strong>；问<strong class="hl hl--blue">结构化学</strong>，进步是<strong>可分离、可结晶的明确催化剂</strong>。两者不在同一层面，不能互相替代。</p></div>
   </div>
   <p class="source-line">报告 04 第 11–12 页；Hoveyda, <i>J. Org. Chem.</i> 2014, 79, 4763；Hoveyda &amp; Zhugralin, <i>Nature</i> 2007, 450, 243。</p>
 </section><p class="source-line">Ibrahem et al., J. Am. Chem. Soc. 2009, 131, 3844; Hoveyda, J. Org. Chem. 2014, 79, 4763; Nguyen et al., Science 2016, 352, 569; Ahmed et al., Chem. Sci. 2018, 9, 3580.</p>
@@ -1504,18 +1515,22 @@ body.mode-atlas #act-3 p { display: block !important; }
       <img src="assets/plates/stereoretentive-results.webp" alt="Z-59 与 E-59 在 Ru-9 催化下分别给出 Z-61 与 E-61，展示构型保持" loading="lazy">
       <figcaption>构型保持的交叉复分解：Z→Z、E→E；报告 04 第 13 页。</figcaption>
     </figure>
-    <div>
-      <h4>如何实现“构型保持”</h4>
-      <p>在二硫醇盐 Ru 催化剂上，Z 或 E 底物先与金属中心形成对应的金属杂环丁烷；配体环境使该四元环的取代基取向得以保持，开环时优先回到与底物相同的双键几何，而不是把 Z 热力学异构化为 E。</p>
-      <p>因此，这类反应的选择性来源是<strong>底物预构型</strong>，不是催化剂对 Z 的内在偏好；起始双键需预先制备为单一构型。NHC 的 N-芳基邻位取代基较小，有利于 E-构型保持。</p>
-      <ul>
-        <li>Hoveyda 等：顺-2-丁烯作为封端试剂，Z:E &gt;98:2 的 Z-烯丙醇。</li>
-        <li>Grubbs 等：12–18 元 E-大环，E 含量 &gt;99%，收率 60–70%。</li>
-        <li>底物范围与构型选择仍受底物预构型及 NHC 芳基取代的限制。</li>
-      </ul>
-    </div>
+    <div><h4>为什么构型能保持：<span class="hl">底物几何进入环，再原样开环</span></h4>
+<p><strong>底物预构型：</strong>Z-烯烃的两个 Cβ 取代基在双键同面，E-烯烃在异面；它们与 Ru=CHR 形成金属杂环丁烷时，四元环的几何把这一相对取向固定下来。</p>
+<p><strong>配体锁定：</strong>二硫醇盐的两个硫原子螯合 Ru，锁定配位几何；大位阻 NHC 占据一侧。这个环境使<strong>改变 Cβ 取代基相对取向的非对映体路径</strong>以及 E/Z 异构化能垒更高，因此保持构型的环化/开环路径优先。</p>
+<p><strong>立体专一开环：</strong>从该金属杂环丁烷开环时，保持 Cβ 相对取向的环化反转回到同构型烯烃：Z→Z，E→E。这不是把 Z 热力学异构化为 E，而是把底物的 E/Z 信息通过金属杂环丁烷传递到产物。</p>
+<p><strong>边界：</strong>这是<strong class="hl">动力学保持</strong>，不是热力学平衡；起始双键须预先制备为单一构型；高转化率或长时间下仍可能发生少量异构化。NHC 的 N-芳基邻位取代基较小，有利于 E-构型保持。</p>
+<ul>
+  <li>Hoveyda 等：顺-2-丁烯作为封端试剂，Z:E &gt;98:2 的 Z-烯丙醇。</li>
+  <li>Grubbs 等：12–18 元 E-大环，E 含量 &gt;99%，收率 60–70%。</li>
+  <li>底物范围与构型选择仍受底物预构型及 NHC 芳基取代的限制。</li>
+</ul></div>
   </div>
-  <p class="source-line">报告 04 第 13 页；Hoveyda, <i>J. Org. Chem.</i> 2014, 79, 4763；Hoveyda &amp; Zhugralin, <i>Nature</i> 2007, 450, 243。</p>
+  <div class="act4-retention__flow reveal">
+  <article><span>01</span><h5>底物预构型</h5><p>Z/E 决定两个 <strong>Cβ</strong> 取代基同面或异面。</p></article>
+  <article><span>02</span><h5>配体锁定</h5><p>S,S 螯合锁定 Ru，大 NHC 占据一侧；<strong>改变构型的非对映体路径能垒更高</strong>。</p></article>
+  <article><span>03</span><h5>立体专一开环</h5><p>保持 Cβ 相对取向开环：<strong>Z→Z，E→E</strong>；不是热力学 E 富集。</p></article>
+</div><p class="source-line">报告 04 第 13 页；Hoveyda, <i>J. Org. Chem.</i> 2014, 79, 4763；Hoveyda &amp; Zhugralin, <i>Nature</i> 2007, 450, 243。</p>
 </section></section>
 
       <section class="act4-macro reveal" aria-labelledby="macro-title">
@@ -1853,6 +1868,7 @@ body.mode-atlas #act-3 p { display: block !important; }
           <li>Hoveyda, A. H. <i>J. Org. Chem.</i> <b>2014</b>, 79, 4763.</li>
           <li>Ibrahem, I. et al. <i>J. Am. Chem. Soc.</i> <b>2009</b>, 131, 3844.</li>
           <li>Nguyen, T. T. et al. <i>Science</i> <b>2016</b>, 352, 569.</li>
+          <li>Wiberg, K. B.; Wang, Y.-G.; Petersson, G. A.; Bailey, W. F. <i>J. Chem. Theory Comput.</i> <b>2009</b>, 5, 1033–1037.</li>
           <li>Mori, M. <i>Materials</i> <b>2010</b>, 3, 2087–2140.</li>
           <li>Fürstner, A. <i>J. Am. Chem. Soc.</i> <b>2021</b>, 143, 15538–15555.</li>
           <li>White, S. R. et al. <i>Nature</i> <b>2001</b>, 409, 794–797.</li>
@@ -1940,7 +1956,7 @@ body.mode-atlas #act-3 p { display: block !important; }
 </button>
 
 
-<script src="assets/js/site.js" defer></script>
+<script src="assets/js/site.js" defer></script><script src="assets/js/glossary.js" defer></script>
 <script src="assets/js/v3.js" defer></script>
 <script src="assets/js/search.js" defer></script>
 <script src="assets/js/rag-data.js" defer></script>

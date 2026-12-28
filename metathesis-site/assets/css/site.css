@@ -17,6 +17,7 @@
   --blue-soft: #e5ecff;
   --coral: #ef6040;
   --coral-ink: #b83d1e;
+  --accent: var(--coral);
   --coral-soft: #ffe9e1;
   --dark: #0b1712;
   --dark-2: #12251c;
