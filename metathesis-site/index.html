@@ -1303,8 +1303,8 @@ body.mode-atlas #act-3 p { display: block !important; }
             </div>
             <div class="svg-scroll">
             <div class="geo-states">
-  <figure class="geo-state is-active" data-geo-state="cis"><img src="assets/chem/geom-metallacyclobutane-z.png" alt="金属杂环丁烷：C1–R 与 C2–R′ 同侧（实楔），产物 Z-烯烃" loading="lazy"></figure>
-  <figure class="geo-state" data-geo-state="trans"><img src="assets/chem/geom-metallacyclobutane-e.png" alt="金属杂环丁烷：C1–R 实楔、C2–R′ 虚楔，产物 E-烯烃" loading="lazy"></figure>
+  <figure class="geo-state is-active" data-geo-state="cis"><img src="assets/chem/geom-metallacyclobutane-z-v2.png" alt="金属杂环丁烷：C1–R 与 C2–R′ 同侧（实楔），产物 Z-烯烃" loading="lazy"></figure>
+  <figure class="geo-state" data-geo-state="trans"><img src="assets/chem/geom-metallacyclobutane-e-v2.png" alt="金属杂环丁烷：C1–R 实楔、C2–R′ 虚楔，产物 E-烯烃" loading="lazy"></figure>
 </div></div>
             <p class="fine">C1 与 C2 是最终形成 C=C 的两个碳；C3 成为金属卡宾（M=C3）。实楔 = 朝前，虚楔 = 朝后。结构为教学示意，配体与其它取代基省略。</p>
           </div>
@@ -1532,26 +1532,133 @@ body.mode-atlas #act-3 p { display: block !important; }
 </div><p class="source-line">报告 04 第 13 页；Hoveyda, <i>J. Org. Chem.</i> 2014, 79, 4763；Hoveyda &amp; Zhugralin, <i>Nature</i> 2007, 450, 243。</p>
 </section></section>
 
-      <section class="chiral-section reveal" aria-labelledby="chiral-title">
-        <div class="content-sub">
-          <h3 id="chiral-title">Z/E 与 R/S 的协同控制</h3>
-          <p>手性配体让金属中心成为立体中心；它同时决定烯烃从哪一面接近，以及四元环从哪一边打开。</p>
+      <section class="chiral-section enantio-section reveal" id="enantio" aria-labelledby="chiral-title">
+        <header class="enantio-head">
+          <div class="enantio-head__main">
+            <div class="eyebrow">P17 EXPLAINER / R·S</div>
+            <h3 id="chiral-title">对映选择性：<span class="nowrap">R/S 从哪里来</span></h3>
+            <p>P17 的图 12 给出了手性催化剂的结构，却没有说明底物在哪一步、以什么取向接近，以及为什么 Mo 能到 &gt;99:1 er 而 Ru 通常停在 90–92% ee。下面把「手性配体 → 手性口袋 → 两条非对映 TS → ΔΔG‡」这条链补全。</p>
+          </div>
+          <div class="enantio-head__keys" aria-label="选择性换算">
+            <div><b>99:1</b><span>er ≈ 2.7 kcal/mol</span></div>
+            <div><b>90%</b><span>ee (95:5) ≈ 1.7 kcal/mol</span></div>
+          </div>
+        </header>
+
+        <div class="enantio-thesis">
+          <span class="enantio-thesis__label">结论先行</span>
+          <div class="enantio-thesis__text">选择性不是“有手性配体”四个字，而是手性口袋让两条非对映过渡态的 <b>ΔΔG‡</b> 不同；产物比 <b>k<sub>R</sub>/k<sub>S</sub> = exp(ΔΔG‡/RT)</b>。</div>
         </div>
-        <div class="chiral-layout">
-          <div class="chiral-figure">
-            <figure class="plate-figure">
-              <img src="assets/plates/chiral-cats.webp" alt="三种手性烯烃复分解催化剂的结构：手性 Mo 二酚盐与手性 Ru NHC" loading="lazy">
-              <figcaption>Chiral olefin metathesis catalysts · Hoveyda &amp; Zhugralin, Nature 2007, 450, 243, Fig. 2</figcaption>
+
+        <div class="enantio-grid">
+          <figure class="enantio-figure">
+            <a class="enantio-zoom" href="assets/plates/p17-energy-diagram.webp" target="_blank" rel="noopener" title="点击查看大图">
+              <img src="assets/plates/p17-energy-diagram.webp" alt="生成 R 与 S 的两条反应路径能垒示意图：R 路径能垒较低，S 路径能垒较高，ΔΔG‡ 约 1.7 kcal/mol。" loading="lazy">
+            </a>
+            <figcaption>示意图，非计算数据；298 K 下 99:1 ≈ 2.7 kcal/mol，90% ee（95:5）≈ 1.7 kcal/mol。能垒差决定产物比。</figcaption>
+          </figure>
+          <div class="enantio-copy">
+            <ul class="enantio-points">
+              <li><span>01</span><div><b>两条路径，不是两种产物</b><em>R/S 路径的 TS 互为非对映体；ΔΔG‡ = G‡(S) − G‡(R)。</em></div></li>
+              <li><span>02</span><div><b>两类反应，两种指标</b><em>去对称化：前手性三烯，可全转化；动力学拆分：外消旋二烯，理论最高 50% 产物，k<sub>rel</sub> &gt; 50。</em></div></li>
+              <li><span>03</span><div><b>动力学，不是热力学</b><em>配合物快速平衡时，产物比由 TS 能垒决定（Curtin–Hammett）；RCM 可逆，需避免产物再配位/消旋。</em></div></li>
+            </ul>
+            <div class="enantio-formula">
+              <span>选择性有多大？</span>
+              <b>99:1 er ≈ 2.7 kcal/mol</b>
+              <b>90% ee = 95:5 er ≈ 1.7 kcal/mol</b>
+              <small>2–3 kcal/mol 的能差，就足以把一个对映体推到 &gt;90% ee。</small>
+            </div>
+            <p class="compact-hide">P17 的问题不是“手性配体”说错了，而是它只给出了结论，没有说明手性配体如何改变底物接近面、哪条金属杂环丁烷路径被稳定。对映选择性是两条非对映路径的速率比，必须用过渡态能垒差来回答。</p>
+          </div>
+        </div>
+
+        <div class="enantio-routes">
+          <article class="enantio-route enantio-route--mo">
+            <figure>
+              <a class="enantio-zoom" href="assets/plates/p17-mo-model.webp" target="_blank" rel="noopener" title="点击查看大图">
+                <img src="assets/plates/p17-mo-model.webp" alt="手性二酚盐 Mo 催化剂的立体化学模型：突出 t-Bu 构成空间墙，烯烃从反面接近。" loading="lazy">
+              </a>
+              <figcaption>Hoveyda, J. Org. Chem. 2014, 79, 4763, Scheme 11a（模型 I）。灰球为突出 t-Bu；烯烃从反面配位。</figcaption>
             </figure>
-            <p class="source-line">图版来自报告 04；结构式引自 Hoveyda &amp; Zhugralin, Nature 2007, 450, 243。</p>
-          </div>
-          <div class="chiral-facts">
-            <article><span class="cf-year">1998</span><h4>Mo · 手性二酚盐</h4><p>去对称化对映体比 &gt;99:1；动力学拆分相对速率 &gt;50。</p></article>
-            <article><span class="cf-year">2001</span><h4>Ru · 手性 NHC</h4><p>官能团耐受性上场，不对称 RCM 最高约 90% ee。</p></article>
-            <article><span class="cf-year">2009</span><h4>Mo MAP · 同源控制</h4><p>85% 收率，Z:E &gt;98:2，对映体比 98.5:1.5；Z/E 与 R/S 由同一金属中心控制。</p></article>
-            <p class="chiral-note">不对称 RCM 的底物仍以 meso-氧杂双环、苯乙烯 / 烯醇醚等为主；要同时控制三取代烯烃的 E/Z 与 R/S，仍然很难。</p>
-          </div>
+            <div class="enantio-route__body">
+              <div class="eyebrow">Mo / 1998–1999</div>
+              <h4>刚性二酚盐：把烯烃逼离 t-Bu 墙</h4>
+              <ul>
+                <li><b>催化剂：</b>Mo(NAr)(CHCMe<sub>2</sub>Ph)(手性二酚盐)；二酚盐与 Mo 形成刚性 7 元螯合，3,3′-t-Bu 指向 M=C 位点。</li>
+                <li><b>选择性来源：</b>anti-烷叉更 Lewis 酸性；烯烃从 t-Bu 反面配位，成环取代基优先 pseudo-equatorial。</li>
+                <li><b>结果：</b>5 元环 93%，&gt;99:1 er；6 元环 98%，&gt;99:1 er；1998 年 KR k<sub>rel</sub> &gt; 50。</li>
+              </ul>
+              <div class="enantio-route__data"><span>Mo-2a · 联苯酚盐</span><span>Mo-3a · 联萘酚盐</span><span>5/6 元环互补</span></div>
+            </div>
+          </article>
+
+          <article class="enantio-route enantio-route--ru">
+            <figure>
+              <a class="enantio-zoom" href="assets/plates/p17-ru-gearing.webp" target="_blank" rel="noopener" title="点击查看大图">
+                <img src="assets/plates/p17-ru-gearing.webp" alt="手性 NHC Ru 催化剂的两条路径示意：NHC 骨架苯基通过 N-芳基邻位异丙基的取向形成手性口袋。" loading="lazy">
+              </a>
+              <figcaption>Funk, Berlin &amp; Grubbs, J. Am. Chem. Soc. 2006, 128, 1840, Scheme 2（cis / trans 两条路径）。</figcaption>
+            </figure>
+            <div class="enantio-route__body">
+              <div class="eyebrow">Ru / 2001–2006</div>
+              <h4>手性 NHC：骨架 → N-芳基的 gearing</h4>
+              <ul>
+                <li><b>手性传递：</b>NHC 骨架 (R,R)-Ph 强制 N-芳基邻位 i-Pr 翻到另一面；手性从骨架传到 N-芳基，再到 Ru=C 周围。</li>
+                <li><b>选择性模型：</b>C=C 以 side-on 配位；cis/trans 两种结合方式都被讨论，共同点是 i-Pr/骨架 Ph 屏蔽一面，悬挂基团优选 pseudo-equatorial。</li>
+                <li><b>数据：</b>2001 首例手性 Ru，最高 90% ee；2006 提高到 92% ee；Cl→I 可使某些底物 35%→90% ee，但活性下降。</li>
+                <li><b>限制：</b>三取代烯烃最有效；末端/少取代烯烃 ee 明显下降。</li>
+              </ul>
+              <div class="enantio-route__data"><span>2001 · 90% ee</span><span>2006 · 92% ee</span><span>三取代烯烃优先</span></div>
+            </div>
+          </article>
         </div>
+
+        <div class="enantio-fix">
+          <div class="enantio-fix__head">
+            <span>P17 校正</span>
+            <h4>三处需要改写的表述</h4>
+          </div>
+          <div class="enantio-fix__grid">
+            <article>
+              <b>1998 / 1999</b>
+              <h5>KR 与去对称化要拆开</h5>
+              <div>1998 年 JACS 120, 9720 的核心结果是 KR k<sub>rel</sub> &gt; 50；&gt;99:1 er 的去对称化标杆来自 1999 年 JACS 121, 8251。</div>
+            </article>
+            <article>
+              <b>2001 / 2006</b>
+              <h5>首例手性 Ru，不是“耐受性”论文</h5>
+              <div>2001 年 Seiders 等的主要创新是首例手性 Ru、最高 90% ee；官能团耐受 / 空气稳定是 Ru 相对 Mo 的一般优势。2006 年提高到 92% ee。</div>
+            </article>
+            <article>
+              <b>Mo / Ru</b>
+              <h5>“立体金属中心”要分体系说</h5>
+              <div>Mo 的二酚盐体系可接受：螯合锁定构型；Ru 2001 更准确地说是 NHC 骨架 / N-芳基 gearing，而非一个孤立的金属中心手性。</div>
+            </article>
+          </div>
+          <div class="enantio-fix__note"><b>引文缺口｜</b>P17 只列了 2007 Nature 综述和 2001 Ru；建议补上 1998/1999 两篇 Mo 原始文献，否则“1998 &gt;99:1”在页面上没有直接出处。</div>
+        </div>
+
+        <div class="enantio-control">
+          <div class="enantio-control__head">
+            <span>怎么控制</span>
+            <h4>四个杠杆，一个 trade-off</h4>
+          </div>
+          <div class="enantio-control__grid">
+            <div><b>催化剂</b><span>二酚盐二面角 / 3,3′-取代；NHC 骨架 Ph、N-芳基 ortho-iPr / meta-取代；Cl / I；非对映体纯度。</span></div>
+            <div><b>底物</b><span>环大小、烯烃取代度、系链；前手性三烯 vs 外消旋二烯。</span></div>
+            <div><b>条件</b><span>温度、浓度、时间、除乙烯；避免产物再复分解 / 消旋。</span></div>
+            <div><b>指标</b><span>ee/er、收率、活性、官能团耐受一起看；k<sub>rel</sub> 只适用于 KR。</span></div>
+          </div>
+          <div class="enantio-tradeoff"><b>取舍｜</b>Mo 用刚性换高 ee；Ru 用柔顺换耐受；I⁻ 提高 ee 但降低活性，是同一个 trade-off。</div>
+          <div class="enantio-bridge"><b>P18 连接｜</b>Z/E 与 R/S 同源：同一金属杂环丁烷的立体化学可同时影响几何与面选择；但“能同时”不等于“每个底物都自动同时”。</div>
+        </div>
+
+        <div class="enantio-link">
+          <button type="button" class="geo-original-link" data-atlas-figure="13">查看原图：三种手性催化剂 4–6 →</button>
+          <a href="#references">主要文献 ↓</a>
+        </div>
+        <p class="source-line">La 1998; Zhu 1999; Seiders 2001; Funk 2006; Costabile &amp; Cavallo 2004; Hoveyda &amp; Zhugralin 2007; Hoveyda 2014.</p>
       </section>
 
       <section class="act4-groups reveal" aria-labelledby="groups-title">
@@ -1851,6 +1958,11 @@ body.mode-atlas #act-3 p { display: block !important; }
           <li>Lincoln, Z. S.; Iluc, V. M. <i>J. Am. Chem. Soc.</i> <b>2024</b>, 146, 17595.</li>
           <li>Rybak, C. M.; Fogg, D. E. <i>J. Am. Chem. Soc.</i> <b>2025</b>, 147, 24225.</li>
           <li>Hoveyda, A. H. <i>J. Org. Chem.</i> <b>2014</b>, 79, 4763.</li>
+          <li>La, D. S. et al. <i>J. Am. Chem. Soc.</i> <b>1998</b>, 120, 9720–9721.</li>
+          <li>Zhu, S. S. et al. <i>J. Am. Chem. Soc.</i> <b>1999</b>, 121, 8251–8259.</li>
+          <li>Seiders, T. J.; Ward, D. W.; Grubbs, R. H. <i>Org. Lett.</i> <b>2001</b>, 3, 3225–3228.</li>
+          <li>Funk, T. W.; Berlin, J. M.; Grubbs, R. H. <i>J. Am. Chem. Soc.</i> <b>2006</b>, 128, 1840–1846.</li>
+          <li>Costabile, C.; Cavallo, L. <i>J. Am. Chem. Soc.</i> <b>2004</b>, 126, 9592–9600.</li>
           <li>Ibrahem, I. et al. <i>J. Am. Chem. Soc.</i> <b>2009</b>, 131, 3844.</li>
           <li>Nguyen, T. T. et al. <i>Science</i> <b>2016</b>, 352, 569.</li>
           <li>Mori, M. <i>Materials</i> <b>2010</b>, 3, 2087–2140.</li>
