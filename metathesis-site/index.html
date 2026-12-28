@@ -1114,7 +1114,24 @@ body.mode-atlas #act-3 p { display: block !important; }
 
   <!-- ============================================================ ACT 04 -->
   <section class="act act--paper2" id="act-4" aria-labelledby="act4-title">
-    <div class="wrap">
+    <style id="act4-local-style">
+#act-4 .ratio-reaction {
+  margin: 22px 0 0; padding: 20px 22px 16px; border: 1px solid var(--rule);
+  border-radius: 10px; background: var(--paper);
+}
+#act-4 .ratio-reaction__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+#act-4 .ratio-reaction__head .eyebrow { margin: 0; }
+#act-4 .ratio-reaction__head h4 { margin: 0; font: 600 21px/1.4 var(--serif); letter-spacing: -.02em; }
+#act-4 .ratio-reaction img { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--rule-2); }
+#act-4 .ratio-reaction figcaption { margin-top: 11px; color: var(--ink-3); font-size: 11px; line-height: 1.6; }
+@media (max-width: 760px) {
+  #act-4 .ratio-reaction { margin-top: 16px; padding: 14px 14px 12px; }
+  #act-4 .ratio-reaction__head { gap: 6px; margin-bottom: 11px; }
+  #act-4 .ratio-reaction__head h4 { font-size: 17px; }
+}
+
+#act-4 .ratio-numbers span { text-transform: uppercase; }
+</style><div class="wrap">
       <header class="act-head reveal">
         <div class="act-head__no" aria-hidden="true">04</div>
         <div class="act-head__main">
@@ -1128,14 +1145,14 @@ body.mode-atlas #act-3 p { display: block !important; }
         </div>
       </header>
 
-      <p class="act-lede reveal">同一个金属杂环丁烷，可以打开成 Z，也可以打开成 E；配体环境决定哪一条路径的相对活化能更低。但“生成 Z”与“留下 Z”是两个问题：产物还会<strong>重新配位</strong>，时间会把已经拿到的选择性慢慢吃回去。</p>
+      <p class="act-lede reveal">同一金属杂环丁烷可分别开环生成 Z-烯烃或 E-烯烃；配体环境通过改变两条路径的相对活化能调控动力学选择性。Z-烯烃的生成与保留受不同因素控制：产物可<strong>重新配位</strong>并发生 E/Z 异构化，而热力学上 E-烯烃通常更稳定，因此延长反应时间会使 Z-烯烃向 E-烯烃异构化，Z/E 比例下降。</p>
 
       <section class="ratio-section" aria-labelledby="ratio-title">
         <div class="ratio-panel reveal">
           <div class="ratio-copy">
             <p class="eyebrow">THE BASELINE / COMMERCIAL Ru</p>
             <h3 id="ratio-title">交叉复分解的 E/Z 基线</h3>
-            <p class="ratio-copy__body">无手性的商品化 Ru 催化剂，交叉复分解通常给出热力学控制的 E/Z 混合物。85:15 是一个典型结果；这里没有内禀的 Z-偏好，选择性由底物与平衡共同决定。</p>
+            <p class="ratio-copy__body">无手性的商品化 Grubbs/Hoveyda 型 Ru 催化剂缺乏优先稳定 Z-生成路径的配体环境，交叉复分解通常得到 E/Z 混合物；1-己烯与 6-乙酰氧基-1-己烯的交叉复分解在 50% 收率下给出 E/Z = 85:15。该结果不表示催化剂存在内禀的 Z-偏好：Z-烯烃可重新配位并异构化，最终比例受底物结构及 E/Z 的热力学平衡控制。</p>
             <p class="ratio-cite">Grubbs, Angew. Chem. Int. Ed. 2006, 45, 3760, Scheme 7 · 50% 收率</p>
           </div>
           <div class="ratio-figure" role="img" aria-label="商品化 Ru 催化剂的 E/Z 比例约为 85 比 15">
@@ -1145,10 +1162,17 @@ body.mode-atlas #act-3 p { display: block !important; }
               <div class="ratio-z"><span>Z</span><b>15</b></div>
             </div>
             <div class="ratio-bar"><i class="ratio-bar__e"></i><i class="ratio-bar__z"></i></div>
-            <div class="ratio-keys"><span><i class="dot dot--coral"></i>热力学偏好：更稳定的 E</span><span><i class="dot dot--blue"></i>想要的顺式：Z</span></div>
+            <div class="ratio-keys"><span><i class="dot dot--coral"></i>热力学倾向：E-烯烃通常更稳定</span><span><i class="dot dot--blue"></i>目标构型：Z-烯烃</span></div>
           </div>
         </div>
-      </section>
+      <figure class="ratio-reaction reveal">
+  <div class="ratio-reaction__head">
+    <p class="eyebrow">THE REACTION / SCHEME 7</p>
+    <h4>1-己烯与 6-乙酰氧基-1-己烯的交叉复分解</h4>
+  </div>
+  <img src="assets/plates/cross-metathesis-85-15.webp" alt="1-己烯与 6-乙酰氧基-1-己烯在 Ru 催化下交叉复分解，生成癸-5-烯-1-醇乙酸酯；50% 收率，E/Z = 85:15。" loading="lazy">
+  <figcaption>报告 04 图 1：1-己烯与 6-乙酰氧基-1-己烯在 Ru 催化下交叉复分解，生成癸-5-烯-1-醇乙酸酯；50% 收率，E/Z = 85:15。Grubbs, <i>Angew. Chem. Int. Ed.</i> 2006, 45, 3760, Scheme 7；第 4 页。</figcaption>
+</figure></section>
 
       <section class="geom-section reveal" aria-labelledby="geom-title">
         <div class="content-sub">
