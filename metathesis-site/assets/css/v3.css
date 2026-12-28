@@ -235,3 +235,105 @@ body.mode-atlas .act blockquote { display: none !important; }
   cursor: pointer;
 }
 .geo-original-link:hover { color: var(--ink); }
+
+/* ------------------------------------------------------------------ P17 explainer
+   A figure-first module for the origin of enantioselectivity.  The core
+   argument uses div/ul/figcaption instead of p so that it survives the
+   default caption-only mode; the longer prose is left in .compact-hide. */
+.enantio-section { margin-top: 88px; }
+.enantio-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: end; margin-bottom: 24px; }
+.enantio-head__main { min-width: 0; }
+.enantio-head h3 { margin-top: 8px; font: 700 clamp(30px, 3.2vw, 44px)/1.2 var(--serif); letter-spacing: -.04em; word-break: keep-all; }
+.enantio-head p { margin-top: 12px; max-width: 68ch; color: var(--ink-2); font-size: 13px; line-height: 1.8; }
+.enantio-head__keys { display: flex; gap: 18px; align-items: flex-end; }
+.enantio-head__keys div { display: grid; gap: 4px; padding-left: 16px; border-left: 1px solid var(--rule); }
+.enantio-head__keys b { font: 700 28px/1 var(--serif); color: var(--blue-ink); letter-spacing: -.04em; }
+.enantio-head__keys span { font: 10px/1.4 var(--mono); color: var(--ink-3); }
+.enantio-thesis { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: start; padding: 18px 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); }
+.enantio-thesis__label { padding-top: 4px; font: 10px/1.4 var(--mono); color: var(--coral-ink); letter-spacing: .08em; }
+.enantio-thesis__text { font: 600 clamp(18px, 1.8vw, 24px)/1.5 var(--serif); letter-spacing: -.02em; color: var(--ink); }
+.enantio-thesis__text b { color: var(--blue-ink); }
+.enantio-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 34px; align-items: start; margin-top: 34px; }
+.enantio-figure { margin: 0; background: #fff; border: 1px solid var(--rule); padding: 16px 18px 12px; }
+.enantio-zoom { display: block; cursor: zoom-in; }
+.enantio-figure img { width: 100%; height: auto; }
+.enantio-figure figcaption { margin-top: 10px; font: 10px/1.55 var(--mono); color: var(--ink-3); }
+.enantio-copy { min-width: 0; }
+.enantio-points { display: grid; gap: 0; }
+.enantio-points li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; padding: 14px 0; border-top: 1px solid var(--rule); }
+.enantio-points li:first-child { border-top: 0; padding-top: 0; }
+.enantio-points li > span { font: 700 24px/1 var(--serif); color: var(--blue-ink); letter-spacing: -.05em; }
+.enantio-points b { display: block; font: 600 15px/1.4 var(--serif); color: var(--ink); }
+.enantio-points em { display: block; margin-top: 4px; font-size: 12px; line-height: 1.75; color: var(--ink-2); font-style: normal; }
+.enantio-formula { margin-top: 20px; padding: 16px 18px; border: 1px solid var(--blue-soft); background: var(--blue-soft); display: grid; gap: 4px; }
+.enantio-formula span { font: 10px/1.4 var(--mono); color: var(--blue-ink); letter-spacing: .05em; }
+.enantio-formula b { font: 600 17px/1.4 var(--serif); color: var(--ink); }
+.enantio-formula small { font-size: 11px; line-height: 1.6; color: var(--ink-2); }
+.enantio-copy .compact-hide { margin-top: 18px; font-size: 12px; line-height: 1.8; color: var(--ink-2); }
+.enantio-routes { display: grid; gap: 26px; margin-top: 42px; }
+.enantio-route { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 26px; align-items: center; background: #fff; border: 1px solid var(--rule); padding: 20px; }
+.enantio-route--ru { grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); }
+.enantio-route--ru figure { order: 2; }
+.enantio-route--ru .enantio-route__body { order: 1; }
+.enantio-route figure { margin: 0; min-width: 0; }
+.enantio-route figure img { width: 100%; height: auto; }
+.enantio-route figure figcaption { margin-top: 8px; font: 9.8px/1.55 var(--mono); color: var(--ink-3); }
+.enantio-route__body { min-width: 0; }
+.enantio-route h4 { margin-top: 4px; font: 600 21px/1.35 var(--serif); letter-spacing: -.02em; }
+.enantio-route ul { margin-top: 12px; display: grid; gap: 8px; }
+.enantio-route li { position: relative; padding-left: 14px; font-size: 12px; line-height: 1.7; color: var(--ink-2); }
+.enantio-route li::before { content: ""; position: absolute; left: 0; top: .7em; width: 4px; height: 4px; border-radius: 50%; background: var(--blue); }
+.enantio-route--ru li::before { background: var(--coral); }
+.enantio-route li b { color: var(--ink); }
+.enantio-route__data { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px; }
+.enantio-route__data span { padding: 5px 8px; border: 1px solid var(--rule); background: var(--paper-2); font: 600 10px/1.3 var(--mono); color: var(--ink-2); }
+.enantio-fix { margin-top: 42px; padding: 22px 0 0; border-top: 1px solid var(--rule); }
+.enantio-fix__head, .enantio-control__head { display: flex; align-items: baseline; gap: 14px; }
+.enantio-fix__head span, .enantio-control__head span { font: 10px/1.2 var(--mono); color: var(--coral-ink); letter-spacing: .1em; }
+.enantio-fix__head h4, .enantio-control__head h4 { font: 600 22px/1.3 var(--serif); letter-spacing: -.02em; }
+.enantio-fix__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 18px; border-top: 1px solid var(--rule); }
+.enantio-fix__grid article { border-right: 1px solid var(--rule); padding: 14px 18px 4px 0; }
+.enantio-fix__grid article:not(:first-child) { padding-left: 18px; }
+.enantio-fix__grid article:last-child { border-right: 0; }
+.enantio-fix__grid b { display: block; font: 700 18px/1.2 var(--serif); color: var(--blue-ink); letter-spacing: -.03em; }
+.enantio-fix__grid h5 { margin: 6px 0 4px; font: 600 14px/1.4 var(--serif); }
+.enantio-fix__grid div { font-size: 11.5px; line-height: 1.7; color: var(--ink-2); }
+.enantio-fix__note { margin-top: 16px; font-size: 11.5px; line-height: 1.7; color: var(--ink-2); }
+.enantio-fix__note b { color: var(--coral-ink); }
+.enantio-control { margin-top: 38px; }
+.enantio-control__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
+.enantio-control__grid div { border: 1px solid var(--rule); background: rgba(255, 255, 255, .55); padding: 12px 14px; }
+.enantio-control__grid b { display: block; font: 600 14px/1.4 var(--serif); color: var(--ink); }
+.enantio-control__grid span { display: block; margin-top: 5px; font-size: 11px; line-height: 1.65; color: var(--ink-2); }
+.enantio-tradeoff, .enantio-bridge { margin-top: 16px; padding: 14px 18px; font-size: 12px; line-height: 1.75; }
+.enantio-tradeoff { background: var(--blue-soft); border: 1px solid rgba(35, 88, 230, .12); color: var(--blue-ink); }
+.enantio-bridge { margin-top: 12px; background: var(--coral-soft); border: 1px solid rgba(239, 96, 64, .13); color: var(--coral-ink); }
+.enantio-tradeoff b, .enantio-bridge b { color: var(--ink); }
+.enantio-link { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; margin-top: 18px; }
+.enantio-link .geo-original-link { margin-top: 0; }
+.enantio-link a { color: var(--ink-2); font-size: 12px; border-bottom: 1px solid var(--rule); }
+.enantio-link a:hover { color: var(--ink); border-color: var(--ink); }
+.enantio-section .source-line { margin-top: 18px; }
+@media (max-width: 1000px) {
+  .enantio-head { grid-template-columns: 1fr; gap: 14px; }
+  .enantio-head__keys { justify-content: flex-start; }
+  .enantio-grid, .enantio-routes { grid-template-columns: 1fr; }
+  .enantio-route, .enantio-route--ru { grid-template-columns: 1fr; gap: 18px; }
+  .enantio-route--ru figure, .enantio-route--ru .enantio-route__body { order: initial; }
+  .enantio-fix__grid { grid-template-columns: 1fr; }
+  .enantio-fix__grid article { border-right: 0; border-top: 1px solid var(--rule); padding: 14px 0 8px; }
+  .enantio-fix__grid article:first-child { border-top: 0; }
+  .enantio-fix__grid article:not(:first-child) { padding-left: 0; }
+  .enantio-control__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .enantio-head h3 { font-size: clamp(24px, 8vw, 31px); }
+  .enantio-head__keys { flex-wrap: wrap; }
+  .enantio-head__keys div { padding-left: 12px; }
+  .enantio-head__keys b { font-size: 24px; }
+  .enantio-thesis { grid-template-columns: 1fr; gap: 6px; }
+  .enantio-points li { grid-template-columns: 34px minmax(0, 1fr); gap: 9px; }
+  .enantio-control__grid { grid-template-columns: 1fr; }
+  .enantio-link { display: block; }
+  .enantio-link .geo-original-link { margin-top: 12px; }
+}
