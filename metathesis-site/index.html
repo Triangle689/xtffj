@@ -1131,6 +1131,108 @@ body.mode-atlas #act-3 p { display: block !important; }
 }
 
 #act-4 .ratio-numbers span { text-transform: uppercase; }
+
+#act-4 .geo-states { display: grid; }
+#act-4 .geo-state { grid-area: 1 / 1; margin: 0; opacity: 0; transition: opacity .28s; }
+#act-4 .geo-state.is-active { opacity: 1; }
+#act-4 .geo-state img { display: block; width: 100%; height: auto; }
+
+#act-4 .act4-groups { margin-top: 72px; }
+#act-4 .act4-groups__intro { max-width: 860px; }
+#act-4 .act4-groups__grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; margin-top: 24px; }
+#act-4 .act4-group { border: 1px solid var(--rule); background: rgba(255,255,255,.55); border-radius: 8px; padding: 16px 18px; }
+#act-4 .act4-group__lab { font: 600 10px/1.4 var(--mono); color: var(--ink-3); letter-spacing: .04em; }
+#act-4 .act4-group h4 { margin: 8px 0 4px; font: 600 18px/1.35 var(--serif); letter-spacing: -.02em; }
+#act-4 .act4-group__inst { color: var(--ink-3); font-size: 11px; line-height: 1.5; }
+#act-4 .act4-group p { margin: 10px 0 0; color: var(--ink-2); font-size: 12px; line-height: 1.65; }
+#act-4 .act4-group--lead { background: var(--ink); color: var(--paper-2); }
+#act-4 .act4-group--lead .act4-group__lab, #act-4 .act4-group--lead .act4-group__inst { color: #a9b9af; }
+#act-4 .act4-group--lead h4 { color: var(--paper-2); }
+#act-4 .act4-group--lead p { color: #c4d1c8; }
+@media (max-width: 1100px) { #act-4 .act4-groups__grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 620px) { #act-4 .act4-groups__grid { grid-template-columns: 1fr; gap: 10px; } }
+
+#act-4 .act4-two { display: grid; grid-template-columns: minmax(0,1.04fr) minmax(0,.96fr); gap: 26px; align-items: start; margin-top: 26px; }
+#act-4 .act4-two > figure, #act-4 .act4-two .act4-fig { margin: 0; }
+#act-4 .act4-two img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); background: #fff; }
+#act-4 .act4-two figcaption { margin-top: 9px; color: var(--ink-3); font-size: 11px; line-height: 1.6; }
+#act-4 .act4-principle { margin-top: 26px; padding: 20px 22px; border: 1px solid var(--rule); background: rgba(255,255,255,.55); border-radius: 8px; }
+#act-4 .act4-principle__grid { display: grid; grid-template-columns: minmax(0, .93fr) minmax(0, 1.07fr); gap: 24px; align-items: start; }
+#act-4 .act4-principle__copy .eyebrow { margin: 0 0 8px; }
+#act-4 .act4-principle__copy h4 { margin: 0 0 10px; font: 600 20px/1.4 var(--serif); letter-spacing: -.02em; }
+#act-4 .act4-principle__copy p { color: var(--ink-2); font-size: 13px; line-height: 1.75; }
+#act-4 .act4-compare { margin-top: 64px; }
+#act-4 .act4-compare__grid { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: 26px; align-items: start; margin-top: 20px; }
+#act-4 .act4-compare__grid img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); background: #fff; }
+#act-4 .act4-compare__grid figcaption { margin-top: 9px; color: var(--ink-3); font-size: 11px; line-height: 1.6; }
+#act-4 .act4-compare h4 { margin: 0 0 10px; font: 600 20px/1.4 var(--serif); letter-spacing: -.02em; }
+#act-4 .act4-compare p { color: var(--ink-2); font-size: 13px; line-height: 1.75; }
+#act-4 .act4-compare ul { margin: 12px 0 0; padding: 0; list-style: none; }
+#act-4 .act4-compare li { position: relative; margin-top: 8px; padding-left: 16px; color: var(--ink-2); font-size: 12.5px; line-height: 1.7; }
+#act-4 .act4-compare li::before { content: ""; position: absolute; left: 0; top: .68em; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+#act-4 .act4-retention { margin-top: 58px; }
+#act-4 .act4-retention__grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 26px; align-items: start; margin-top: 20px; }
+#act-4 .act4-retention__grid img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); background: #fff; }
+#act-4 .act4-retention__grid figcaption { margin-top: 9px; color: var(--ink-3); font-size: 11px; line-height: 1.6; }
+#act-4 .act4-retention h4 { margin: 0 0 10px; font: 600 20px/1.4 var(--serif); letter-spacing: -.02em; }
+#act-4 .act4-retention p { color: var(--ink-2); font-size: 13px; line-height: 1.75; }
+#act-4 .act4-retention ul { margin: 12px 0 0; padding: 0; list-style: none; }
+#act-4 .act4-retention li { position: relative; margin-top: 8px; padding-left: 16px; color: var(--ink-2); font-size: 12.5px; line-height: 1.7; }
+#act-4 .act4-retention li::before { content: ""; position: absolute; left: 0; top: .68em; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+#act-4 .act4-macro { margin-top: 64px; }
+#act-4 .act4-macro__grid { display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr); gap: 26px; align-items: start; margin-top: 20px; }
+#act-4 .act4-macro__grid img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); background: #fff; }
+#act-4 .act4-macro__grid figcaption { margin-top: 9px; color: var(--ink-3); font-size: 11px; line-height: 1.6; }
+#act-4 .act4-macro h4 { margin: 0 0 10px; font: 600 20px/1.4 var(--serif); letter-spacing: -.02em; }
+#act-4 .act4-macro p { color: var(--ink-2); font-size: 13px; line-height: 1.75; }
+#act-4 .act4-cross { margin-top: 64px; }
+#act-4 .act4-cross__grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; margin-top: 22px; }
+#act-4 .act4-cross__card { border: 1px solid var(--rule); border-radius: 8px; padding: 16px 17px; background: rgba(255,255,255,.55); }
+#act-4 .act4-cross__card span { font: 600 10px/1.4 var(--mono); color: var(--ink-3); letter-spacing: .04em; }
+#act-4 .act4-cross__card h4 { margin: 8px 0 6px; font: 600 18px/1.35 var(--serif); letter-spacing: -.02em; }
+#act-4 .act4-cross__card p { margin: 0; color: var(--ink-2); font-size: 12px; line-height: 1.65; }
+#act-4 .act4-cross__card a { display: inline-flex; margin-top: 10px; color: var(--accent); font-size: 11px; text-decoration: none; border-bottom: 1px solid currentColor; }
+@media (max-width: 900px) {
+  #act-4 .act4-two, #act-4 .act4-principle__grid, #act-4 .act4-compare__grid, #act-4 .act4-retention__grid, #act-4 .act4-macro__grid { grid-template-columns: 1fr; }
+  #act-4 .act4-cross__grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 560px) { #act-4 .act4-cross__grid { grid-template-columns: 1fr; } }
+
+#act-4 .design-bp { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 26px; margin-top: 26px; padding: 18px 20px 20px; border: 1px solid var(--rule); background: rgba(255,255,255,.55); border-radius: 8px; }
+#act-4 .design-bp__bar { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--rule); }
+#act-4 .design-bp__bar > span { font: 600 9px/1.4 var(--mono); color: var(--ink-3); letter-spacing: .05em; }
+#act-4 .design-bp__svg { display: block; width: 100%; height: auto; margin-top: 8px; }
+#act-4 .design-bp__svg text { font-family: var(--sans); }
+#act-4 .design-bp__part { cursor: pointer; outline: none; transition: opacity .2s; }
+#act-4 .design-bp__part:hover .design-bp__halo, #act-4 .design-bp__part.is-active .design-bp__halo { opacity: 1; }
+#act-4 .design-bp__part:focus-visible .design-bp__halo { stroke: var(--blue); }
+#act-4 .design-bp__halo { fill: rgba(12,23,18,.04); stroke: transparent; stroke-width: 2; opacity: 0; }
+#act-4 .design-bp__large { fill: rgba(239,96,64,.14); stroke: var(--coral); stroke-width: 1.5; }
+#act-4 .design-bp__small { fill: rgba(35,88,230,.13); stroke: var(--blue); stroke-width: 1.5; }
+#act-4 .design-bp__metal { fill: var(--ink); }
+#act-4 .design-bp__bond { stroke: var(--ink); stroke-width: 1.7; fill: none; }
+#act-4 .design-bp__dash { stroke: var(--ink-3); stroke-width: 1.3; stroke-dasharray: 4 4; fill: none; }
+#act-4 .design-bp__label { font: 600 13px var(--sans); fill: var(--ink); }
+#act-4 .design-bp__sub { font: 10px var(--mono); fill: var(--ink-3); letter-spacing: .03em; }
+#act-4 .design-bp__parts { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+#act-4 .design-bp__parts button { border: 1px solid var(--rule); background: var(--paper); color: var(--ink-2); padding: 6px 9px; font: 600 10px/1 var(--sans); cursor: pointer; }
+#act-4 .design-bp__parts button.is-active { background: var(--ink); color: var(--paper-2); border-color: var(--ink); }
+#act-4 .design-bp__detail { border-top: 1px solid var(--ink); padding-top: 16px; min-height: 210px; }
+#act-4 .design-bp__detail .design-bp__kicker { margin: 0; font: 600 9px/1.3 var(--mono); color: var(--ink-3); letter-spacing: .06em; }
+#act-4 .design-bp__detail h4 { margin: 9px 0 8px; font: 600 24px/1.35 var(--serif); letter-spacing: -.03em; }
+#act-4 .design-bp__detail p { margin: 0 0 10px; color: var(--ink-2); font-size: 12.5px; line-height: 1.75; }
+#act-4 .design-bp__detail .design-bp__fact { padding: 10px 0 0 12px; border-left: 2px solid var(--accent); color: var(--ink); font-size: 12px; line-height: 1.7; }
+#act-4 .design-bp .fine { margin-top: 4px; }
+@media (max-width: 900px) {
+  #act-4 .design-bp { grid-template-columns: 1fr; gap: 18px; }
+  #act-4 .design-bp__detail { min-height: 0; }
+}
+
+#act-4 .design-bp__part[data-design-part="metal"] .design-bp__label { fill: #fff; }
+#act-4 .act4-principle__grid figure { margin: 0; }
+#act-4 .act4-principle__grid img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); background: #fff; }
+#act-4 .act4-principle__grid figcaption { margin-top: 9px; color: var(--ink-3); font-size: 11px; line-height: 1.6; }
+#act-4 .design-bp__detail.is-switching { opacity: .5; }
 </style><div class="wrap">
       <header class="act-head reveal">
         <div class="act-head__no" aria-hidden="true">04</div>
@@ -1170,8 +1272,8 @@ body.mode-atlas #act-3 p { display: block !important; }
     <p class="eyebrow">THE REACTION / SCHEME 7</p>
     <h4>1-己烯与 6-乙酰氧基-1-己烯的交叉复分解</h4>
   </div>
-  <img src="assets/plates/cross-metathesis-85-15.webp" alt="1-己烯与 6-乙酰氧基-1-己烯在 Ru 催化下交叉复分解，生成癸-5-烯-1-醇乙酸酯；50% 收率，E/Z = 85:15。" loading="lazy">
-  <figcaption>报告 04 图 1：1-己烯与 6-乙酰氧基-1-己烯在 Ru 催化下交叉复分解，生成癸-5-烯-1-醇乙酸酯；50% 收率，E/Z = 85:15。Grubbs, <i>Angew. Chem. Int. Ed.</i> 2006, 45, 3760, Scheme 7；第 4 页。</figcaption>
+  <img src="assets/plates/cross-metathesis-85-15.webp" alt="1-己烯与 6-乙酰氧基-1-己烯在 Ru 催化下交叉复分解，生成癸-5-烯-1-醇乙酸酯；50% 收率，E/Z = 85:15；该混合物为桃枝小卷蛾信息素。" loading="lazy">
+  <figcaption>报告 04 图 1：1-己烯与 6-乙酰氧基-1-己烯在 Ru 催化下交叉复分解，生成癸-5-烯-1-醇乙酸酯；50% 收率，E/Z = 85:15。该混合物为桃枝小卷蛾信息素。Grubbs, <i>Angew. Chem. Int. Ed.</i> 2006, 45, 3760, Scheme 7；第 4 页。</figcaption>
 </figure></section>
 
       <section class="geom-section reveal" aria-labelledby="geom-title">
@@ -1189,54 +1291,11 @@ body.mode-atlas #act-3 p { display: block !important; }
               </div>
             </div>
             <div class="svg-scroll">
-            <svg class="geom-svg" viewbox="0 0 600 430" role="img" aria-label="同侧取代基生成 Z-烯烃，异侧取代基生成 E-烯烃">
-              <g class="geo-state is-active" data-geo-state="cis">
-                <path d="M300 75 L180 155 L300 250 L420 155 Z" class="geo-ring"></path>
-                <text x="300" y="62" text-anchor="middle" class="geo-metal">M</text>
-                <text x="160" y="150" text-anchor="end" class="geo-carbon">C¹</text>
-                <text x="326" y="268" text-anchor="middle" class="geo-carbon">C²</text>
-                <text x="443" y="150" class="geo-carbon">C³</text>
-                <text x="36" y="36" class="geo-note">same face</text>
-                <text x="36" y="68" class="geo-outcome geo-outcome--z">Z-烯烃</text>
-                <path d="M176 150 L128 106 L143 95 Z" class="geo-wedge"></path>
-                <text x="118" y="88" class="geo-r">R</text>
-                <path d="M300 250 L258 292 L280 299 Z" class="geo-wedge"></path>
-                <text x="236" y="310" class="geo-r">R′</text>
-                <path d="M235 337 H335" class="geo-dbond geo-dbond--z"></path>
-                <path d="M235 347 H335" class="geo-dbond geo-dbond--z"></path>
-                <path d="M235 337 L198 302" class="geo-bond"></path>
-                <text x="184" y="294" class="geo-r">R</text>
-                <path d="M335 337 L372 302" class="geo-bond"></path>
-                <text x="378" y="294" class="geo-r">R′</text>
-                <text x="36" y="384" class="geo-note">product / 同侧 → cis</text>
-              </g>
-              <g class="geo-state" data-geo-state="trans">
-                <path d="M300 75 L180 155 L300 250 L420 155 Z" class="geo-ring"></path>
-                <text x="300" y="62" text-anchor="middle" class="geo-metal">M</text>
-                <text x="160" y="150" text-anchor="end" class="geo-carbon">C¹</text>
-                <text x="326" y="268" text-anchor="middle" class="geo-carbon">C²</text>
-                <text x="443" y="150" class="geo-carbon">C³</text>
-                <text x="36" y="36" class="geo-note">opposite faces</text>
-                <text x="36" y="68" class="geo-outcome geo-outcome--e">E-烯烃</text>
-                <path d="M176 150 L128 106 L143 95 Z" class="geo-wedge"></path>
-                <text x="118" y="88" class="geo-r">R</text>
-                <g class="geo-hash">
-                  <path d="M286 258 L300 246 M276 270 L296 252 M266 282 L292 258 M256 294 L284 264"></path>
-                </g>
-                <text x="236" y="310" class="geo-r">R′</text>
-                <path d="M235 337 H335" class="geo-dbond geo-dbond--e"></path>
-                <path d="M235 347 H335" class="geo-dbond geo-dbond--e"></path>
-                <path d="M235 337 L198 302" class="geo-bond"></path>
-                <text x="184" y="294" class="geo-r">R</text>
-                <path d="M335 337 L372 374" class="geo-bond"></path>
-                <text x="378" y="400" class="geo-r">R′</text>
-                <text x="36" y="384" class="geo-note">product / 异侧 → trans</text>
-              </g>
-              <text x="32" y="316" class="geo-note">product</text>
-            </svg>
-            </div>
-            <p class="swipe-hint">← 左右滑动查看全图 →</p>
-            <p class="fine">C¹ 与 C² 是最终形成 C=C 的两个碳；C³ 成为金属卡宾（M=C³）。实楔 = 朝前，虚楔 = 朝后。结构为教学示意，配体与其它取代基省略。</p>
+            <div class="geo-states">
+  <figure class="geo-state is-active" data-geo-state="cis"><img src="assets/chem/geom-metallacyclobutane-z.png" alt="金属杂环丁烷：C1–R 与 C2–R′ 同侧（实楔），产物 Z-烯烃" loading="lazy"></figure>
+  <figure class="geo-state" data-geo-state="trans"><img src="assets/chem/geom-metallacyclobutane-e.png" alt="金属杂环丁烷：C1–R 实楔、C2–R′ 虚楔，产物 E-烯烃" loading="lazy"></figure>
+</div></div>
+            <p class="fine">C1 与 C2 是最终形成 C=C 的两个碳；C3 成为金属卡宾（M=C3）。实楔 = 朝前，虚楔 = 朝后。结构为教学示意，配体与其它取代基省略。</p>
           </div>
           <div class="geom-copy">
             <p class="eyebrow">ONE RULE, TWO PATHS</p>
@@ -1307,8 +1366,8 @@ body.mode-atlas #act-3 p { display: block !important; }
           <div class="z-copy">
             <p class="eyebrow">THE TIME WINDOW</p>
             <h4>生成速率与保留时间</h4>
-            <p class="compact-hide">10 min 时，转化率已到 92%，Z 仍占 72%；到 30 min，转化率超过 98%，Z 却掉到 33%。Z-烯烃生成后更容易重新配位，再进入复分解与异构化——选择性被时间吃掉了。</p>
-            <p>所以“如何得到 Z”其实是两个工程问题：<strong>让生成它的路径更快</strong>，以及<strong>让产物来不及再配位</strong>。</p>
+            <p class="compact-hide">10 min 时，转化率已到 92%，Z 仍占 72%；到 30 min，转化率超过 98%，Z 降至 33%。Z-烯烃生成后更易重新配位，并发生复分解与 E/Z 异构化，Z/E 比例随反应时间下降。</p>
+            <p>因此，“得到 Z”包含两个控制层次：<strong>提高 Z 生成路径的相对速率</strong>，以及<strong>抑制产物再配位与 E/Z 异构化</strong>。</p>
             <div class="z-chips">
               <span>低温</span><span>短时间</span><span>移除乙烯</span><span>抑制再配位</span>
             </div>
@@ -1321,7 +1380,74 @@ body.mode-atlas #act-3 p { display: block !important; }
           <h3 id="design-title">配体设计对选择性的调控</h3>
           <p>四种设计语法：大 / 小配体差、立体金属中心、底物构型保持，以及芳氧基邻位的微调。</p>
         </div>
-        <div class="design-cards">
+        <div class="design-bp reveal" data-design-bp>
+  <div class="design-bp__figure">
+    <div class="design-bp__bar">
+      <span>LARGE / SMALL LIGAND DIFFERENTIAL</span>
+      <div class="seg" aria-label="选择催化剂体系">
+        <button type="button" class="is-active" data-design-mode="mo" aria-pressed="true">Mo MAP</button>
+        <button type="button" data-design-mode="ru" aria-pressed="false">Ru–S,S</button>
+      </div>
+    </div>
+    <svg class="design-bp__svg" viewbox="0 0 520 380" role="img" aria-label="大位阻配体与小位阻配体围绕金属中心形成尺寸差；点击配体或下方按钮查看作用">
+      <line x1="245" y1="180" x2="190" y2="155" class="design-bp__bond"></line>
+      <line x1="295" y1="220" x2="338" y2="250" class="design-bp__bond"></line>
+      <line x1="270" y1="166" x2="270" y2="105" class="design-bp__bond"></line>
+      <line x1="245" y1="220" x2="170" y2="285" class="design-bp__dash"></line>
+      <g class="design-bp__part" data-design-part="large" tabindex="0" role="button" aria-label="大位阻配体">
+        <circle cx="150" cy="130" r="78" class="design-bp__large"></circle>
+        <circle cx="150" cy="130" r="78" class="design-bp__halo"></circle>
+        <text x="150" y="128" text-anchor="middle" class="design-bp__label" data-design-label="large">大位阻</text>
+        <text x="150" y="146" text-anchor="middle" class="design-bp__sub" data-design-label="large-sub">LIGAND</text>
+      </g>
+      <g class="design-bp__part" data-design-part="small" tabindex="0" role="button" aria-label="小位阻配体">
+        <circle cx="380" cy="270" r="46" class="design-bp__small"></circle>
+        <circle cx="380" cy="270" r="46" class="design-bp__halo"></circle>
+        <text x="380" y="268" text-anchor="middle" class="design-bp__label" data-design-label="small">小位阻</text>
+        <text x="380" y="284" text-anchor="middle" class="design-bp__sub" data-design-label="small-sub">LIGAND</text>
+      </g>
+      <g class="design-bp__part" data-design-part="metal" tabindex="0" role="button" aria-label="金属中心">
+        <circle cx="270" cy="200" r="34" class="design-bp__halo"></circle>
+        <circle cx="270" cy="200" r="34" class="design-bp__metal"></circle>
+        <text x="270" y="206" text-anchor="middle" class="design-bp__label" fill="#fff" data-design-label="metal">M</text>
+      </g>
+      <g class="design-bp__part" data-design-part="alkylidene" tabindex="0" role="button" aria-label="金属亚烷基">
+        <circle cx="270" cy="75" r="40" class="design-bp__halo"></circle>
+        <text x="270" y="78" text-anchor="middle" class="design-bp__label design-bp__label--top" data-design-label="alkylidene">亚烷基</text>
+      </g>
+      <g class="design-bp__part" data-design-part="vacant" tabindex="0" role="button" aria-label="空位">
+        <circle cx="145" cy="305" r="30" class="design-bp__dash"></circle>
+        <circle cx="145" cy="305" r="30" class="design-bp__halo"></circle>
+        <text x="145" y="309" text-anchor="middle" class="design-bp__label" data-design-label="vacant">空位</text>
+      </g>
+      <text x="270" y="350" text-anchor="middle" class="design-bp__sub">示意图：大/小配体的相对空间；实际结构见图 6 与报告 04</text>
+    </svg>
+    <p class="fine">点击大/小配体、金属中心、亚烷基或空位，查看各自的作用；上方可切换 Mo MAP 与 Ru–S,S 两种设计。</p>
+  </div>
+  <div class="design-bp__side">
+    <div class="design-bp__parts" aria-label="选择设计变量">
+      <button type="button" class="is-active" data-design-part="large">大配体</button>
+      <button type="button" data-design-part="small">小配体</button>
+      <button type="button" data-design-part="metal">金属</button>
+      <button type="button" data-design-part="alkylidene">亚烷基</button>
+      <button type="button" data-design-part="vacant">空位</button>
+    </div>
+    <div class="design-bp__detail" data-design-detail></div>
+  </div>
+</div><div class="act4-principle reveal">
+  <div class="act4-principle__grid">
+    <figure class="act4-fig">
+      <img src="assets/plates/fig6-zselective-design.webp" alt="大位阻可旋转芳氧基与小位阻亚胺基的空间差异，决定 Z-选择性催化剂的设计" loading="lazy">
+      <figcaption>图 6｜Hoveyda, <i>J. Org. Chem.</i> 2014, 79, 4763, Scheme 28；报告 04 第 10 页。</figcaption>
+    </figure>
+    <div class="act4-principle__copy">
+      <p class="eyebrow">THE DESIGN PRINCIPLE / FIG. 6</p>
+      <h4>大 / 小配体差与立体金属中心</h4>
+      <p>大位阻、可旋转的芳氧基与小位阻亚胺基之间形成尺寸差，使金属杂环丁烷优先采取全顺式构型，从而实现动力学 Z-选择性。</p>
+      <p>报告 04 指出：当时报道的 Mo/W/Ru Z-选择性催化剂均为立体金属中心（stereogenic-at-metal）；配体交换受到限制，金属中心的构型可以被锁定。</p>
+    </div>
+  </div>
+</div><div class="design-cards">
           <article class="design-card">
             <p class="dc-label">Mo / W MAP · 2009</p>
             <p class="dc-number">&gt;98:2</p>
@@ -1351,10 +1477,62 @@ body.mode-atlas #act-3 p { display: block !important; }
             <div class="dc-tags"><span>E:Z &gt;98:2</span><span>收率 54–95%</span></div>
           </article>
         </div>
-        <p class="source-line">Ibrahem et al., J. Am. Chem. Soc. 2009, 131, 3844; Hoveyda, J. Org. Chem. 2014, 79, 4763; Nguyen et al., Science 2016, 352, 569; Ahmed et al., Chem. Sci. 2018, 9, 3580.</p>
-      </section>
+        <section class="act4-compare reveal" aria-labelledby="compare-title">
+  <div class="content-sub"><h3 id="compare-title">从 Mo/W 到 Ru：同一设计原则的迁移</h3><p>“大位阻配体 + 小位阻配体”的尺寸差设计，从 Mo/W 的芳氧基/亚胺基组合迁移到 Ru 的 NHC/二硫醇盐组合。</p></div>
+  <div class="act4-compare__grid">
+    <figure>
+      <img src="assets/plates/ru-nhc-dithiolate.webp" alt="Ru–NHC/二硫醇盐催化剂的设计、合成与 X-ray 结构" loading="lazy">
+      <figcaption>Ru–NHC/二硫醇盐的设计、合成与 X-ray；报告 04 第 12 页。</figcaption>
+    </figure>
+    <div>
+      <h4>大位阻 NHC + 小位阻 S,S：进步在哪里</h4>
+      <p><strong>Mo MAP：</strong>大芳氧基 + 小亚胺基形成立体金属中心；ROCM 可同时达到 85% 收率、Z:E &gt;98:2、对映体比 98.5:1.5。Mo 体系通常需手套箱，W 类似物可在空气中称量。</p>
+      <p><strong>Ru–S,S：</strong>大位阻 NHC 与螯合二硫醇盐在 Ru 上重建大/小配体差；两个硫原子锁定配位几何，X-ray 确认结构。Ru 作为后周期金属，对水和多数官能团更耐受，可拓展到 ROMP 与 ROCM。</p>
+      <ul>
+        <li>ROMP：&gt;98% Z；ROCM：88–96% Z。优势主要来自 Ru 的官能团耐受性与可操作的配体环境，而不是单纯提高 Z 选择性。</li>
+        <li>高转化率下仍会发生 Z→E 异构化；底物范围较 Mo/W 窄。Mo/W 体系仍保持更高的 Z 选择性与对映选择性上限。</li>
+        <li>进步：把“大/小配体差”从高氧化态前周期金属迁移到后周期 Ru，并形成可分离、可结晶的明确催化剂。</li>
+      </ul>
+    </div>
+  </div>
+  <p class="source-line">报告 04 第 11–12 页；Hoveyda, <i>J. Org. Chem.</i> 2014, 79, 4763；Hoveyda &amp; Zhugralin, <i>Nature</i> 2007, 450, 243。</p>
+</section><p class="source-line">Ibrahem et al., J. Am. Chem. Soc. 2009, 131, 3844; Hoveyda, J. Org. Chem. 2014, 79, 4763; Nguyen et al., Science 2016, 352, 569; Ahmed et al., Chem. Sci. 2018, 9, 3580.</p>
+      <section class="act4-retention reveal" aria-labelledby="retention-title">
+  <div class="content-sub"><h3 id="retention-title">构型保持：底物预构型决定产物</h3><p>二硫醇盐 Ru 催化剂不只“偏向 Z”；当底物为单一 Z 或 E 构型时，它把该构型保持到产物中。</p></div>
+  <div class="act4-retention__grid">
+    <figure>
+      <img src="assets/plates/stereoretentive-results.webp" alt="Z-59 与 E-59 在 Ru-9 催化下分别给出 Z-61 与 E-61，展示构型保持" loading="lazy">
+      <figcaption>构型保持的交叉复分解：Z→Z、E→E；报告 04 第 13 页。</figcaption>
+    </figure>
+    <div>
+      <h4>如何实现“构型保持”</h4>
+      <p>在二硫醇盐 Ru 催化剂上，Z 或 E 底物先与金属中心形成对应的金属杂环丁烷；配体环境使该四元环的取代基取向得以保持，开环时优先回到与底物相同的双键几何，而不是把 Z 热力学异构化为 E。</p>
+      <p>因此，这类反应的选择性来源是<strong>底物预构型</strong>，不是催化剂对 Z 的内在偏好；起始双键需预先制备为单一构型。NHC 的 N-芳基邻位取代基较小，有利于 E-构型保持。</p>
+      <ul>
+        <li>Hoveyda 等：顺-2-丁烯作为封端试剂，Z:E &gt;98:2 的 Z-烯丙醇。</li>
+        <li>Grubbs 等：12–18 元 E-大环，E 含量 &gt;99%，收率 60–70%。</li>
+        <li>底物范围与构型选择仍受底物预构型及 NHC 芳基取代的限制。</li>
+      </ul>
+    </div>
+  </div>
+  <p class="source-line">报告 04 第 13 页；Hoveyda, <i>J. Org. Chem.</i> 2014, 79, 4763；Hoveyda &amp; Zhugralin, <i>Nature</i> 2007, 450, 243。</p>
+</section></section>
 
-      <section class="chiral-section reveal" aria-labelledby="chiral-title">
+      <section class="act4-macro reveal" aria-labelledby="macro-title">
+  <div class="content-sub"><h3 id="macro-title">大环构象与底物控制</h3><p>并非所有高 Z 选择性都来自催化剂配体；大环底物的构象与环张力也能决定顺式产物。</p></div>
+  <div class="act4-macro__grid">
+    <figure>
+      <img src="assets/plates/fig11-biln2061.webp" alt="BILN 2061 的 15 元大环关环复分解，83% 收率，&gt;99% 顺式" loading="lazy">
+      <figcaption>图 11｜Hoveyda &amp; Zhugralin, Nature 2007, 450, 243, Fig. 8（BILN 2061 的 15 元大环）；图中 RCM 结构式据 Tsantrizos 等, J. Org. Chem. 2006, 71, 7133, Scheme 1；报告 04 第 15 页。</figcaption>
+    </figure>
+    <div>
+      <h4>BILN 2061：底物控制的 15 元大环</h4>
+      <p>BILN 2061 的 15 元大环通过关环复分解构建：83% 收率，顺式比例 &gt;99%，规模达到 400 kg。该选择性主要来自大环构象与环张力，而不是催化剂的内禀 Z-偏好。</p>
+      <p>底物控制策略适用于特定大环；更换底物、改用非环交叉复分解，或改变环大小后，选择性不一定保持。这也是大环构象与催化剂设计之间的边界。</p>
+    </div>
+  </div>
+  <p class="source-line">报告 04 第 15 页；Hoveyda &amp; Zhugralin, Nature 2007, 450, 243, Fig. 8；Tsantrizos 等, J. Org. Chem. 2006, 71, 7133, Scheme 1。<i>Nature</i> 2007, 450, 243；Hoveyda, <i>J. Org. Chem.</i> 2014, 79, 4763。</p>
+</section><section class="chiral-section reveal" aria-labelledby="chiral-title">
         <div class="content-sub">
           <h3 id="chiral-title">Z/E 与 R/S 的协同控制</h3>
           <p>手性配体让金属中心成为立体中心；它同时决定烯烃从哪一面接近，以及四元环从哪一边打开。</p>
@@ -1376,7 +1554,65 @@ body.mode-atlas #act-3 p { display: block !important; }
         </div>
       </section>
 
-      <section class="limit-section reveal" aria-labelledby="limit-title">
+      <section class="act4-groups reveal" aria-labelledby="groups-title">
+  <div class="content-sub act4-groups__intro">
+    <h3 id="groups-title">主要课题组</h3>
+    <p>报告 04 所列的主要研究团队：Mo/W 体系以 Schrock–Hoveyda 为主，Ru 体系以 Grubbs 为主，其他课题组补充配体设计、稳定性与构型保持。</p>
+  </div>
+  <div class="act4-groups__grid">
+    <article class="act4-group act4-group--lead">
+      <p class="act4-group__lab">Mo / W</p>
+      <h4>Schrock</h4>
+      <p class="act4-group__inst">MIT</p>
+      <p>高氧化态 Mo/W 亚烷基；手性二酚盐与 MAP 催化剂。</p>
+    </article>
+    <article class="act4-group">
+      <p class="act4-group__lab">Mo / Ru</p>
+      <h4>Hoveyda</h4>
+      <p class="act4-group__inst">Boston College</p>
+      <p>手性 Mo/Ru 催化剂；Z-选择性、构型保持与机理。</p>
+    </article>
+    <article class="act4-group">
+      <p class="act4-group__lab">Ru</p>
+      <h4>Grubbs</h4>
+      <p class="act4-group__inst">Caltech</p>
+      <p>Grubbs I/II、Z/E 选择性与 E-大环合成。</p>
+    </article>
+    <article class="act4-group">
+      <p class="act4-group__lab">Ru · 稳定性</p>
+      <h4>Fogg</h4>
+      <p class="act4-group__inst">Ottawa</p>
+      <p>催化剂氧化失活与 Ru 催化剂寿命。</p>
+    </article>
+    <article class="act4-group">
+      <p class="act4-group__lab">Ru · 配体</p>
+      <h4>Grela</h4>
+      <p class="act4-group__inst">IOC PAS</p>
+      <p>Ru 配体设计与构型保持。</p>
+    </article>
+    <article class="act4-group">
+      <p class="act4-group__lab">Ru · 单硫醇盐</p>
+      <h4>Jensen</h4>
+      <p class="act4-group__inst">Bergen</p>
+      <p>单硫醇盐 Ru 催化剂。</p>
+    </article>
+    <article class="act4-group">
+      <p class="act4-group__lab">Ru · E-保持</p>
+      <h4>Mauduit</h4>
+      <p class="act4-group__inst">ENSCR</p>
+      <p>E-构型保持 Ru 催化剂。</p>
+    </article>
+  </div>
+  <p class="source-line">报告 04 第 20 页；Hoveyda, <i>J. Org. Chem.</i> 2014, 79, 4763；王溯等, <i>有机化学</i> 2020, 40, 2725。</p>
+</section><section class="act4-cross reveal" aria-labelledby="cross-title">
+  <div class="content-sub"><h3 id="cross-title">跨幕总结：立体选择性的四个层次</h3><p>把本页的 E/Z、时间与 R/S 总结放回全站：第一幕的金属杂环丁烷是几何起点，第二幕的 syn/anti 与手性二醇、第三幕的 Ru-5/Ru-6 配体库提供结构变量，第五幕把它们带入合成与材料。</p></div>
+  <div class="act4-cross__grid">
+    <article class="act4-cross__card"><span>01 / 几何</span><h4>金属杂环丁烷的两条开环路径</h4><p>第一幕的 Chauvin 循环说明同一四元环可打开成 E 或 Z；第四幕把这一几何差异写进反应坐标。</p><a href="#act-1">回看第一幕</a></article>
+    <article class="act4-cross__card"><span>02 / 配体</span><h4>syn/anti、手性二醇与 Ru 配体库</h4><p>第二幕的 syn/anti 构象、手性二醇与负载化，第三幕的 Ru-5 手性 NHC、Ru-6 二硫醇盐，构成第四幕的设计变量。</p><a href="#act-2">回看第二幕</a> <a href="#act-3">回看第三幕</a></article>
+    <article class="act4-cross__card"><span>03 / 底物</span><h4>预构型、大环构象与环张力</h4><p>第四幕的 BILN 2061 与构型保持说明底物预组织可以压倒催化剂的 Z 偏好；第五幕的大环合成把这一约束带入应用。</p><a href="#act-5">回看第五幕</a></article>
+    <article class="act4-cross__card"><span>04 / 时间</span><h4>再配位与 E/Z 异构化</h4><p>生成 Z 与保留 Z 不是同一件事；产物再配位会降低 Z/E 比例，低温、短时间与移除乙烯是工艺层面的对应。</p><a href="#act-4">回看第四幕</a></article>
+  </div>
+</section><section class="limit-section reveal" aria-labelledby="limit-title">
         <div class="content-sub">
           <h3 id="limit-title">立体选择性控制的局限</h3>
           <p>Z-选择性相对成熟；E-选择性、三取代烯烃与操作窗口，仍是前沿。</p>

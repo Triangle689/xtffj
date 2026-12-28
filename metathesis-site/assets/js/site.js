@@ -514,6 +514,118 @@
     setGeo('cis');
   }
 
+  /* ---------------------------------------------------------------- ligand design blueprint */
+  const designBp = $('[data-design-bp]');
+  if (designBp) {
+    const modeButtons = $$('[data-design-mode]', designBp);
+    const partEls = $$('[data-design-part]', designBp);
+    const detail = $('[data-design-detail]', designBp);
+    const labels = $$('[data-design-label]', designBp);
+    const DESIGN = {
+      mo: {
+        label: 'Mo MAP',
+        labels: { large: 'OAr（大）', small: 'NAr（小）', metal: 'Mo', alkylidene: '亚烷基', vacant: '空位' },
+        parts: {
+          large: {
+            kicker: 'LARGE LIGAND / OAr',
+            title: '大位阻、可旋转的芳氧基',
+            text: '大位阻芳氧基在一侧提供空间屏蔽，并限制围绕金属–配体键的旋转；它与另一侧小位阻亚胺基的尺寸差，使金属杂环丁烷优先采取全顺式构型。',
+            fact: 'Figure 6 的表述：大位阻可旋转芳氧基与小位阻亚胺基的尺寸差带来高动力学 Z-选择性。'
+          },
+          small: {
+            kicker: 'SMALL LIGAND / NAr',
+            title: '小位阻亚胺基',
+            text: '亚胺基位于另一侧，保留底物接近与金属杂环丁烷形成所需的空间；它不是主要位阻墙。',
+            fact: '设计核心是两侧尺寸差，而不是单独把大配体做得更大。'
+          },
+          metal: {
+            kicker: 'METAL CENTER / Mo',
+            title: '立体金属中心 Mo',
+            text: '高氧化态 Mo/W 中心；配体交换受到限制，金属中心成为立体中心，构型可被锁定。Mo 体系通常需手套箱，W 类似物可在空气中称量。',
+            fact: '报告 04：2014 年报道的 Mo/W/Ru Z-选择性催化剂均为 stereogenic-at-metal。'
+          },
+          alkylidene: {
+            kicker: 'ALKYLIDENE / M=CHR',
+            title: '金属亚烷基：底物交换位点',
+            text: '金属亚烷基与烯烃形成金属杂环丁烷；该中间体的几何决定 E/Z 与对映选择性。',
+            fact: '所有配体设计最终作用于金属杂环丁烷的形成与开环路径。'
+          },
+          vacant: {
+            kicker: 'OPEN SITE / SUBSTRATE',
+            title: '空位：底物接近与配位',
+            text: '空位是烯烃配位的入口；大/小配体在空位两侧形成不同空间，决定底物从哪一面接近。',
+            fact: '空位不是“什么都没有”；其周围配体环境决定选择性。'
+          }
+        }
+      },
+      ru: {
+        label: 'Ru–S,S',
+        labels: { large: 'NHC（大）', small: 'S,S（小）', metal: 'Ru', alkylidene: '亚烷基', vacant: '空位' },
+        parts: {
+          large: {
+            kicker: 'LARGE LIGAND / NHC',
+            title: '大位阻 NHC',
+            text: '大位阻 NHC 在一侧形成屏蔽；N-芳基与骨架调节位阻和电子，与二硫醇盐一侧构成尺寸差。',
+            fact: 'Ru–S,S 体系把大/小配体差从 Mo/W 迁移到后周期 Ru。'
+          },
+          small: {
+            kicker: 'SMALL LIGAND / S,S',
+            title: '小位阻二硫醇盐 S,S',
+            text: '邻苯二硫醇盐或二氰基乙烯二硫醇盐以两个硫原子螯合 Ru，锁定配位几何；小位阻一侧保留底物接近空间。',
+            fact: 'ROMP >98% Z；ROCM 88–96% Z；高转化率下仍会发生 Z→E，底物范围较 Mo/W 窄。'
+          },
+          metal: {
+            kicker: 'METAL CENTER / Ru',
+            title: '立体金属中心 Ru',
+            text: '后周期 Ru 比 Mo/W 更耐受水和多数官能团；配体交换受限，金属中心成为立体中心。二硫醇盐本身易氧化。',
+            fact: '优势：把大/小配体差迁移到 Ru，获得官能团耐受性与可操作窗口；不是单纯提高 Z 上限。'
+          },
+          alkylidene: {
+            kicker: 'ALKYLIDENE / M=CHR',
+            title: '金属亚烷基：底物交换位点',
+            text: '金属亚烷基与烯烃形成金属杂环丁烷；该中间体的几何决定 E/Z 与对映选择性。',
+            fact: 'Ru–S,S 的配体环境既影响 Z/E，也影响构型保持。'
+          },
+          vacant: {
+            kicker: 'OPEN SITE / SUBSTRATE',
+            title: '空位：底物接近与配位',
+            text: '空位是烯烃配位的入口；大 NHC 与小 S,S 在空位两侧形成不同空间，决定底物从哪一面接近。',
+            fact: '选择性来自配体差与底物预组织的共同作用。'
+          }
+        }
+      }
+    };
+    let currentMode = 'mo';
+    let currentPart = 'large';
+    function setDesign(mode, part, immediate = false) {
+      const data = DESIGN[mode];
+      if (!data || !detail) return;
+      currentMode = mode; currentPart = part;
+      modeButtons.forEach(btn => {
+        const active = btn.dataset.designMode === mode;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      partEls.forEach(el => el.classList.toggle('is-active', el.dataset.designPart === part));
+      labels.forEach(el => { const key = el.dataset.designLabel; if (data.labels[key]) el.textContent = data.labels[key]; });
+      const item = data.parts[part] || data.parts.large;
+      const render = () => {
+        detail.innerHTML = `<p class="design-bp__kicker">${escapeHtml(item.kicker)}</p><h4>${escapeHtml(item.title)}</h4><p>${escapeHtml(item.text)}</p><p class="design-bp__fact">${escapeHtml(item.fact)}</p>`;
+      };
+      if (immediate) { render(); return; }
+      detail.classList.add('is-switching');
+      setTimeout(() => { render(); detail.classList.remove('is-switching'); }, 120);
+    }
+    modeButtons.forEach(btn => btn.addEventListener('click', () => setDesign(btn.dataset.designMode, currentPart)));
+    partEls.forEach(el => {
+      el.addEventListener('click', () => setDesign(currentMode, el.dataset.designPart));
+      el.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setDesign(currentMode, el.dataset.designPart); }
+      });
+    });
+    setDesign('mo', 'large', true);
+  }
+
   /* ---------------------------------------------------------------- Z vs time chart */
   const ztime = $('.z-chart-card');
   if (ztime) {
