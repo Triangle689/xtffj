@@ -1,0 +1,587 @@
+/* ==========================================================================
+   deck4.css — 第四部分「立体选择性」：切页式幻灯片（无滚动）
+   --------------------------------------------------------------------------
+   · 常态：作为长页中的入口卡片
+   · html.deck4：整页切换为 1600×900 幻灯片舞台，一次只显示一页
+   · 字号：标题 58 px、正文 38–42 px（约为此前版本的 1.6 倍）
+   · 化学结构图：单键键长统一为 36 CSS px（按各图原图键长换算的固定宽度）
+   ========================================================================== */
+
+/* ---------------------------------------------------------------- 常态入口 */
+#act-4 { display: block; }
+#act-4 .d4-stage,
+#act-4 .d4-hud,
+#act-4 .d4-progress { display: none; }
+
+#act-4 .d4-teaser {
+  width: 100%; max-width: var(--max); margin: 0 auto;
+  padding: clamp(56px, 7vw, 110px) var(--gutter) clamp(56px, 7vw, 96px);
+  display: flex; align-items: flex-start; gap: clamp(20px, 3.4vw, 52px);
+  border-top: 1px solid var(--rule);
+}
+#act-4 .d4-teaser__no {
+  flex: 0 0 auto; font: 700 clamp(40px, 4.6vw, 68px)/1 var(--serif);
+  letter-spacing: -.06em; color: var(--ink);
+}
+#act-4 .d4-teaser__main { min-width: 0; }
+#act-4 .d4-teaser__main .eyebrow { margin: 0; }
+#act-4 .d4-teaser__main h2 {
+  margin-top: 12px; font: 700 clamp(32px, 3.6vw, 54px)/1.15 var(--serif);
+  letter-spacing: -.04em;
+}
+#act-4 .d4-teaser__main h2 span {
+  margin-left: 14px; font: 500 0.44em/1.2 var(--sans); color: var(--ink-3);
+  letter-spacing: 0;
+}
+#act-4 .d4-teaser__main p { margin-top: 16px; max-width: 52em; font-size: 16px; line-height: 1.8; color: var(--ink-2); }
+#act-4 .d4-teaser__main .btn { margin-top: 22px; }
+
+/* ---------------------------------------------------------------- 幻灯片模式 */
+html.deck4 { overflow: hidden !important; }
+html.deck4 body { overflow: hidden !important; height: 100vh !important; }
+html.deck4 body > *:not(main):not(#gloss-pop) { display: none !important; }
+html.deck4 main { padding-top: 0 !important; height: 100vh; overflow: hidden; }
+html.deck4 main > *:not(#act-4) { display: none !important; }
+
+html.deck4 #act-4 {
+  /* 版面单位：1600×900 舞台的 1/1600；超过 1600 宽时不再放大（保持 36 px 键长） */
+  --px: min(calc(min(100vw, 177.7778vh) / 1600), 1px);
+  position: fixed; inset: 0; z-index: 900; display: block;
+  background: var(--page-bg);
+  overflow: hidden;
+  cursor: default;
+}
+html.deck4 #act-4 .d4-teaser { display: none; }
+html.deck4 #act-4 .d4-stage { display: block; }
+html.deck4 #act-4 .d4-hud { display: flex; }
+html.deck4 #act-4 .d4-progress { display: block; }
+
+#act-4 .d4-stage {
+  position: absolute; left: 50%; top: 50%;
+  width: calc(1600 * var(--px)); height: calc(900 * var(--px));
+  transform: translate(-50%, -50%);
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(37, 125, 224, .05), transparent 55%),
+    radial-gradient(90% 80% at 0% 100%, rgba(244, 114, 48, .05), transparent 55%),
+    var(--page-bg);
+}
+
+/* 幻灯片本体 */
+#act-4 .d4-slide {
+  position: absolute; inset: 0;
+  padding: calc(36 * var(--px)) calc(72 * var(--px)) calc(58 * var(--px));
+  display: flex; flex-direction: column;
+  font-family: var(--sans); color: var(--ink);
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transform: translateX(calc(34 * var(--px)));
+  transition: opacity .3s var(--ease), transform .3s var(--ease), visibility .3s;
+}
+#act-4 .d4-slide.is-active { opacity: 1; visibility: visible; pointer-events: auto; transform: none; }
+#act-4 .d4-slide h1, #act-4 .d4-slide h2, #act-4 .d4-slide h3,
+#act-4 .d4-slide h4, #act-4 .d4-slide h5 { font-family: var(--serif); color: var(--ink); }
+#act-4 .d4-slide i { font-style: italic; }
+#act-4 .d4-slide sub, #act-4 .d4-slide sup { font-size: .68em; }
+#act-4 .d4-slide svg.d4-geo__svg { max-width: none; }
+#act-4 .d4-slide img { max-width: none; }
+
+/* 标题 */
+#act-4 .d4-h { flex: 0 0 auto; margin-bottom: calc(18 * var(--px)); padding-bottom: calc(12 * var(--px)); border-bottom: 1px solid var(--rule); position: relative; }
+#act-4 .d4-h::before { content: ""; position: absolute; left: 0; bottom: calc(-2 * var(--px)); width: calc(78 * var(--px)); height: calc(5 * var(--px)); background: var(--coral); }
+#act-4 .d4-h h2 { font: 700 calc(62 * var(--px))/1.16 var(--serif); letter-spacing: -.02em; }
+
+#act-4 .d4-body { flex: 1 1 auto; min-height: 0; }
+
+/* 列表 */
+#act-4 .d4-list { display: grid; gap: calc(16 * var(--px)); }
+#act-4 .d4-list li {
+  position: relative; padding-left: calc(34 * var(--px));
+  font-size: calc(41 * var(--px)); line-height: 1.55; color: var(--ink-2);
+}
+#act-4 .d4-list li::before {
+  content: ""; position: absolute; left: 0; top: .62em;
+  width: calc(12 * var(--px)); height: calc(12 * var(--px)); border-radius: 50%;
+  background: var(--accent);
+}
+#act-4 .d4-list--blue li::before { background: var(--blue); }
+#act-4 .d4-list strong { color: var(--ink); font-weight: 700; }
+
+/* 图与图注（文献紧随图下） */
+#act-4 .d4-fig {
+  margin: 0; background: #fff; border: 1px solid var(--rule);
+  padding: calc(10 * var(--px)) calc(14 * var(--px)) calc(8 * var(--px));
+}
+#act-4 .d4-fig img { display: block; height: auto; margin: 0 auto; background: #fff; }
+#act-4 .d4-fig figcaption,
+#act-4 .d4-cap {
+  margin-top: calc(8 * var(--px)); font-size: calc(18 * var(--px)); line-height: 1.5;
+  color: var(--ink-3); text-align: left;
+}
+
+/* 单键键长 = 36 px：按各图原图键长换算后的固定宽度（见注释） */
+#act-4 .d4-img-cross  { width: 800px; }   /* 1555 px, 70 px/键 */
+#act-4 .d4-img-s28a   { width: 985px; }   /*  602 px, 22 px/键 */
+#act-4 .d4-img-s28b   { width: 985px; }   /*  750 px, 27.4 px/键 */
+#act-4 .d4-img-runhca { width: 1188px; }  /* 1056 px, 32 px/键 */
+#act-4 .d4-img-runhcb { width: 1188px; }  /* 1056 px, 32 px/键 */
+#act-4 .d4-img-mo     { width: 831px; }   /*  600 px, 26 px/键 */
+#act-4 .d4-img-chiral { width: 1108px; }  /* 1600 px, 52 px/键 */
+
+/* 分段切换 */
+#act-4 .d4-seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 999px; overflow: hidden; background: var(--paper); flex: 0 0 auto; }
+#act-4 .d4-seg button {
+  border: 0; background: transparent; cursor: pointer;
+  padding: calc(8 * var(--px)) calc(20 * var(--px));
+  font: 600 calc(24 * var(--px))/1 var(--sans); color: var(--ink-2);
+}
+#act-4 .d4-seg button + button { border-left: 1px solid var(--rule); }
+#act-4 .d4-seg button:hover { color: var(--ink); }
+#act-4 .d4-seg button.is-active { background: var(--ink); color: var(--paper-2); }
+
+/* ---------------------------------------------------------------- 01 标准图式 */
+#act-4 .d4-s1 { display: grid; grid-template-columns: minmax(calc(460 * var(--px)), 1fr) minmax(0, max-content); gap: calc(34 * var(--px)); align-items: center; }
+#act-4 .d4-s1 .d4-fig { min-width: 0; }
+#act-4 .d4-s1 .d4-fig img { max-width: 100%; }
+#act-4 .d4-s1__copy { display: grid; gap: calc(20 * var(--px)); align-content: center; }
+#act-4 .d4-lead { font: 600 calc(42 * var(--px))/1.45 var(--serif); color: var(--ink); letter-spacing: -.01em; }
+#act-4 .d4-mode { display: grid; grid-template-columns: calc(96 * var(--px)) minmax(0, 1fr); gap: calc(14 * var(--px)); align-items: start; padding-top: calc(14 * var(--px)); border-top: 1px solid var(--rule); }
+#act-4 .d4-mode__tag { font: 700 calc(38 * var(--px))/1.15 var(--serif); color: var(--blue-ink); letter-spacing: -.02em; }
+#act-4 .d4-mode--r .d4-mode__tag { color: var(--coral-ink); }
+#act-4 .d4-mode h4 { font: 600 calc(35 * var(--px))/1.4 var(--sans); color: var(--ink); }
+#act-4 .d4-mode p { margin-top: calc(4 * var(--px)); font-size: calc(33 * var(--px)); line-height: 1.55; color: var(--ink-2); }
+#act-4 .d4-s1__side { display: grid; gap: calc(12 * var(--px)); }
+#act-4 .d4-s1__stat { display: grid; gap: calc(2 * var(--px)); }
+#act-4 .d4-s1__nums { display: flex; align-items: baseline; gap: calc(8 * var(--px)); color: var(--ink); }
+#act-4 .d4-s1__nums span { font: 600 calc(24 * var(--px))/1 var(--mono); color: var(--coral-ink); }
+#act-4 .d4-s1__nums span.is-z { color: var(--blue-ink); }
+#act-4 .d4-s1__nums b { font: 700 calc(58 * var(--px))/1 var(--serif); letter-spacing: -.03em; }
+#act-4 .d4-s1__nums i { font: 400 calc(36 * var(--px))/1 var(--serif); color: var(--ink-3); }
+#act-4 .d4-s1__stat p { font-size: calc(20 * var(--px)); line-height: 1.45; color: var(--ink-3); }
+
+/* ---------------------------------------------------------------- 02 互动时间线 */
+#act-4 .d4-tl2 { display: flex; flex-direction: column; gap: calc(10 * var(--px)); }
+#act-4 .d4-tl2__axis { position: relative; display: flex; justify-content: space-between; gap: calc(6 * var(--px)); flex: 0 0 auto; }
+#act-4 .d4-tl2__axis::before { content: ""; position: absolute; left: 2%; right: 2%; top: calc(12 * var(--px)); height: calc(4 * var(--px)); background: var(--rule); border-radius: 2px; }
+#act-4 .d4-tl2__axis button {
+  position: relative; flex: 1 1 0; display: flex; flex-direction: column; align-items: center; gap: calc(2 * var(--px));
+  padding: calc(40 * var(--px)) calc(4 * var(--px)) 0; border: 0; background: none; cursor: pointer;
+  color: var(--ink); font-family: var(--sans);
+}
+#act-4 .d4-tl2__axis button::before {
+  content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: calc(28 * var(--px)); height: calc(28 * var(--px)); border-radius: 50%;
+  background: var(--paper-2); border: calc(5 * var(--px)) solid var(--ink);
+  transition: background .2s, border-color .2s, transform .2s;
+}
+#act-4 .d4-tl2__axis button:hover::before { transform: translateX(-50%) scale(1.12); }
+#act-4 .d4-tl2__axis button.is-active::before { background: var(--coral); border-color: var(--coral-ink); }
+#act-4 .d4-tl2__axis button b { font: 700 calc(34 * var(--px))/1.1 var(--serif); letter-spacing: -.02em; }
+#act-4 .d4-tl2__axis button span { font-size: calc(22 * var(--px)); line-height: 1.35; color: var(--ink-2); text-align: center; }
+#act-4 .d4-tl2__axis button.is-active b { color: var(--coral-ink); }
+#act-4 .d4-tl2__axis button.is-active span { color: var(--ink); font-weight: 700; }
+
+#act-4 .d4-tl2__panel { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; }
+#act-4 .d4-tl2__hint { font: 600 calc(36 * var(--px))/1.5 var(--serif); color: var(--ink-3); text-align: center; }
+#act-4 .d4-tl2__content { display: flex; align-items: center; justify-content: center; gap: calc(30 * var(--px)); width: 100%; }
+#act-4 .d4-tl2__fig { flex: 0 0 auto; }
+#act-4 .d4-tl2__fig img { display: block; width: auto; height: auto; max-width: calc(700 * var(--px)); max-height: calc(390 * var(--px)); margin: 0 auto; }
+#act-4 .d4-tl2__fig figcaption { max-width: calc(700 * var(--px)); }
+#act-4 .d4-tl2__text { min-width: 0; max-width: calc(620 * var(--px)); }
+#act-4 .d4-tl2__year { font: 700 calc(28 * var(--px))/1 var(--mono); color: var(--coral-ink); letter-spacing: .02em; }
+#act-4 .d4-tl2__text h3 { margin-top: calc(6 * var(--px)); font: 700 calc(42 * var(--px))/1.3 var(--serif); letter-spacing: -.01em; }
+#act-4 .d4-tl2__text p:last-child { margin-top: calc(8 * var(--px)); font-size: calc(30 * var(--px)); line-height: 1.55; color: var(--ink-2); }
+
+/* ---------------------------------------------------------------- 03 两个控制层次 */
+#act-4 .d4-s2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(22 * var(--px)); align-content: center; }
+#act-4 .d4-layer {
+  display: flex; flex-direction: column; min-width: 0;
+  padding: calc(22 * var(--px)) calc(28 * var(--px));
+  border: 1px solid var(--rule); border-top: calc(6 * var(--px)) solid var(--blue);
+  background: rgba(255, 255, 255, .64);
+}
+#act-4 .d4-layer--r { border-top-color: var(--coral); }
+#act-4 .d4-layer h3 { display: flex; align-items: baseline; gap: calc(14 * var(--px)); font: 700 calc(50 * var(--px))/1.25 var(--serif); letter-spacing: -.02em; }
+#act-4 .d4-layer h3 span { font: 500 calc(22 * var(--px))/1 var(--sans); color: var(--ink-3); }
+#act-4 .d4-layer .d4-list { margin-top: calc(14 * var(--px)); }
+#act-4 .d4-layer .d4-list li { font-size: calc(38 * var(--px)); line-height: 1.52; }
+#act-4 .d4-s2__foot {
+  grid-column: 1 / -1;
+  padding-top: calc(14 * var(--px)); border-top: 2px solid var(--ink);
+  font: 600 calc(42 * var(--px))/1.45 var(--serif); color: var(--ink); letter-spacing: -.01em;
+}
+
+/* ---------------------------------------------------------------- 04 金属杂环丁烷 */
+#act-4 .d4-s4 { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(8 * var(--px)); }
+#act-4 .d4-geo { width: 100%; border: 1px solid var(--rule); background: #fff; padding: calc(12 * var(--px)) calc(22 * var(--px)) calc(8 * var(--px)); }
+#act-4 .d4-geo__bar { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding-bottom: calc(10 * var(--px)); border-bottom: 1px solid var(--rule); }
+#act-4 .d4-geo__bar > span { font: 600 calc(30 * var(--px))/1.3 var(--sans); color: var(--ink-2); }
+#act-4 .d4-geo__svg { display: block; width: 1242px; height: auto; margin: calc(10 * var(--px)) auto calc(4 * var(--px)); overflow: visible; }
+#act-4 .d4-geo__state { opacity: 0; transition: opacity .25s; }
+#act-4 .d4-geo__state.is-active { opacity: 1; }
+#act-4 .d4-geo__bond { stroke: var(--ink); stroke-width: 1.7; fill: none; stroke-linecap: round; }
+#act-4 .d4-geo__wedge { fill: var(--ink); }
+#act-4 .d4-geo__hash { stroke: var(--ink); stroke-width: 1.4; stroke-linecap: round; }
+#act-4 .d4-geo__arrow { stroke: var(--ink-2); stroke-width: 1.8; fill: none; }
+#act-4 .d4-geo__arrowhead { fill: var(--ink-2); }
+#act-4 .d4-geo__dbl { stroke: var(--blue); stroke-width: 2.2; fill: none; stroke-linecap: round; }
+#act-4 .d4-geo__atom { font: 600 11px var(--sans); fill: var(--ink); text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
+#act-4 .d4-geo__r { font: 600 13px var(--sans); fill: var(--ink); paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
+#act-4 .d4-geo__note { font: 500 15px var(--sans); fill: var(--ink-3); }
+#act-4 .d4-geo__note--z { fill: var(--blue-ink); font-weight: 700; }
+#act-4 .d4-geo__note--e { fill: var(--coral-ink); font-weight: 700; }
+#act-4 .d4-s4 .d4-cap { width: 100%; }
+#act-4 .d4-s4__note { width: 100%; margin-top: calc(4 * var(--px)); font: 600 calc(36 * var(--px))/1.4 var(--serif); color: var(--ink); }
+
+/* ---------------------------------------------------------------- 05 Z 含量–时间 */
+#act-4 .d4-s5 { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: calc(30 * var(--px)); align-items: center; }
+#act-4 .d4-chart { border: 1px solid var(--rule); background: var(--paper-2); padding: calc(12 * var(--px)) calc(20 * var(--px)) calc(10 * var(--px)); }
+#act-4 .d4-chart__bar { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding-bottom: calc(8 * var(--px)); border-bottom: 1px solid var(--rule); }
+#act-4 .d4-chart__bar > span { font: 600 calc(24 * var(--px))/1.3 var(--sans); color: var(--ink-2); }
+#act-4 .d4-chart__svg { display: block; width: 100%; height: auto; margin: calc(4 * var(--px)) auto 0; }
+#act-4 .d4-z-grid line { stroke: var(--rule-2); stroke-width: 1.2; }
+#act-4 .d4-z-grid .is-axis { stroke: var(--ink-3); stroke-width: 1.6; }
+#act-4 .d4-z-tick { font: 600 20px var(--mono); fill: var(--ink-3); }
+#act-4 .d4-z-label { font: 500 21px var(--sans); fill: var(--ink-2); }
+#act-4 .d4-z-area { fill: rgba(35, 88, 230, .09); }
+#act-4 .d4-z-line { fill: none; stroke: var(--blue); stroke-width: 3; }
+#act-4 .d4-z-point { cursor: pointer; }
+#act-4 .d4-z-point circle { fill: var(--paper-2); stroke: var(--blue); stroke-width: 3; transition: .2s; }
+#act-4 .d4-z-point text { font: 700 23px var(--mono); fill: var(--ink-2); }
+#act-4 .d4-z-point.is-active circle, #act-4 .d4-z-point:hover circle { fill: var(--blue); }
+#act-4 .d4-z-point.is-active text { fill: var(--ink); }
+#act-4 .d4-z-current { stroke: var(--blue); stroke-width: 1.6; stroke-dasharray: 4 6; opacity: .5; transition: transform .25s var(--ease); }
+#act-4 .d4-readout { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--rule); margin-top: calc(4 * var(--px)); }
+#act-4 .d4-readout > div { padding: calc(6 * var(--px)) calc(8 * var(--px)) 0 0; border-right: 1px solid var(--rule-2); }
+#act-4 .d4-readout > div:not(:first-child) { padding-left: calc(10 * var(--px)); }
+#act-4 .d4-readout > div:last-child { border-right: 0; }
+#act-4 .d4-readout span { display: block; font-size: calc(17 * var(--px)); color: var(--ink-3); }
+#act-4 .d4-readout b { display: block; margin-top: calc(2 * var(--px)); font: 600 calc(28 * var(--px))/1.1 var(--serif); color: var(--ink); white-space: nowrap; }
+#act-4 .d4-chips { display: flex; flex-wrap: wrap; gap: calc(8 * var(--px)); margin-top: calc(16 * var(--px)); }
+#act-4 .d4-chips span { padding: calc(5 * var(--px)) calc(12 * var(--px)); background: var(--blue-soft); border: 1px solid rgba(35, 88, 230, .14); font: 600 calc(22 * var(--px))/1.3 var(--sans); color: var(--blue-ink); }
+#act-4 .d4-s5 .d4-cap { margin-top: calc(8 * var(--px)); }
+
+/* ---------------------------------------------------------------- 06 / 07 设计原则（分两页） */
+#act-4 .d4-s6a, #act-4 .d4-s6b { display: grid; grid-template-columns: minmax(0, max-content) minmax(calc(320 * var(--px)), 1fr); gap: calc(30 * var(--px)); align-items: center; }
+#act-4 .d4-s6a .d4-fig, #act-4 .d4-s6b .d4-fig { min-width: 0; }
+#act-4 .d4-s6a .d4-fig img, #act-4 .d4-s6b .d4-fig img { max-width: 100%; }
+#act-4 .d4-s6a .d4-list li, #act-4 .d4-s6b .d4-list li { font-size: calc(39 * var(--px)); line-height: 1.52; }
+
+/* ---------------------------------------------------------------- 08 四条设计路径（互动） */
+#act-4 .d4-paths { display: flex; flex-direction: column; gap: calc(12 * var(--px)); }
+#act-4 .d4-paths__tabs { display: flex; gap: calc(10 * var(--px)); flex: 0 0 auto; }
+#act-4 .d4-paths__tabs button {
+  flex: 1 1 0; padding: calc(10 * var(--px)) calc(8 * var(--px));
+  border: 1px solid var(--rule); border-radius: calc(12 * var(--px));
+  background: var(--paper-2); font: 600 calc(28 * var(--px))/1.2 var(--sans); color: var(--ink-2); cursor: pointer;
+}
+#act-4 .d4-paths__tabs button:hover { border-color: var(--ink); }
+#act-4 .d4-paths__tabs button.is-active { background: var(--ink); border-color: var(--ink); color: var(--paper-2); }
+#act-4 .d4-paths__panel { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0, max-content) minmax(calc(320 * var(--px)), 1fr); gap: calc(28 * var(--px)); align-items: center; }
+#act-4 .d4-paths__fig { min-width: 0; }
+#act-4 .d4-paths__fig img { display: block; width: auto; height: auto; max-width: 100%; }
+#act-4 .d4-paths__fig img { max-width: 100%; }
+#act-4 .d4-paths__text h3 { font: 700 calc(42 * var(--px))/1.28 var(--serif); letter-spacing: -.01em; }
+#act-4 .d4-paths__text p { margin-top: calc(10 * var(--px)); font-size: calc(30 * var(--px)); line-height: 1.5; color: var(--ink-2); }
+#act-4 .d4-paths__text .d4-paths__data { font: 700 calc(32 * var(--px))/1.35 var(--serif); color: var(--coral-ink); }
+
+/* ---------------------------------------------------------------- 09 / 10 Ru–S,S（分两页） */
+#act-4 .d4-s9a, #act-4 .d4-s9b { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(8 * var(--px)); }
+#act-4 .d4-s9a__note { max-width: 1188px; margin-top: calc(4 * var(--px)); font: 600 calc(34 * var(--px))/1.45 var(--serif); color: var(--ink); }
+#act-4 .d4-s9b .d4-fig { padding-top: calc(4 * var(--px)); padding-bottom: calc(4 * var(--px)); }
+#act-4 .d4-s9b .d4-fig figcaption { margin-top: calc(4 * var(--px)); font-size: calc(16 * var(--px)); }
+#act-4 .d4-s9a .d4-cap, #act-4 .d4-s9b .d4-cap { max-width: 1188px; width: 100%; }
+
+/* ---------------------------------------------------------------- 11 Mo 路线 */
+#act-4 .d4-s11 { display: grid; grid-template-columns: minmax(0, max-content) minmax(calc(320 * var(--px)), 1fr); gap: calc(30 * var(--px)); align-items: center; }
+#act-4 .d4-s11 .d4-fig { min-width: 0; }
+#act-4 .d4-s11 .d4-fig img { max-width: 100%; }
+
+/* ---------------------------------------------------------------- 12 Ru 路线：满屏图 + 中间镂空文字 */
+#act-4 .d4-s12 { padding: 0 !important; position: absolute; overflow: hidden; }
+#act-4 .d4-s12__img { position: absolute; left: 50%; top: calc(2 * var(--px)); transform: translateX(-50%); height: calc(828 * var(--px)); width: auto; max-width: none; }
+#act-4 .d4-s12__title {
+  position: absolute; left: calc(14 * var(--px)); top: calc(96 * var(--px));
+  width: calc(226 * var(--px)); padding: 0;
+  font: 700 calc(36 * var(--px))/1.25 var(--serif); letter-spacing: -.01em; color: var(--ink);
+}
+#act-4 .d4-s12__hole {
+  position: absolute; left: calc(530 * var(--px)); top: calc(258 * var(--px));
+  width: calc(420 * var(--px)); height: calc(136 * var(--px));
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(2 * var(--px));
+  background: #fff; border-radius: calc(12 * var(--px));
+  text-align: center;
+}
+#act-4 .d4-s12__hole p { font-size: calc(19 * var(--px)); line-height: 1.35; color: var(--ink-2); }
+#act-4 .d4-s12__hole p:nth-child(2) { font: 700 calc(25 * var(--px))/1.25 var(--serif); color: var(--ink); }
+#act-4 .d4-s12__cap {
+  position: absolute; right: calc(14 * var(--px)); top: calc(18 * var(--px));
+  width: calc(224 * var(--px)); text-align: right;
+  font-size: calc(15 * var(--px)); line-height: 1.45; color: var(--ink-3);
+}
+
+/* ---------------------------------------------------------------- 13 手性催化剂 */
+#act-4 .d4-s13 { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: calc(14 * var(--px)); }
+#act-4 .d4-s13 > .d4-fig { width: fit-content; }
+#act-4 .d4-cat3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(14 * var(--px)); width: 100%; }
+#act-4 .d4-cat3 article { border: 1px solid var(--rule); background: rgba(255, 255, 255, .62); padding: calc(12 * var(--px)) calc(18 * var(--px)); }
+#act-4 .d4-cat3 b { font: 700 calc(32 * var(--px))/1 var(--serif); color: var(--blue-ink); }
+#act-4 .d4-cat3 h4 { display: inline; margin-left: calc(8 * var(--px)); font: 600 calc(27 * var(--px))/1.3 var(--serif); }
+#act-4 .d4-cat3 p { margin-top: calc(4 * var(--px)); font-size: calc(23 * var(--px)); line-height: 1.4; color: var(--ink-2); }
+
+/* ---------------------------------------------------------------- 14 局限与小结 */
+#act-4 .d4-s14 { display: flex; flex-direction: column; gap: calc(18 * var(--px)); justify-content: center; }
+#act-4 .d4-limits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(16 * var(--px)); }
+#act-4 .d4-limits article { border: 1px solid var(--rule); background: rgba(255, 255, 255, .62); padding: calc(16 * var(--px)) calc(22 * var(--px)); }
+#act-4 .d4-limits h4 { font: 600 calc(40 * var(--px))/1.3 var(--serif); letter-spacing: -.01em; }
+#act-4 .d4-limits p { margin-top: calc(6 * var(--px)); font-size: calc(30 * var(--px)); line-height: 1.5; color: var(--ink-2); }
+#act-4 .d4-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(16 * var(--px)); border-top: 2px solid var(--ink); padding-top: calc(12 * var(--px)); }
+#act-4 .d4-controls b { display: block; font: 700 calc(36 * var(--px))/1.2 var(--serif); color: var(--ink); }
+#act-4 .d4-controls span { display: block; margin-top: calc(2 * var(--px)); font-size: calc(27 * var(--px)); line-height: 1.4; color: var(--ink-2); }
+#act-4 .d4-s14__close { font: 600 calc(42 * var(--px))/1.45 var(--serif); color: var(--ink); letter-spacing: -.01em; }
+
+/* ---------------------------------------------------------------- 15 主要课题组 */
+#act-4 .d4-grp { display: flex; flex-direction: column; justify-content: center; gap: calc(12 * var(--px)); }
+#act-4 .d4-grp__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: calc(14 * var(--px)); }
+#act-4 .d4-grp__grid article { display: flex; flex-direction: column; border: 1px solid var(--rule); border-top: calc(5 * var(--px)) solid var(--ink); background: rgba(255, 255, 255, .62); padding: calc(12 * var(--px)) calc(16 * var(--px)); }
+#act-4 .d4-grp__grid article:nth-child(1) { border-top-color: var(--blue); }
+#act-4 .d4-grp__grid article:nth-child(2) { border-top-color: var(--coral); }
+#act-4 .d4-grp__grid article:nth-child(3) { border-top-color: var(--ink); }
+#act-4 .d4-grp__grid article:nth-child(4) { border-top-color: var(--blue-ink); }
+#act-4 .d4-grp__grid h3 { font: 700 calc(34 * var(--px))/1.15 var(--serif); letter-spacing: -.01em; }
+#act-4 .d4-grp__grid h3 small { display: block; font: 500 calc(17 * var(--px))/1.2 var(--sans); color: var(--ink-3); letter-spacing: 0; }
+#act-4 .d4-grp__fig { display: flex; align-items: center; justify-content: center; height: calc(228 * var(--px)); margin-top: calc(6 * var(--px)); background: #fff; border: 1px solid var(--rule-2); }
+#act-4 .d4-grp__fig img { max-height: calc(210 * var(--px)); max-width: 92%; width: auto; height: auto; }
+#act-4 .d4-grp__grid p { margin-top: calc(6 * var(--px)); font-size: calc(20 * var(--px)); line-height: 1.45; color: var(--ink-2); }
+#act-4 .d4-grp__more { padding-top: calc(8 * var(--px)); border-top: 1px solid var(--rule); font-size: calc(20 * var(--px)); line-height: 1.4; color: var(--ink-3); }
+
+/* ---------------------------------------------------------------- HUD 与进度 */
+#act-4 .d4-progress { position: fixed; top: 0; left: 0; z-index: 911; height: 4px; width: 0; background: var(--coral); transition: width .3s var(--ease); }
+#act-4 .d4-hud {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 910;
+  align-items: center; justify-content: space-between; gap: 18px;
+  padding: 12px clamp(14px, 2.2vw, 34px) 14px;
+  color: var(--ink-2); font-size: clamp(14px, 1.1vw, 20px);
+  background: linear-gradient(to top, rgba(243, 241, 233, .97) 45%, rgba(243, 241, 233, 0));
+  pointer-events: none;
+}
+#act-4 .d4-hud > * { pointer-events: auto; }
+#act-4 .d4-hud__hint { color: var(--ink-3); letter-spacing: .02em; }
+#act-4 .d4-hud__dots { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; justify-content: center; }
+#act-4 .d4-hud__dots button { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 50%; background: var(--rule); cursor: pointer; transition: transform .2s, background .2s; }
+#act-4 .d4-hud__dots button.is-on { background: var(--ink); transform: scale(1.35); }
+#act-4 .d4-hud__ctrl { display: flex; align-items: center; gap: 8px; }
+#act-4 .d4-hud__ctrl button {
+  min-width: 38px; height: 38px; padding: 0 12px; border: 1px solid var(--rule); border-radius: 999px;
+  background: var(--paper-2); color: var(--ink); font-size: 17px; line-height: 1; cursor: pointer;
+}
+#act-4 .d4-hud__ctrl button:hover { border-color: var(--ink); }
+#act-4 .d4-hud__count { min-width: 72px; text-align: center; font: 600 16px/1 var(--mono); color: var(--ink-2); }
+#act-4 .d4-hud__count b { color: var(--ink); }
+#act-4 .d4-hud__exit { margin-left: 6px; padding: 6px 12px; border: 1px solid var(--rule); border-radius: 999px; color: var(--ink-2); font-size: 15px; }
+#act-4 .d4-hud__exit:hover { border-color: var(--ink); color: var(--ink); }
+@media (max-height: 520px) {
+  html.deck4 #act-4 .d4-hud__hint { display: none; }
+}
+
+/* ==========================================================================
+   rev3：双线时间线、分页介绍、强调色、总结页
+   ========================================================================== */
+
+/* 重点 / 成果用珊瑚色加粗 */
+#act-4 .d4-em { color: var(--coral-ink); font-weight: 700; }
+
+/* 05 几何图字母缩小（与键长匹配） */
+#act-4 .d4-geo__atom { font-size: 7.5px; stroke-width: 2px; }
+#act-4 .d4-geo__r { font-size: 9.5px; stroke-width: 2px; }
+
+/* 06 时间曲线图放大 */
+#act-4 .d4-s5 { grid-template-columns: minmax(0, 1.24fr) minmax(0, .76fr); }
+
+/* 03 双线时间线 */
+#act-4 .d4-tl2 { gap: calc(8 * var(--px)); }
+#act-4 .d4-tl2__row { display: flex; align-items: flex-start; gap: calc(14 * var(--px)); flex: 0 0 auto; }
+#act-4 .d4-tl2__label { flex: 0 0 calc(118 * var(--px)); display: flex; flex-direction: column; gap: calc(2 * var(--px)); padding-top: calc(6 * var(--px)); font: 700 calc(30 * var(--px))/1 var(--mono); letter-spacing: .02em; }
+#act-4 .d4-tl2__row--rs .d4-tl2__label { color: var(--coral-ink); }
+#act-4 .d4-tl2__row--ze .d4-tl2__label { color: var(--blue-ink); }
+#act-4 .d4-tl2__label small { font: 600 calc(19 * var(--px))/1.3 var(--sans); color: var(--ink-3); }
+#act-4 .d4-tl2__row .d4-tl2__axis { flex: 1 1 auto; }
+#act-4 .d4-tl2__row--rs .d4-tl2__axis::before { background: rgba(244, 114, 48, .35); }
+#act-4 .d4-tl2__row--ze .d4-tl2__axis::before { background: rgba(37, 125, 224, .32); }
+#act-4 .d4-tl2__row--rs .d4-tl2__axis button::before { border-color: var(--coral-ink); }
+#act-4 .d4-tl2__row--ze .d4-tl2__axis button::before { border-color: var(--blue-ink); }
+#act-4 .d4-tl2__row--rs .d4-tl2__axis button.is-active::before { background: var(--coral); border-color: var(--coral-ink); }
+#act-4 .d4-tl2__row--ze .d4-tl2__axis button.is-active::before { background: var(--blue); border-color: var(--blue-ink); }
+#act-4 .d4-tl2__row--rs .d4-tl2__axis button.is-active b { color: var(--coral-ink); }
+#act-4 .d4-tl2__row--ze .d4-tl2__axis button.is-active b { color: var(--blue-ink); }
+#act-4 .d4-tl2__axis button { padding-top: calc(36 * var(--px)); }
+#act-4 .d4-tl2__axis button::before { width: calc(24 * var(--px)); height: calc(24 * var(--px)); border-width: calc(4 * var(--px)); }
+#act-4 .d4-tl2__axis::before { top: calc(10 * var(--px)); }
+#act-4 .d4-tl2__axis button b { font-size: calc(30 * var(--px)); }
+#act-4 .d4-tl2__axis button span { font-size: calc(19 * var(--px)); }
+#act-4 .d4-tl2__fig img { max-width: calc(640 * var(--px)); max-height: calc(350 * var(--px)); }
+#act-4 .d4-tl2__fig figcaption { max-width: calc(640 * var(--px)); }
+#act-4 .d4-tl2__text h3 { font-size: calc(38 * var(--px)); }
+#act-4 .d4-tl2__text p:last-child { font-size: calc(26 * var(--px)); }
+
+/* 07 设计路径：减字 */
+#act-4 .d4-paths__text h3 { font-size: calc(40 * var(--px)); }
+#act-4 .d4-paths__who { margin-top: calc(2 * var(--px)); font: 600 calc(25 * var(--px))/1.3 var(--sans); color: var(--ink-3); }
+#act-4 .d4-paths__text .d4-paths__data { margin-top: calc(12 * var(--px)); }
+
+/* 01 / 02 的成果行 */
+#act-4 .d4-s1__data { font: 600 calc(22 * var(--px))/1.4 var(--sans); color: var(--ink-2); }
+#act-4 .d4-img-rs { width: 800px; }
+
+/* 12–15、17 的分页图文布局 */
+#act-4 .d4-s12a, #act-4 .d4-s12b, #act-4 .d4-s14a, #act-4 .d4-s14b, #act-4 .d4-s17 {
+  display: grid; grid-template-columns: minmax(0, max-content) minmax(calc(320 * var(--px)), 1fr);
+  gap: calc(28 * var(--px)); align-items: center;
+}
+#act-4 .d4-s12a .d4-fig, #act-4 .d4-s12b .d4-fig, #act-4 .d4-s14a .d4-fig,
+#act-4 .d4-s14b .d4-fig, #act-4 .d4-s17 .d4-fig { min-width: 0; }
+#act-4 .d4-s12a .d4-fig img, #act-4 .d4-s12b .d4-fig img, #act-4 .d4-s14a .d4-fig img,
+#act-4 .d4-s14b .d4-fig img, #act-4 .d4-s17 .d4-fig img { max-width: 100%; }
+#act-4 .d4-img-ru6 { width: 400px; }
+#act-4 .d4-img-ret { width: 717px; }
+#act-4 .d4-img-e1 { width: 940px; }
+#act-4 .d4-img-e2 { width: 820px; }
+#act-4 .d4-img-s44 { width: 690px; }
+
+/* 12 构型保持 ② 的图片略缩小，给右栏让位 */
+#act-4 .d4-s12b .d4-fig { padding-top: calc(6 * var(--px)); padding-bottom: calc(5 * var(--px)); }
+
+/* 11 Ru–S,S ② 的图略缩小以适应页面 */
+#act-4 .d4-img-runhcb { width: 1100px; }
+
+/* 18 Ru 路线：中间镂空区对应图中空白；文字居中 */
+#act-4 .d4-s12__hole {
+  left: calc(535 * var(--px)); top: calc(264 * var(--px));
+  width: calc(545 * var(--px)); height: calc(236 * var(--px));
+  gap: calc(4 * var(--px));
+}
+#act-4 .d4-s12__hole p { font-size: calc(20 * var(--px)); line-height: 1.35; }
+#act-4 .d4-s12__hole .d4-s12__k { font: 700 calc(24 * var(--px))/1.2 var(--serif); color: var(--coral-ink); }
+#act-4 .d4-s12__hole .d4-s12__big { font: 700 calc(27 * var(--px))/1.25 var(--serif); color: var(--ink); }
+
+/* 19 催化剂总览 */
+#act-4 .d4-sum { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: calc(12 * var(--px)); align-content: center; }
+#act-4 .d4-sum article { border: 1px solid var(--rule); border-top: calc(4 * var(--px)) solid var(--ink); background: rgba(255, 255, 255, .62); padding: calc(10 * var(--px)) calc(14 * var(--px)); }
+#act-4 .d4-sum__k { font: 600 calc(18 * var(--px))/1.3 var(--sans); color: var(--ink-3); }
+#act-4 .d4-sum h4 { margin-top: calc(2 * var(--px)); font: 600 calc(23 * var(--px))/1.25 var(--serif); letter-spacing: -.01em; }
+#act-4 .d4-sum__v { margin-top: calc(6 * var(--px)); font: 700 calc(27 * var(--px))/1.25 var(--serif); color: var(--coral-ink); letter-spacing: -.01em; }
+#act-4 .d4-sum__v--base { color: var(--ink-3); }
+#act-4 .d4-sum__n { margin-top: calc(2 * var(--px)); font-size: calc(17 * var(--px)); line-height: 1.35; color: var(--ink-2); }
+
+/* ==========================================================================
+   rev4：机理示意、Ru–S,S 问答、动力学 E 机理
+   ========================================================================== */
+#act-4 .d4-why { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(8 * var(--px)) calc(20 * var(--px)); width: 100%; max-width: 1188px; }
+#act-4 .d4-why > div:first-child { grid-column: 1 / -1; }
+#act-4 .d4-why div { display: flex; gap: calc(10 * var(--px)); align-items: baseline; }
+#act-4 .d4-why b { flex: 0 0 auto; font: 700 calc(22 * var(--px))/1.3 var(--serif); color: var(--coral-ink); }
+#act-4 .d4-why p { font-size: calc(21 * var(--px)); line-height: 1.45; color: var(--ink-2); }
+
+#act-4 .d4-mech { grid-column: 1 / -1; border: 1px solid var(--rule); background: #fff; padding: calc(4 * var(--px)) calc(10 * var(--px)); }
+#act-4 .d4-mech svg { display: block; width: 100%; max-width: 1080px; height: auto; margin: 0 auto; }
+#act-4 .d4-mech__bond { stroke: var(--ink); stroke-width: 1.8; fill: none; stroke-linecap: round; }
+#act-4 .d4-mech__dbl { stroke: var(--blue); stroke-width: 2.2; fill: none; stroke-linecap: round; }
+#act-4 .d4-mech__wedge { fill: var(--ink); }
+#act-4 .d4-mech__hash { stroke: var(--ink); stroke-width: 1.3; stroke-linecap: round; }
+#act-4 .d4-mech__arrow { stroke: var(--ink-2); stroke-width: 1.8; fill: none; }
+#act-4 .d4-mech__head-poly { fill: var(--ink-2); }
+#act-4 .d4-mech__atom { font: 600 13px var(--sans); fill: var(--ink); text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
+#act-4 .d4-mech__lab { font: 700 17px var(--sans); fill: var(--ink); }
+#act-4 .d4-mech__sub { font: 500 14px var(--sans); fill: var(--ink-3); }
+#act-4 .d4-mech__res { font: 700 18px var(--sans); fill: var(--coral-ink); }
+
+#act-4 .d4-s12a--wide { align-items: center; gap: calc(14 * var(--px)); }
+#act-4 .d4-s12a--wide .d4-list li { font-size: calc(35 * var(--px)); }
+#act-4 .d4-s12a--wide .d4-img-ru6 { width: 260px; }
+#act-4 .d4-s12a--wide .d4-mech { margin-top: calc(4 * var(--px)); }
+#act-4 .d4-s12a--wide .d4-mech svg { max-width: 900px; }
+
+#act-4 .d4-img-ru7b { width: 760px; }
+
+#act-4 .d4-s12__big--2 { font-size: calc(24 * var(--px)) !important; color: var(--ink-2) !important; font-weight: 600 !important; }
+
+#act-4 .d4-s19 { display: flex; flex-direction: column; justify-content: center; gap: calc(18 * var(--px)); }
+#act-4 .d4-trend { display: flex; align-items: center; justify-content: center; gap: calc(14 * var(--px)); }
+#act-4 .d4-trend > div { display: flex; flex-direction: column; align-items: center; gap: 2px; border: 1px solid var(--rule); border-top: calc(4 * var(--px)) solid var(--blue); background: rgba(255, 255, 255, .62); padding: calc(8 * var(--px)) calc(22 * var(--px)); }
+#act-4 .d4-trend b { font: 700 calc(30 * var(--px))/1.2 var(--serif); }
+#act-4 .d4-trend span { font-size: calc(20 * var(--px)); color: var(--ink-3); }
+#act-4 .d4-trend em { font: 700 calc(34 * var(--px))/1.2 var(--serif); color: var(--coral-ink); }
+#act-4 .d4-trend i { font: 700 calc(36 * var(--px))/1 var(--serif); color: var(--ink-3); font-style: normal; }
+#act-4 .d4-s19 .d4-list li { font-size: calc(38 * var(--px)); }
+
+#act-4 .d4-mech__ring { fill: none; stroke: var(--ink); stroke-width: 1.8; }
+#act-4 .d4-mech__clash { stroke: var(--coral); stroke-width: 2.2; stroke-dasharray: 6 4; }
+#act-4 .d4-mech__bad { font: 700 17px var(--sans); fill: var(--coral-ink); }
+#act-4 .d4-mech__good { font: 700 17px var(--sans); fill: var(--blue-ink); }
+#act-4 .d4-mech__ok { stroke: var(--blue); stroke-width: 2.2; }
+#act-4 .d4-s19 .d4-mech { max-width: 1000px; margin: 0 auto; width: 100%; }
+
+/* ==========================================================================
+   rev5：时间线图放大、Ru–S,S 文字、原图弹窗、衔接页
+   ========================================================================== */
+#act-4 .d4-tl2__fig img { max-width: calc(840 * var(--px)); max-height: calc(460 * var(--px)); }
+#act-4 .d4-tl2__fig figcaption { max-width: calc(840 * var(--px)); }
+#act-4 .d4-tl2__text { max-width: calc(540 * var(--px)); }
+
+#act-4 .d4-why b { font-size: calc(26 * var(--px)); }
+#act-4 .d4-why p { font-size: calc(25 * var(--px)); }
+#act-4 .d4-why > div:not(.is-wide) { flex-direction: column; align-items: flex-start; gap: calc(2 * var(--px)); }
+#act-4 .d4-why > div.is-wide { align-items: baseline; }
+
+#act-4 .d4-sum__k { font-size: calc(22 * var(--px)); }
+#act-4 .d4-sum h4 { font-size: calc(27 * var(--px)); }
+#act-4 .d4-sum__v { font-size: calc(32 * var(--px)); }
+#act-4 .d4-sum__n { font-size: calc(20 * var(--px)); }
+
+#act-4 .d4-orig { display: flex; align-items: center; gap: calc(10 * var(--px)); font-size: calc(22 * var(--px)); color: var(--ink-2); flex-wrap: wrap; }
+#act-4 .d4-orig button { border: 1px solid var(--rule); background: var(--paper-2); padding: calc(4 * var(--px)) calc(16 * var(--px)); font: 600 calc(22 * var(--px))/1.2 var(--sans); color: var(--ink); cursor: pointer; border-radius: 999px; }
+#act-4 .d4-orig button:hover { border-color: var(--ink); }
+#act-4 .d4-origpop { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 30; background: #fff; border: 1px solid var(--ink); padding: calc(12 * var(--px)) calc(16 * var(--px)); box-shadow: 0 16px 40px rgba(0, 0, 0, .18); text-align: center; }
+#act-4 .d4-origpop img { display: block; width: calc(620 * var(--px)); height: auto; margin: 0 auto; }
+#act-4 .d4-origpop p { margin-top: calc(6 * var(--px)); font-size: calc(20 * var(--px)); color: var(--ink-2); }
+
+#act-4 .d4-bridge__body { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: calc(18 * var(--px)); }
+#act-4 .d4-bridge__kicker { font: 700 calc(30 * var(--px))/1.2 var(--sans); color: var(--coral-ink); letter-spacing: .04em; }
+#act-4 .d4-bridge__line { font: 700 calc(54 * var(--px))/1.35 var(--serif); max-width: 1250px; }
+#act-4 .d4-bridge__sub { font-size: calc(28 * var(--px)); line-height: 1.5; color: var(--ink-2); }
+#act-4 .d4-bridge__btn { display: inline-block; margin-top: calc(10 * var(--px)); padding: calc(14 * var(--px)) calc(30 * var(--px)); background: var(--ink); color: var(--paper-2); font: 600 calc(28 * var(--px))/1 var(--sans); border-radius: 999px; }
+#act-4 .d4-bridge__btn:hover { background: var(--navy); color: #fff; }
+
+/* ==========================================================================
+   rev6：Scheme 14 / 29 / 33 / 36a 新增页、Ru-9、动力学 E 文字页
+   ========================================================================== */
+#act-4 .d4-img-s14 { width: 760px; }
+#act-4 .d4-img-s29 { width: 520px; }
+#act-4 .d4-img-s33 { width: 840px; }
+#act-4 .d4-img-s36a { width: 780px; }
+#act-4 .d4-img-ru9 { width: 430px; }
+#act-4 .d4-list--tight { gap: calc(12 * var(--px)); }
+#act-4 .d4-list--tight li { font-size: calc(34 * var(--px)); line-height: 1.5; }
+#act-4 .d4-s19__lead {
+  margin: 0 auto; padding: calc(8 * var(--px)) calc(26 * var(--px));
+  border-left: calc(6 * var(--px)) solid var(--coral);
+  background: rgba(255, 255, 255, .62);
+  font: 600 calc(40 * var(--px))/1.4 var(--serif); color: var(--ink);
+}
+#act-4 .d4-fig--s14 { width: calc(800 * var(--px)); }
+#act-4 .d4-fig--s29 { width: calc(560 * var(--px)); }
+#act-4 .d4-fig--s33 { width: calc(880 * var(--px)); }
+#act-4 .d4-fig--s36a { width: calc(820 * var(--px)); }
+#act-4 .d4-fig--ret { width: calc(760 * var(--px)); }
+#act-4 .d4-fig--ru7b { width: calc(800 * var(--px)); }
+
+/* 幻灯片内的缩写：加粗 + 点线下划线，点击弹出中英文全名 */
+html.deck4 #act-4 .gloss-term { border-bottom: 2px dotted var(--coral-ink); }
+html.deck4 #act-4 .gloss-term:hover, html.deck4 #act-4 .gloss-term:focus-visible { color: var(--coral-ink); background: rgba(244, 114, 48, .10); }
+
+/* rev7：P5 改为 Scheme 13（Mo 二酚盐 RORCM）；P21 用王溯等 2020 图式 2 讲机理 */
+#act-4 .d4-fig--s13 { width: calc(840 * var(--px)); }
+#act-4 .d4-img-s13 { width: calc(800 * var(--px)); }
+#act-4 .d4-ks { display: flex; align-items: flex-start; gap: calc(16 * var(--px)); }
+#act-4 .d4-fig--ks2 { width: calc(560 * var(--px)); }
+#act-4 .d4-img-ks2 { width: calc(528 * var(--px)); }
+#act-4 .d4-fig--ks9 { width: calc(250 * var(--px)); }
+#act-4 .d4-img-ks9 { width: calc(218 * var(--px)); }

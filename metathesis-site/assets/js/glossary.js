@@ -3,10 +3,19 @@
 (function () {
   const GLOSSARY = {
     'RCM': ['关环复分解（烯烃复分解的一种）', 'ring-closing metathesis'],
+    'ARCM': ['不对称关环复分解', 'asymmetric ring-closing metathesis'],
+    'AROM': ['不对称开环复分解', 'asymmetric ring-opening metathesis'],
+    'ACM': ['不对称交叉复分解', 'asymmetric cross metathesis'],
+    'EROCM': ['对映选择性开环交叉复分解', 'enantioselective ring-opening cross metathesis'],
+    'RORCM': ['开环-关环复分解', 'ring-opening/ring-closing metathesis'],
+    'ERORCM': ['对映选择性开环-关环复分解', 'enantioselective ring-opening/ring-closing metathesis'],
+    'ROCMs': ['开环交叉复分解', 'ring-opening cross metatheses'],
     'RCMs': ['关环复分解', 'ring-closing metathesis'],
     'ROMP': ['开环复分解聚合', 'ring-opening metathesis polymerization'],
     'ROCM': ['开环交叉复分解', 'ring-opening cross metathesis'],
     'RCMD': ['关环复分解解聚', 'ring-closing metathesis depolymerization'],
+    'enyne': ['烯炔', 'enyne'],
+    'ENYNE': ['烯炔', 'enyne'],
     'ADMET': ['非环二烯复分解聚合', 'acyclic diene metathesis polymerization'],
     'RCAM': ['关环炔烃复分解', 'ring-closing alkyne metathesis'],
     'CM': ['交叉复分解', 'cross metathesis'],
@@ -92,6 +101,7 @@
     'er': ['对映体比', 'enantiomeric ratio'],
     'dr': ['非对映体比', 'diastereomeric ratio'],
     'XRD': ['X 射线衍射', 'X-ray diffraction'],
+    'X-ray': ['X 射线（衍射）', 'X-ray'],
     'NMR': ['核磁共振', 'nuclear magnetic resonance'],
     'IR': ['红外光谱', 'infrared spectroscopy'],
     'MS': ['质谱', 'mass spectrometry'],
@@ -128,6 +138,9 @@
     'Ref.': ['参考文献', 'reference'],
     'Eq.': ['方程式', 'equation'],
     'equiv.': ['当量', 'equivalents'],
+    'equiv': ['当量', 'equivalents'],
+    'conv': ['转化率', 'conversion'],
+    'mol%': ['摩尔百分数', 'mole percent'],
     'cat.': ['催化剂', 'catalyst'],
     'ca.': ['约', 'circa'],
     'vs.': ['对', 'versus'],
@@ -259,11 +272,13 @@
     }
   });
 
+  window.__glossClose = closeGloss;
   window.addEventListener('scroll', closeGloss, { passive: true });
   window.addEventListener('resize', closeGloss);
 
   function startGlossary() {
     wrapGlossary(document.body);
+    document.dispatchEvent(new CustomEvent('gloss:wrap'));
     let scheduled = false;
     const observer = new MutationObserver(() => {
       if (scheduled) return;
@@ -271,6 +286,7 @@
       requestAnimationFrame(() => {
         scheduled = false;
         wrapGlossary(document.body);
+        document.dispatchEvent(new CustomEvent('gloss:wrap'));
       });
     });
     observer.observe(document.body, { childList: true, subtree: true });
