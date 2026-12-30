@@ -99,6 +99,7 @@
       });
       panels.forEach(function (p) { p.classList.toggle('is-active', Number(p.dataset.discPanel) === n); });
       if (fill && nodes.length) fill.style.width = Math.max(0, ((n - 0.5) / nodes.length) * 100 - 5) + '%';
+      requestAnimationFrame(fitAll);
     }
     nodes.forEach(function (node) {
       node.addEventListener('click', function () { setDiscovery(node.dataset.discNode); });
@@ -152,8 +153,8 @@
     var avail = s.clientHeight - parseFloat(cs.paddingTop || 0) - parseFloat(cs.paddingBottom || 0);
     var nat = inner.scrollHeight;
     if (avail > 0 && nat > avail + 1) {
-      var z = avail / nat;
-      if (z >= 0.72) inner.style.zoom = z.toFixed(4);
+      var z = (avail / nat) * 0.98;
+      if (z >= 0.45) inner.style.zoom = z.toFixed(4);
       else s.style.overflowY = 'auto'; /* 图/表很密的页面：保持原大，页内滚动 */
     }
   }
