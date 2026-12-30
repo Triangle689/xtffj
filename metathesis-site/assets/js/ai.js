@@ -35,6 +35,37 @@
     autoJump: true
   };
 
+
+  /* 临时内置 Key（AES-GCM 密文；仅作为本地演示兜底，用户自己填写的 Key 优先） */
+  var EMBEDDED_KEY_PACK = { k: "4WNPVW6PMdguR/uPUiTQp7biVev6Bkc46Jh58ubdAlg=", iv: "WqD/kiwmTUhtOlwV", ct: "zrWvaOEnrBWFIn0PT3lQ26PWb1zHz+RhpyjQGBpJ6y8Vhf+3h1JGQ5uuZt0wnsJNuy6B" };
+  var embeddedKeyCache = null;
+  var embeddedKeyPromise = null;
+  function b64ToU8(b64) {
+    var bin = atob(b64), out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function hasEmbeddedKey() { return !!(EMBEDDED_KEY_PACK && EMBEDDED_KEY_PACK.ct); }
+  function decryptEmbeddedKey() {
+    if (embeddedKeyCache !== null) return Promise.resolve(embeddedKeyCache);
+    if (embeddedKeyPromise) return embeddedKeyPromise;
+    if (!window.crypto || !window.crypto.subtle) { embeddedKeyCache = ""; return Promise.resolve(""); }
+    embeddedKeyPromise = window.crypto.subtle
+      .importKey("raw", b64ToU8(EMBEDDED_KEY_PACK.k), { name: "AES-GCM" }, false, ["decrypt"])
+      .then(function (key) {
+        return window.crypto.subtle.decrypt({ name: "AES-GCM", iv: b64ToU8(EMBEDDED_KEY_PACK.iv) }, key, b64ToU8(EMBEDDED_KEY_PACK.ct));
+      })
+      .then(function (buf) { embeddedKeyCache = new TextDecoder().decode(buf); return embeddedKeyCache; })
+      .catch(function () { embeddedKeyCache = ""; return ""; });
+    return embeddedKeyPromise;
+  }
+  function hasDirectKey() { return !!String(settings.apiKey || "").trim() || hasEmbeddedKey(); }
+  function effectiveKey() {
+    var own = String(settings.apiKey || "").trim();
+    if (own) return Promise.resolve(own);
+    return decryptEmbeddedKey();
+  }
+
   var settings = loadSettings();
   var history = loadHistory();
   var ragIndex = null;
@@ -95,7 +126,7 @@
     if (settings.mode === "extract") return "站内抽取";
     if (settings.mode === "direct") return "浏览器直连";
     if (settings.mode === "proxy") return "站内代理";
-    return settings.apiKey ? "自动（可直连）" : "自动（站内抽取）";
+    return hasDirectKey() ? "自动（可直连）" : "自动（站内抽取）";
   }
 
   function updateBadge() {
@@ -183,7 +214,7 @@
     }
     body.innerHTML = ""
       + '<div class="qa-intro">'
-      + "<p>本智能体的检索范围为本站的 5 个章节、35 幅图版、45 篇参考文献与报告原文。</p>"
+      + "<p>本智能体的检索范围为全站正文（五个部分：发现、前周期、后周期、立体选择性、合成应用）、35 幅图版、45 篇图版参考文献，以及全站正文引用的全部文献（含综述、原始论文与专利，共约 90 条文献条目）。</p>"
       + "<p>" + how + "</p>"
       + '<div class="rule">回答中的 <b>[来源 n]</b> 可点击跳转到对应章节或图版。'
       + "严格模式只依据站内资料作答；资料不足时不会调用模型，也不使用站外知识补全。</div>"
@@ -378,9 +409,12 @@
 
   /* ---------------------------------------------------------------- 直连模式 */
   function askModel(messages, onDelta) {
-    var key = settings.apiKey.trim();
-    if (!key) return Promise.reject(new Error("NO_KEY"));
-
+    return effectiveKey().then(function (key) {
+      if (!key) throw new Error("NO_KEY");
+      return askModelWithKey(messages, onDelta, key);
+    });
+  }
+  function askModelWithKey(messages, onDelta, key) {
     return fetch(settings.directUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json", "Authorization": "Bearer " + key },
@@ -445,7 +479,8 @@
     "4. 不得改写文献作者、年份、卷期页码、DOI、产率、温度、转化率等数字。资料中没有的数值不得出现。",
     "5. 使用规范、克制的学术中文，先给出简短结论，再列出 2–4 条依据；避免口语化、比喻、感叹句与对话式套话。",
     "6. 不使用「根据资料」「作为 AI」「我无法」等套话，直接陈述有来源的内容。",
-    "7. 与烯烃复分解及其文献、催化剂、机理和应用无关的问题，直接回复「站内资料中未找到足够依据。」"
+    "7. 与烯烃复分解及其文献、催化剂、机理和应用无关的问题，直接回复「站内资料中未找到足够依据。」",
+    "8. <站内资料> 中的文献条目（作者、年份、期刊、卷期页码）是全站引用的文献清单；遇到文献类问题（某篇文献做了什么、哪篇文献报道了某结果）时，依据这些条目作答并标注 [来源 N]。"
   ].join("\n");
 
   function buildMessages(question, hits) {
@@ -587,7 +622,7 @@
     } else {
       // auto: proxy first; fall back to a user-supplied direct connection, then extraction.
       if (!proxyAllowed()) {
-        if (settings.apiKey) {
+        if (hasDirectKey()) {
           modeNote = "当前无法使用站内代理，已使用浏览器直连模式。";
           run = askDirect(q, bubble).catch(showError);
         } else {
@@ -600,7 +635,7 @@
             || err.serverCode === "no-key"
             || /Failed to fetch|NetworkError|Load failed/i.test(err.message || "");
           if (!noProxy) { showError(err); return; }
-          if (settings.apiKey) {
+          if (hasDirectKey()) {
             modeNote = "站内代理不可用，已使用浏览器直连模式。";
             return askDirect(q, bubble).catch(showError);
           }
@@ -799,13 +834,13 @@
       if (t.id === "testCfg") {
         var msg = $("#cfgMsg");
         var mode = $("#setMode").value;
-        var key = $("#setKey").value.trim();
+        var key = $("#setKey").value.trim() || embeddedKeyCache || "";
         msg.textContent = "测试中…";
         if (mode === "extract") {
           msg.innerHTML = '<span style="color:#3f6b50">当前为站内抽取模式，无需连接外部服务。</span>';
           return;
         }
-        var testDirect = (mode === "direct") || (mode === "auto" && !!key);
+        var testDirect = (mode === "direct") || (mode === "auto" && (!!key || hasEmbeddedKey()));
         if (testDirect) {
           if (!key) { msg.innerHTML = '<span style="color:#8f2f25">先填写 API Key。</span>'; return; }
           fetch($("#setDirect").value.trim() || DEFAULT_SETTINGS.directUrl, {
@@ -913,6 +948,7 @@
   }
 
   function boot() {
+    if (hasEmbeddedKey()) decryptEmbeddedKey();
     bind();
     applyAiMode(aiMode);
     initAiWindow();
