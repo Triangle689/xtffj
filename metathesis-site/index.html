@@ -801,6 +801,7 @@ body.mode-atlas #act-1 p { display: block !important; }
     min-height:0;
   }
   .two-col.reverse{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);}
+  .electronic-slide .two-col.reverse{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);}
   .img-card{
     width:100%;
     height:100%;
@@ -828,6 +829,15 @@ body.mode-atlas #act-1 p { display: block !important; }
     line-height:1.35;
     color:var(--muted);
   }
+  .early-img-card{flex-direction:column;gap:8px;}
+  .early-img-card img{max-height:412px;}
+  .early-img-caption{
+    font-size:20px;
+    line-height:1.25;
+    color:#4c5870;
+    text-align:center;
+    flex:none;
+  }
   .bullets{
     margin:0;
     padding-left:1.05em;
@@ -837,6 +847,18 @@ body.mode-atlas #act-1 p { display: block !important; }
   .bullets li{margin:0 0 14px;}
   .bullets li:last-child{margin-bottom:0;}
   .bullets strong{color:var(--blue-deep);}
+  .takeaway{
+    margin-top:16px;padding:11px 16px;border-left:4px solid var(--gold);
+    background:#f8f3e7;border-radius:8px;font-size:19px;line-height:1.5;
+    color:#2d3d55;
+  }
+  .takeaway strong{color:var(--blue-deep);}
+
+  .pathway-page{flex:1;display:flex;flex-direction:column;gap:10px;min-height:0;}
+  .pathway-pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;height:250px;flex:none;}
+  .pathway-card{display:flex;flex-direction:column;gap:4px;min-height:0;}
+  .pathway-card .img-card{flex:1;min-height:0;}
+  .pathway-caption{font-size:18px;font-weight:700;color:var(--blue-deep);text-align:center;line-height:1.25;}
   .cards{
     display:grid;
     gap:22px;
@@ -930,6 +952,17 @@ body.mode-atlas #act-1 p { display: block !important; }
   .select-table{font-size:18px;}
   .select-table th,.select-table td{padding:12px 14px;}
   .select-table td:first-child{width:24%;font-weight:700;color:var(--blue-deep);}
+  .table-stack{flex:1;display:flex;flex-direction:column;gap:12px;min-height:0;}
+  .table-stack .table-wrap{height:auto;}
+  .table-note{font-size:19px;line-height:1.5;color:var(--muted);margin-top:12px;}
+  .catalyst-pair{display:flex;gap:18px;align-items:stretch;margin-top:4px;}
+  .catalyst-card{
+    display:flex;align-items:center;gap:14px;
+    border:1px solid #dbe3ee;border-radius:12px;background:#fff;
+    padding:8px 18px;height:112px;
+  }
+  .catalyst-card img{height:92px;width:auto;object-fit:contain;}
+  .catalyst-card .cat-label{font-size:23px;font-weight:700;color:var(--blue-deep);line-height:1.2;}
   .wide-top{
     width:100%;
     display:flex;
@@ -941,6 +974,18 @@ body.mode-atlas #act-1 p { display: block !important; }
   .wide-top .wide-image{height:300px;}
   .wide-top .wide-image .img-card{height:100%;}
   .types-slide .wide-top .wide-image{height:196px;}
+  .early-slide .wide-top .wide-image{height:240px;}
+  .early-slide .bullets{font-size:22px;}
+  .ti-slide .wide-top .wide-image{height:350px;}
+  .ti-slide .bullets{font-size:22px;}
+  .dual-figure{
+    display:grid;
+    grid-template-columns:.78fr 1.22fr;
+    gap:18px;
+    height:270px;
+    flex:none;
+  }
+  .dual-figure .img-card{height:100%;}
   .wide-top .bullets{font-size:24px;}
   .grid-lower{
     display:grid;
@@ -1218,9 +1263,28 @@ body.mode-atlas #act-1 p { display: block !important; }
   &lt;/section&gt;
 
   <!-- 04 early -->
+  &lt;section class=&quot;slide ti-slide&quot;&gt;
+    &lt;div class=&quot;eyebrow&quot;&gt;DUPONT / 1955&lt;/div&gt;
+    &lt;h2&gt;1955：Ti 体系的降冰片烯 ROMP&lt;/h2&gt;
+    &lt;div class=&quot;rule&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;body&quot;&gt;
+      &lt;div class=&quot;wide-top&quot;&gt;
+        &lt;div class=&quot;img-card wide-image&quot;&gt;
+          &lt;img src=&quot;assets/p2/ti_romp.png&quot; alt=&quot;1955 年 DuPont 用 TiCl4/AlEt3 催化降冰片烯开环复分解聚合，生成聚降冰片烯&quot;&gt;
+        &lt;/div&gt;
+        &lt;ul class=&quot;bullets&quot;&gt;
+          &lt;li&gt;&lt;strong&gt;1955 · DuPont&lt;/strong&gt;：Anderson 与 Merckling 用 TiCl₄/AlEt₃ 催化降冰片烯 ROMP。&lt;/li&gt;
+          &lt;li&gt;开环后主链保留 C=C，产物为不饱和聚合物；该体系活性中心为混合物，结构不明确。&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;source&quot;&gt;Anderson &amp;amp; Merckling, U.S. Patent 2,721,189, 1955; Chauvin 2006.&lt;/div&gt;
+  &lt;/section&gt;
+
+  <!-- 05 1964 three routes -->
   &lt;section class=&quot;slide&quot;&gt;
-    &lt;div class=&quot;eyebrow&quot;&gt;DISCOVERY / 1955—1967&lt;/div&gt;
-    &lt;h2&gt;早期工业催化体系&lt;/h2&gt;
+    &lt;div class=&quot;eyebrow&quot;&gt;1964 / THREE ROUTES&lt;/div&gt;
+    &lt;h2&gt;1964：三条早期路线&lt;/h2&gt;
     &lt;div class=&quot;rule&quot;&gt;&lt;/div&gt;
     &lt;div class=&quot;body&quot;&gt;
       &lt;div class=&quot;two-col&quot;&gt;
@@ -1229,15 +1293,15 @@ body.mode-atlas #act-1 p { display: block !important; }
         &lt;/div&gt;
         &lt;div&gt;
           &lt;ul class=&quot;bullets&quot;&gt;
-            &lt;li&gt;1955—1964：DuPont、Natta、Phillips 分别报道 Ti、W/Mo 体系的降冰片烯 ROMP、环戊烯开环聚合与丙烯歧化。&lt;/li&gt;
-            &lt;li&gt;1964：多相、均相与金属卡宾三条路线同时出现。&lt;/li&gt;
-            &lt;li&gt;这些体系的活性中心为混合物，结构不明确。&lt;/li&gt;
-            &lt;li&gt;1967：Calderon 等采用 olefin metathesis，将 ROMP 与无环烯烃歧化统一。&lt;/li&gt;
+            &lt;li&gt;&lt;strong&gt;Phillips / Banks &amp;amp; Bailey&lt;/strong&gt;：Mo/W 氧化物催化丙烯歧化，属于多相体系。&lt;/li&gt;
+            &lt;li&gt;&lt;strong&gt;Natta&lt;/strong&gt;：WCl₆/AlEt₃、MoCl₆/AlEt₃ 催化环戊烯 ROMP，属于均相体系。&lt;/li&gt;
+            &lt;li&gt;&lt;strong&gt;Fischer&lt;/strong&gt;：W(CO)₅ 卡宾配合物，确认金属–碳双键，属于金属卡宾路线。&lt;/li&gt;
+            &lt;li&gt;三条路线在 1964 年同时出现；早期体系的活性中心多为混合物，结构不明确。&lt;/li&gt;
           &lt;/ul&gt;
         &lt;/div&gt;
       &lt;/div&gt;
     &lt;/div&gt;
-    &lt;div class=&quot;source&quot;&gt;Chauvin, Angew. Chem. Int. Ed. 2006, 45, 3740; Calderon, Acc. Chem. Res. 1972, 5, 127.&lt;/div&gt;
+    &lt;div class=&quot;source&quot;&gt;Banks &amp;amp; Bailey 1964; Natta 1964; Fischer 1964; Chauvin 2006.&lt;/div&gt;
   &lt;/section&gt;
 
   <!-- 05 performance goals -->
@@ -1329,7 +1393,7 @@ body.mode-atlas #act-1 p { display: block !important; }
           &lt;ul class=&quot;bullets&quot;&gt;
             &lt;li&gt;1974 年，Schrock 合成首例稳定 Ta 亚烷基 (Me₃CCH₂)₃Ta=CHCMe₃。&lt;/li&gt;
             &lt;li&gt;1980 年代 W、1990 年 Mo 的亚胺基–亚烷基–双烷氧基体系，使催化剂可以按配体逐个调节。&lt;/li&gt;
-            &lt;li&gt;金属中心为 d⁰、四配位、14e；亚胺基、烷氧基和亚烷基构成三个可更换模块。&lt;/li&gt;
+            &lt;li&gt;图中为 Schrock Mo 催化剂；金属中心为 d⁰、四配位、14e，亚胺基、烷氧基和亚烷基构成三个可更换模块。&lt;/li&gt;
           &lt;/ul&gt;
         &lt;/div&gt;
         &lt;div class=&quot;img-card&quot;&gt;
@@ -1361,7 +1425,7 @@ body.mode-atlas #act-1 p { display: block !important; }
         &lt;/div&gt;
         &lt;div&gt;
           &lt;ul class=&quot;bullets&quot;&gt;
-            &lt;li&gt;d⁰、四配位、14e 的 Mo/W 中心具有较强亲电性，并保留空配位点。&lt;/li&gt;
+            &lt;li&gt;图中为 W 类似物；d⁰、四配位、14e 的 Mo/W 中心具有较强亲电性，并保留空配位点。&lt;/li&gt;
             &lt;li&gt;NAr 提供位阻，OR 调节电子性质，CH-t-Bu 作为启动亚烷基。&lt;/li&gt;
             &lt;li&gt;亚胺基、烷氧基和亚烷基可分别更换；催化剂结构可以在保持骨架的同时系统改变。&lt;/li&gt;
           &lt;/ul&gt;
@@ -1371,10 +1435,10 @@ body.mode-atlas #act-1 p { display: block !important; }
     &lt;div class=&quot;source&quot;&gt;Schrock 2006; Schrock &amp;amp; Hoveyda 2003.&lt;/div&gt;
   &lt;/section&gt;
 
-  <!-- 11 synthesis -->
+  <!-- 11 W synthesis -->
   &lt;section class=&quot;slide&quot;&gt;
-    &lt;div class=&quot;eyebrow&quot;&gt;SYNTHESIS&lt;/div&gt;
-    &lt;h2&gt;W/Mo 催化剂的合成&lt;/h2&gt;
+    &lt;div class=&quot;eyebrow&quot;&gt;SYNTHESIS / W&lt;/div&gt;
+    &lt;h2&gt;W 催化剂的合成&lt;/h2&gt;
     &lt;div class=&quot;rule&quot;&gt;&lt;/div&gt;
     &lt;div class=&quot;body&quot;&gt;
       &lt;div class=&quot;two-col&quot;&gt;
@@ -1383,14 +1447,34 @@ body.mode-atlas #act-1 p { display: block !important; }
         &lt;/div&gt;
         &lt;div&gt;
           &lt;ul class=&quot;bullets&quot;&gt;
-            &lt;li&gt;W 路线：WCl₆ 经新戊基格氏试剂、HCl/DME 处理，再与 LiOR 交换。&lt;/li&gt;
-            &lt;li&gt;Mo 路线：Mo(NAr)(CH-t-Bu)(OTf)₂(dme) 与 LiOR 反应。&lt;/li&gt;
-            &lt;li&gt;配体交换分别更换 NAr、OR 和亚烷基，形成模块化合成。&lt;/li&gt;
+            &lt;li&gt;&lt;strong&gt;W 路线&lt;/strong&gt;：需先构建 W≡C-t-Bu 烷基卡拜（alkylidyne），再转化为亚胺基–亚烷基催化剂。&lt;/li&gt;
+            &lt;li&gt;该路线可分别更换 NAr、OR 和亚烷基，形成模块化合成。&lt;/li&gt;
           &lt;/ul&gt;
         &lt;/div&gt;
       &lt;/div&gt;
     &lt;/div&gt;
-    &lt;div class=&quot;source&quot;&gt;Schrock &amp;amp; Hoveyda 2003, Schemes 7–8.&lt;/div&gt;
+    &lt;div class=&quot;source&quot;&gt;Schrock &amp;amp; Hoveyda 2003, Scheme 7.&lt;/div&gt;
+  &lt;/section&gt;
+
+  <!-- 12 Mo synthesis -->
+  &lt;section class=&quot;slide&quot;&gt;
+    &lt;div class=&quot;eyebrow&quot;&gt;SYNTHESIS / Mo&lt;/div&gt;
+    &lt;h2&gt;Mo 催化剂的合成&lt;/h2&gt;
+    &lt;div class=&quot;rule&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;body&quot;&gt;
+      &lt;div class=&quot;two-col&quot;&gt;
+        &lt;div class=&quot;img-card&quot;&gt;
+          &lt;img src=&quot;assets/p2/mo_synthesis.png&quot; alt=&quot;Mo 亚胺基–亚烷基–双烷氧基催化剂的合成路线&quot;&gt;
+        &lt;/div&gt;
+        &lt;div&gt;
+          &lt;ul class=&quot;bullets&quot;&gt;
+            &lt;li&gt;&lt;strong&gt;Mo 路线&lt;/strong&gt;：以 Na₂MoO₄ 为钼源，不经过 W 体系的烷基卡拜路径。&lt;/li&gt;
+            &lt;li&gt;最终 OR 可通过烷氧基盐交换更换；亚胺基与亚烷基也可独立选择。&lt;/li&gt;
+          &lt;/ul&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;source&quot;&gt;Schrock &amp;amp; Hoveyda 2003, Scheme 8.&lt;/div&gt;
   &lt;/section&gt;
 
   <!-- 12 groups/evidence 1 -->
@@ -1445,7 +1529,7 @@ body.mode-atlas #act-1 p { display: block !important; }
   &lt;/section&gt;
 
   <!-- 14 electronic -->
-  &lt;section class=&quot;slide&quot;&gt;
+  &lt;section class=&quot;slide electronic-slide&quot;&gt;
     &lt;div class=&quot;eyebrow&quot;&gt;ALKOXIDE LIGANDS / ELECTRONIC EFFECT&lt;/div&gt;
     &lt;h2&gt;烷氧基（OR）的电子效应&lt;/h2&gt;
     &lt;div class=&quot;rule&quot;&gt;&lt;/div&gt;
@@ -1459,7 +1543,7 @@ body.mode-atlas #act-1 p { display: block !important; }
           &lt;/ul&gt;
         &lt;/div&gt;
         &lt;div class=&quot;img-card&quot;&gt;
-          &lt;img src=&quot;assets/p2/electronic.png&quot; alt=&quot;OR 电子效应活性柱状图&quot;&gt;
+          &lt;img src=&quot;assets/p2/electronic_large.png&quot; alt=&quot;OR 电子效应活性柱状图&quot;&gt;
         &lt;/div&gt;
       &lt;/div&gt;
     &lt;/div&gt;
@@ -1505,10 +1589,45 @@ body.mode-atlas #act-1 p { display: block !important; }
             &lt;li&gt;syn-3d 的插入需在 0°C 以上，生成 cis 烯烃；差异来自 R 基对底物接近面的阻碍。&lt;/li&gt;
             &lt;li&gt;室温下 syn 通常占多数，且 syn/anti 互变可能较慢；OR 可改变 Mo=C 旋转速率。&lt;/li&gt;
           &lt;/ul&gt;
+          &lt;div class=&quot;takeaway&quot;&gt;&lt;strong&gt;结论：&lt;/strong&gt;syn/anti 通过底物接近面、布居和互变速率控制活性与 cis/trans 选择性；OR 配体可在平衡组成接近时把互变速率改变约 10⁴ 倍（3a/3d，下页）。&lt;/div&gt;
         &lt;/div&gt;
       &lt;/div&gt;
     &lt;/div&gt;
     &lt;div class=&quot;source&quot;&gt;Schrock &amp;amp; Hoveyda 2003, Scheme 16.&lt;/div&gt;
+  &lt;/section&gt;
+
+  <!-- 16b OR-regulated syn/anti interconversion -->
+  &lt;section class=&quot;slide&quot;&gt;
+    &lt;div class=&quot;eyebrow&quot;&gt;LIGAND DESIGN / INTERCONVERSION&lt;/div&gt;
+    &lt;h2&gt;OR 配体调节 syn/anti 互变&lt;/h2&gt;
+    &lt;div class=&quot;rule&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;body&quot;&gt;
+      &lt;div class=&quot;pathway-page&quot;&gt;
+        &lt;div class=&quot;pathway-pair&quot;&gt;
+          &lt;div class=&quot;pathway-card&quot;&gt;
+            &lt;div class=&quot;img-card&quot;&gt;
+              &lt;img src=&quot;assets/p2/scheme17_3a.png&quot; alt=&quot;3a 的完整反应历程：anti-3a 插入生成 syn+1t，快速 syn/anti 互变后生成 anti+1t，最终 all-trans 聚合物&quot;&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;pathway-caption&quot;&gt;3a · OtBu：快速 syn/anti 互变 → all-trans&lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;pathway-card&quot;&gt;
+            &lt;div class=&quot;img-card&quot;&gt;
+              &lt;img src=&quot;assets/p2/syn3d_cis.png&quot; alt=&quot;3d 的 syn 反应历程：syn-3d 插入 NBDF6 生成 syn+1c，得到 cis 产物&quot;&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;pathway-caption&quot;&gt;3d · OCMe(CF₃)₂：syn 被截留 → cis&lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;table class=&quot;select-table&quot; style=&quot;font-size:18px;&quot;&gt;
+          &lt;thead&gt;&lt;tr&gt;&lt;th&gt;催化剂&lt;/th&gt;&lt;th&gt;OR&lt;/th&gt;&lt;th&gt;syn→anti&lt;/th&gt;&lt;th&gt;NBDF6 产物&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+          &lt;tbody&gt;
+            &lt;tr&gt;&lt;td&gt;3a&lt;/td&gt;&lt;td&gt;OtBu&lt;/td&gt;&lt;td&gt;1 s⁻¹&lt;/td&gt;&lt;td&gt;~98% trans&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;3d&lt;/td&gt;&lt;td&gt;OCMe(CF₃)₂&lt;/td&gt;&lt;td&gt;7×10⁻⁵ s⁻¹&lt;/td&gt;&lt;td&gt;&amp;gt;95% cis&lt;/td&gt;&lt;/tr&gt;
+          &lt;/tbody&gt;
+        &lt;/table&gt;
+        &lt;div class=&quot;table-note&quot;&gt;22 °C；3a/3d 的 Keq 接近；吸电子 OR 增强 Mo–N 假三键、提高旋转能垒，使 syn→anti 变慢。&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;source&quot;&gt;Schrock &amp;amp; Hoveyda 2003, Schemes 16–17; Schrock 2006.&lt;/div&gt;
   &lt;/section&gt;
 
   <!-- 17 metal -->
@@ -1517,17 +1636,20 @@ body.mode-atlas #act-1 p { display: block !important; }
     &lt;h2&gt;金属中心的影响&lt;/h2&gt;
     &lt;div class=&quot;rule&quot;&gt;&lt;/div&gt;
     &lt;div class=&quot;body&quot;&gt;
-      &lt;div class=&quot;two-col&quot;&gt;
-        &lt;div class=&quot;img-card&quot;&gt;
-          &lt;img src=&quot;assets/p2/re.png&quot; alt=&quot;W(VI) 与 Re(VII) 的亚烷基/亚烷基炔结构比较&quot;&gt;
+      &lt;div class=&quot;wide-top&quot;&gt;
+        &lt;div class=&quot;dual-figure&quot;&gt;
+          &lt;div class=&quot;img-card&quot;&gt;
+            &lt;img src=&quot;assets/p2/schrock.png&quot; alt=&quot;Mo 亚胺基–亚烷基–双烷氧基催化剂&quot;&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;img-card&quot;&gt;
+            &lt;img src=&quot;assets/p2/re.png&quot; alt=&quot;W(VI) 与 Re(VII) 的亚烷基/亚烷基炔结构比较&quot;&gt;
+          &lt;/div&gt;
         &lt;/div&gt;
-        &lt;div&gt;
-          &lt;ul class=&quot;bullets&quot;&gt;
-            &lt;li&gt;Mo–配体键相对较弱，钼杂环丁烷更易开环，Mo 类似物通常活性更高。&lt;/li&gt;
-            &lt;li&gt;W 类似物有时停留在较稳定的钨杂环丁烷中间体，活性较低但更稳定。&lt;/li&gt;
-            &lt;li&gt;Re(VII) 的亚烷基/亚烷基炔双烷氧基体系拓展了明确催化剂的元素范围。&lt;/li&gt;
-          &lt;/ul&gt;
-        &lt;/div&gt;
+        &lt;ul class=&quot;bullets&quot;&gt;
+          &lt;li&gt;&lt;strong&gt;Mo&lt;/strong&gt;：Mo–配体键相对较弱，钼杂环丁烷更易开环，Mo 类似物通常活性更高。&lt;/li&gt;
+          &lt;li&gt;&lt;strong&gt;W&lt;/strong&gt;：W 类似物有时停留在较稳定的钨杂环丁烷中间体，活性较低但更稳定。&lt;/li&gt;
+          &lt;li&gt;&lt;strong&gt;Re&lt;/strong&gt;：Re(VII) 需要三键的新戊基卡拜配体来维持四配位；其双烷氧基配合物仍可催化烯烃复分解，说明配体设计可扩展到 Re。&lt;/li&gt;
+        &lt;/ul&gt;
       &lt;/div&gt;
     &lt;/div&gt;
     &lt;div class=&quot;source&quot;&gt;Schrock &amp;amp; Hoveyda 2003; Schrock 2006, Fig. 10.&lt;/div&gt;
@@ -1558,18 +1680,20 @@ body.mode-atlas #act-1 p { display: block !important; }
     &lt;h2&gt;催化剂的负载化&lt;/h2&gt;
     &lt;div class=&quot;rule&quot;&gt;&lt;/div&gt;
     &lt;div class=&quot;body&quot;&gt;
-      &lt;div class=&quot;wide-top&quot;&gt;
-        &lt;div class=&quot;img-card wide-image&quot;&gt;
-          &lt;img src=&quot;assets/p2/support.png&quot; alt=&quot;SiO₂ 负载的 Mo/W 催化剂前体&quot;&gt;
+      &lt;div class=&quot;two-col&quot;&gt;
+        &lt;div class=&quot;img-card&quot;&gt;
+          &lt;img src=&quot;assets/p2/supported_chiral.png&quot; alt=&quot;聚合物负载的手性 Mo 催化剂结构及循环实验&quot;&gt;
         &lt;/div&gt;
-        &lt;ul class=&quot;bullets&quot;&gt;
-          &lt;li&gt;将明确催化剂接枝到 SiO₂ 可实现位点隔离、抑制双分子失活。&lt;/li&gt;
-          &lt;li&gt;单烷氧基和单新戊基物种具有较高活性；Ta 体系可催化烷烃复分解。&lt;/li&gt;
-          &lt;li&gt;前周期金属的官能团敏感性仍然存在；负载化不改变这一基本限制。&lt;/li&gt;
-        &lt;/ul&gt;
+        &lt;div&gt;
+          &lt;ul class=&quot;bullets&quot;&gt;
+            &lt;li&gt;含可聚合芳基的手性 Mo 催化剂接入聚合物骨架，得到负载型手性催化剂。&lt;/li&gt;
+            &lt;li&gt;负载化后仍保留手性二醇、亚胺基和亚烷基单元；位点隔离可抑制双分子失活。&lt;/li&gt;
+            &lt;li&gt;循环 3 次后转化率降至 55%、ee 降至 89%，Mo 流失由 3% 增至 16%；负载化不能消除金属流失。&lt;/li&gt;
+          &lt;/ul&gt;
+        &lt;/div&gt;
       &lt;/div&gt;
     &lt;/div&gt;
-    &lt;div class=&quot;source&quot;&gt;Schrock 2006, Fig. 9; Basset, Copéret 等负载化工作.&lt;/div&gt;
+    &lt;div class=&quot;source&quot;&gt;Schrock &amp;amp; Hoveyda 2003, Scheme 44.&lt;/div&gt;
   &lt;/section&gt;
 
   <!-- 20 matrix -->
@@ -1587,7 +1711,7 @@ body.mode-atlas #act-1 p { display: block !important; }
             &lt;tr&gt;&lt;td&gt;syn/anti 构象&lt;/td&gt;&lt;td&gt;影响引发与增长速率&lt;/td&gt;&lt;td&gt;影响中间体稳定性&lt;/td&gt;&lt;td&gt;影响底物接近面与产物立构&lt;/td&gt;&lt;/tr&gt;
             &lt;tr&gt;&lt;td&gt;金属中心 Mo/W/Re&lt;/td&gt;&lt;td&gt;Mo 通常活性更高&lt;/td&gt;&lt;td&gt;W 较稳定，Re 具有独特反应性&lt;/td&gt;&lt;td&gt;依赖配体与底物&lt;/td&gt;&lt;/tr&gt;
             &lt;tr&gt;&lt;td&gt;手性二醇&lt;/td&gt;&lt;td&gt;对活性影响取决于配体&lt;/td&gt;&lt;td&gt;手性环境提供立体控制&lt;/td&gt;&lt;td&gt;提高不对称 RCM/ROMP 选择性&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;负载化 SiO₂&lt;/td&gt;&lt;td&gt;位点隔离后活性改变&lt;/td&gt;&lt;td&gt;抑制双分子失活，提高稳定性&lt;/td&gt;&lt;td&gt;取决于载体与配体&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;负载化&lt;/td&gt;&lt;td&gt;位点隔离后活性改变&lt;/td&gt;&lt;td&gt;抑制双分子失活，提高稳定性&lt;/td&gt;&lt;td&gt;取决于载体与配体&lt;/td&gt;&lt;/tr&gt;
           &lt;/tbody&gt;
         &lt;/table&gt;
       &lt;/div&gt;
@@ -1612,7 +1736,7 @@ body.mode-atlas #act-1 p { display: block !important; }
     &lt;div class=&quot;body&quot;&gt;
       &lt;div class=&quot;wide-top&quot;&gt;
         &lt;div class=&quot;img-card wide-image&quot;&gt;
-          &lt;img src=&quot;assets/p2/tolerance.png&quot; alt=&quot;Ti、W、Mo、Ru 对常见官能团的相对反应性排序&quot;&gt;
+          &lt;img src=&quot;assets/p2/tolerance_cn.png&quot; alt=&quot;钛、钨、钼、钌对常见官能团的相对反应性排序&quot;&gt;
         &lt;/div&gt;
         &lt;ul class=&quot;bullets&quot;&gt;
           &lt;li&gt;Ti、W、Mo 对酸、醇、水、醛、酮、酯、酰胺的相对反应性高于烯烃；Ru 的排序不同，烯烃位于最高位。&lt;/li&gt;
@@ -1625,20 +1749,33 @@ body.mode-atlas #act-1 p { display: block !important; }
 
   <!-- 23 chemical selectivity boundary -->
   &lt;section class=&quot;slide&quot;&gt;
-    &lt;div class=&quot;eyebrow&quot;&gt;BOUNDARY / CHEMICAL SELECTIVITY&lt;/div&gt;
-    &lt;h2&gt;化学选择性的边界&lt;/h2&gt;
+    &lt;div class=&quot;eyebrow&quot;&gt;CONTROL FACTORS / CHEMICAL SELECTIVITY&lt;/div&gt;
+    &lt;h2&gt;化学选择性的控制因素&lt;/h2&gt;
     &lt;div class=&quot;rule&quot;&gt;&lt;/div&gt;
     &lt;div class=&quot;body&quot;&gt;
+      &lt;div class=&quot;table-stack&quot;&gt;
       &lt;div class=&quot;table-wrap&quot;&gt;
         &lt;table class=&quot;select-table&quot;&gt;
           &lt;thead&gt;&lt;tr&gt;&lt;th&gt;控制层次&lt;/th&gt;&lt;th&gt;典型现象&lt;/th&gt;&lt;th&gt;对化学选择性的意义&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
           &lt;tbody&gt;
             &lt;tr&gt;&lt;td&gt;底物电子效应&lt;/td&gt;&lt;td&gt;富电子苯乙烯 + 末端烯烃 → 交叉复分解；缺电子硝基苯乙烯 → 约 40% 同二聚体&lt;/td&gt;&lt;td&gt;电子匹配设定基本竞争顺序&lt;/td&gt;&lt;/tr&gt;
             &lt;tr&gt;&lt;td&gt;底物位阻与环张力&lt;/td&gt;&lt;td&gt;末端烯烃通常快于内部烯烃；张力环优先开环&lt;/td&gt;&lt;td&gt;底物接近与环张力主导&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;催化剂金属中心&lt;/td&gt;&lt;td&gt;Mo 3d 不与丙二烯发生交叉复分解；Ru 58a 可以&lt;/td&gt;&lt;td&gt;金属本身可改变化学选择性&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;催化剂金属中心&lt;/td&gt;&lt;td&gt;Mo 3d 不与丙二烯类（allenes）发生交叉复分解；Ru 58a 可以&lt;/td&gt;&lt;td&gt;金属本身可改变化学选择性&lt;/td&gt;&lt;/tr&gt;
             &lt;tr&gt;&lt;td&gt;催化剂配体&lt;/td&gt;&lt;td&gt;OR 电子效应、NAr/OR 位阻可调&lt;/td&gt;&lt;td&gt;可调，但系统数据有限&lt;/td&gt;&lt;/tr&gt;
           &lt;/tbody&gt;
         &lt;/table&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;table-note&quot;&gt;注：丙二烯（allene）为 CH₂=C=CH₂，最简单的累积二烯；此处指 allene 类底物。&lt;/div&gt;
+      &lt;div class=&quot;catalyst-pair&quot;&gt;
+        &lt;div class=&quot;catalyst-card&quot;&gt;
+          &lt;img src=&quot;assets/p2/mo3d.png&quot; alt=&quot;Mo 3d 结构&quot;&gt;
+          &lt;span class=&quot;cat-label&quot;&gt;Mo 3d&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;catalyst-card&quot;&gt;
+          &lt;img src=&quot;assets/p2/ru58a.png&quot; alt=&quot;Ru 58a 结构&quot;&gt;
+          &lt;span class=&quot;cat-label&quot;&gt;Ru 58a&lt;/span&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
       &lt;/div&gt;
     &lt;/div&gt;
     &lt;div class=&quot;source&quot;&gt;Schrock &amp;amp; Hoveyda 2003, Section 4.1; Schrock 1990.&lt;/div&gt;
@@ -1654,7 +1791,7 @@ body.mode-atlas #act-1 p { display: block !important; }
         &lt;div&gt;
           &lt;ul class=&quot;bullets&quot;&gt;
             &lt;li&gt;前周期金属的氧亲和性与官能团敏感性仍然存在。&lt;/li&gt;
-            &lt;li&gt;高活性与长寿命难以兼得；双分子失活路径仍需抑制。&lt;/li&gt;
+            &lt;li&gt;右侧为双分子失活路径；高活性与长寿命难以兼得。&lt;/li&gt;
             &lt;li&gt;手性催化剂的底物范围与对映选择性仍需拓展。&lt;/li&gt;
             &lt;li&gt;负载化、催化剂回收与原位生成方法仍有改进空间。&lt;/li&gt;
           &lt;/ul&gt;

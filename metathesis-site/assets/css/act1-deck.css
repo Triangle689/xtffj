@@ -1,0 +1,83 @@
+/* ==========================================================================
+   发现（act-1）切页式幻灯片：与第四部分相同的“顶栏常驻 + 舞台在顶栏之下”模式
+   ========================================================================== */
+#act-1 .a1-deck { display: none; }
+
+/* 内联切页：第一部分作为普通章节，而不是全屏模式 */
+html.js #act-1 { height: 100vh; overflow: hidden; position: relative; padding: 0 !important; }
+html.js #act-1 > .wrap { display: none !important; }
+html.js #act-1 .a1-deck { display: block; position: absolute; inset: 0; }
+html.js #act-1 .a1-exit { display: none !important; }
+
+html.deck1 { --deck-top: 64px; overflow: hidden !important; }
+html.deck1 body { overflow: hidden !important; height: 100vh !important; zoom: 1 !important; }
+html.deck1 body > *:not(main):not(#gloss-pop):not(.topbar):not(.search-layer):not(.atlas-layer):not(.drawer):not(.drawer-scrim):not(.mobile-menu) { display: none !important; }
+html.deck1 main { padding-top: 0 !important; height: 100vh; overflow: hidden; }
+html.deck1 main > *:not(#act-1) { display: none !important; }
+html.deck1 #act-1 { position: fixed; left: 0; right: 0; top: var(--deck-top); bottom: 0; z-index: 90; background: var(--page-bg); overflow: hidden; }
+html.deck1 #act-1 > .wrap { display: none !important; }
+html.deck1 #act-1 .a1-deck { display: block; position: absolute; inset: 0; }
+
+#act-1 .a1-track { position: absolute; inset: 0; }
+#act-1 .a1-slide {
+  position: absolute; inset: 0;
+  padding: 18px 46px 92px;
+  overflow: hidden;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transform: translateX(28px);
+  transition: opacity .3s ease, transform .3s ease, visibility .3s;
+  background: var(--page-bg);
+}
+#act-1 .a1-slide.is-active { opacity: 1; visibility: visible; pointer-events: auto; transform: none; }
+#act-1 .a1-inner { width: 100%; max-width: 920px; margin: 0 auto; transform-origin: top center; }
+
+/* 封面 */
+#act-1 .a1-cover { display: flex; flex-direction: column; justify-content: center; height: 100%; gap: 26px; max-width: 920px; margin: 0 auto; }
+#act-1 .a1-cover .act-head { margin: 0; }
+#act-1 .a1-cover .act-lede { margin: 0; }
+#act-1 .a1-cover .stage__tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); flex-direction: row; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; }
+#act-1 .a1-cover .stage__tab { border-bottom: 0; border-right: 1px solid var(--rule); }
+#act-1 .a1-cover .stage__tab:last-child { border-right: 0; }
+#act-1 .a1-cover .stage__tab.is-active::after { right: auto; left: 0; right: 0; top: auto; bottom: 0; width: auto; height: 3px; }
+
+/* 章节内边与间距（沿用原 stage__body 排版） */
+#act-1 .a1-inner.stage__body > .mech-block:first-child { margin-top: 8px; }
+#act-1 .a1-inner.stage__body > .stage__cite:last-child { margin-bottom: 0; }
+#act-1 .a1-source-note { font: 12px/1.6 var(--mono); color: var(--ink-3); margin-bottom: 10px; letter-spacing: .04em; }
+
+/* HUD */
+#act-1 .a1-hud {
+  position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 10px;
+  padding: 6px 10px; border: 1px solid var(--rule); border-radius: 999px;
+  background: rgba(255, 255, 255, .92); box-shadow: 0 6px 20px rgba(0, 0, 0, .08);
+  z-index: 5;
+}
+#act-1 .a1-hud button { width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--paper-2); color: var(--ink); font-size: 18px; cursor: pointer; }
+#act-1 .a1-hud button:hover { background: var(--paper); }
+#act-1 .a1-hud__count { min-width: 72px; text-align: center; font: 600 13px/1 var(--mono); color: var(--ink-2); }
+#act-1 .a1-dots { display: flex; gap: 5px; padding: 0 6px; }
+#act-1 .a1-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--rule); display: block; }
+#act-1 .a1-dots i.on { background: var(--coral); }
+#act-1 .a1-exit { margin-left: 4px; font-size: 12px; color: var(--ink-3); text-decoration: none; padding: 0 6px; }
+#act-1 .a1-exit:hover { color: var(--ink); }
+
+
+@media (max-width: 760px) {
+  html.js #act-1 .a1-cover .act-head.act-head--no-meta { grid-template-columns: auto minmax(0, 1fr) !important; gap: 6px 10px !important; align-items: start; }
+  html.js #act-1 .a1-cover .act-head__no { justify-self: start; width: auto !important; }
+  html.js #act-1 .a1-cover .act-head__main { min-width: 0; }
+  html.js #act-1 .a1-cover .act-head h2 { font-size: clamp(26px, 7.6vw, 37px); line-height: 1.25; }
+  html.js #act-1 .a1-cover .stage__tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html.js #act-1 .a1-cover .stage__tab:nth-child(2n) { border-right: 0; }
+  html.js #act-1 .a1-cover .stage__tab:nth-child(n + 3) { border-top: 1px solid var(--rule); }
+}
+@media (max-width: 640px) {
+  html.js #act-1 .a1-slide { padding: 12px 16px 84px; }
+  html.js #act-1 .a1-cover { gap: 16px; }
+  html.js #act-1 .a1-cover .act-head { gap: 6px 10px; }
+  html.js #act-1 .a1-hud { bottom: 10px; gap: 6px; padding: 5px 7px; }
+  html.js #act-1 .a1-hud__count { min-width: 48px; font-size: 11px; }
+  html.js #act-1 .a1-hud button { width: 30px; height: 30px; }
+  html.js #act-1 .a1-dots { display: none; }
+}
