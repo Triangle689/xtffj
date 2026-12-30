@@ -186,3 +186,11 @@
   .drawer-foot { padding: 10px 12px 12px; }
   .ex-thumb { flex-basis: 76px; }
 }
+
+
+/* 研究型回答：标题、列表与文献引用 */
+.msg.bot .bubble h4 { margin: 14px 0 6px; font: 700 14px/1.35 var(--serif); color: var(--navy); }
+.msg.bot .bubble h4:first-child { margin-top: 0; }
+.msg.bot .bubble ul, .msg.bot .bubble ol { margin: 6px 0 10px; padding-left: 1.35em; }
+.msg.bot .bubble li { margin: 4px 0; }
+.lit-cite { color: var(--blue-ink); background: var(--blue-soft); border-radius: 4px; padding: 0 3px; font-size: .93em; }

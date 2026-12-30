@@ -16,10 +16,10 @@
   var LS_HIS = "metathesis.ai.history.v1";
   var LS_MODE = "metathesis.ai.mode.v1";
   var MAX_HISTORY = 120;
-  var TOP_K = 5;
+  var TOP_K = 10;
 
   var PROVIDERS = {
-    deepseek: { label: "DeepSeek", url: "https://api.deepseek.com/chat/completions", model: "deepseek-chat" },
+    deepseek: { label: "DeepSeek", url: "https://api.deepseek.com/chat/completions", model: "deepseek-reasoner" },
     openai: { label: "OpenAI", url: "https://api.openai.com/v1/chat/completions", model: "gpt-4o-mini" },
     moonshot: { label: "Moonshot", url: "https://api.moonshot.cn/v1/chat/completions", model: "moonshot-v1-8k" },
     zhipu: { label: "Zhipu", url: "https://open.bigmodel.cn/api/paas/v4/chat/completions", model: "glm-4-flash" }
@@ -30,7 +30,7 @@
     proxyUrl: "/api/ask",
     apiKey: "",
     provider: "deepseek",
-    model: "deepseek-chat",
+    model: "deepseek-reasoner",
     directUrl: "https://api.deepseek.com/chat/completions",
     autoJump: true
   };
@@ -64,6 +64,12 @@
     var own = String(settings.apiKey || "").trim();
     if (own) return Promise.resolve(own);
     return decryptEmbeddedKey();
+  }
+  function selectedModel() {
+    var model = String(settings.model || "deepseek-reasoner");
+    /* 使用内置临时 Key 时默认走推理模型；用户自带 Key 时尊重其模型选择 */
+    if (!String(settings.apiKey || "").trim() && /deepseek/i.test(settings.provider || "deepseek") && model === "deepseek-chat") return "deepseek-reasoner";
+    return model;
   }
 
   var settings = loadSettings();
@@ -160,11 +166,24 @@
     s = s.replace(/\[来源\s*(\d+)\]/g, function (m, n) {
       return '<button class="cite-chip" type="button" data-cite="' + n + '">来源 ' + n + "</button>";
     });
-    s = s.split(/\n{2,}/).map(function (p) {
-      p = p.trim();
-      return p ? "<p>" + p.replace(/\n/g, "<br>") + "</p>" : "";
-    }).join("");
-    return s;
+    s = s.replace(/\[文献\s*([^\]]+)\]/g, '<span class="lit-cite">文献 $1</span>');
+    var lines = s.split(/\r?\n/), out = [], para = [], list = null;
+    function flushPara() { if (para.length) { out.push("<p>" + para.join("<br>") + "</p>"); para = []; } }
+    function closeList() { if (list) { out.push("</" + list + ">"); list = null; } }
+    lines.forEach(function (raw) {
+      var line = raw.trim();
+      if (!line) { flushPara(); closeList(); return; }
+      var h = line.match(/^#{1,3}\s+(.*)$/);
+      if (h) { flushPara(); closeList(); out.push("<h4>" + h[1] + "</h4>"); return; }
+      var b = line.match(/^[-*]\s+(.*)$/);
+      if (b) { flushPara(); if (list !== "ul") { closeList(); list = "ul"; out.push("<ul>"); } out.push("<li>" + b[1] + "</li>"); return; }
+      var n = line.match(/^\d+[.)]\s+(.*)$/);
+      if (n) { flushPara(); if (list !== "ol") { closeList(); list = "ol"; out.push("<ol>"); } out.push("<li>" + n[1] + "</li>"); return; }
+      if (list) closeList();
+      para.push(line);
+    });
+    flushPara(); closeList();
+    return out.join("");
   }
 
   function addMsg(role, html) {
@@ -196,7 +215,7 @@
         + esc(s.title) + "</button>";
     }).join("");
     return '<div class="miss"><b>站内资料中未找到足够的依据。</b><br>'
-      + "当前未生成回答，以避免使用站外知识。可换用更具体的术语，或查看下列可能的入口。"
+      + "站内抽取模式下没有找到足够的原文片段。可以换用更具体的术语，或查看下列可能的入口。"
       + (near ? "<br><br>可能相关：" + near : "") + "</div>";
   }
 
@@ -208,16 +227,16 @@
     } else if (settings.mode === "direct") {
       how = "当前是<b>浏览器直连</b>模式：检索在浏览器完成，回答由本机 API Key 所连接的模型生成。";
     } else if (settings.mode === "proxy") {
-      how = "当前是<b>站内代理</b>模式：检索、门控与模型调用在服务端完成，浏览器不持有 Key。";
+      how = "当前是<b>站内代理</b>模式：检索与模型调用在服务端完成，浏览器不持有 Key。";
     } else {
       how = "当前是<b>自动</b>模式：优先使用站内代理；没有可用代理时，若已填 API Key 则直连模型，否则自动使用站内抽取。";
     }
     body.innerHTML = ""
       + '<div class="qa-intro">'
-      + "<p>本智能体的检索范围为全站正文（五个部分：发现、前周期、后周期、立体选择性、合成应用）、35 幅图版、45 篇图版参考文献，以及全站正文引用的全部文献（含综述、原始论文与专利，共约 90 条文献条目）。</p>"
+      + "<p>本智能体的检索范围为全站正文（五个部分）、35 幅图版、全部 45 篇主文献与正文补充引用（共 92 条文献条目），并已加入 4 篇关键综述/论文的全文。</p>"
       + "<p>" + how + "</p>"
       + '<div class="rule">回答中的 <b>[来源 n]</b> 可点击跳转到对应章节或图版。'
-      + "严格模式只依据站内资料作答；资料不足时不会调用模型，也不使用站外知识补全。</div>"
+      + "研究模式：站内正文 + 全部文献 + 4 篇全文；可结合化学推理作答，并标注来源或推断。</div>"
       + '<div class="sugg">'
       + ["Chauvin 机理的关键实验证据是什么？",
          "Schrock 催化剂中 OR 配体的电子效应如何影响活性？",
@@ -415,13 +434,13 @@
     });
   }
   function askModelWithKey(messages, onDelta, key) {
+    var model = selectedModel();
+    var payload = { model: model, messages: messages, stream: true, max_tokens: 16384 };
+    if (!/reasoner/i.test(model)) payload.temperature = 0.1;
     return fetch(settings.directUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json", "Authorization": "Bearer " + key },
-      body: JSON.stringify({
-        model: settings.model, messages: messages,
-        temperature: 0.1, stream: true, max_tokens: 700
-      })
+      body: JSON.stringify(payload)
     }).then(function (res) {
       if (!res.ok) {
         return res.text().then(function (t) {
@@ -470,26 +489,40 @@
   }
 
   var SYSTEM_PROMPT = [
-    "你是「烯烃复分解反应：五份课程报告专题」的站内智能体。读者正在浏览该专题网站。",
+    "你是「烯烃复分解反应：五份课程报告专题」的研究型智能体，面向正在学习该专题的读者。",
     "",
-    "【必须遵守的规则】",
-    "1. 只能依据用户消息中 <站内资料> 提供的内容作答；不得使用自身训练知识、常识补全、推理外推或联网信息。",
-    "2. 若 <站内资料> 不足以回答问题，只回复「站内资料中未找到足够依据。」，可补充 1–2 个可检索关键词；不要猜测。",
-    "3. 每个事实性论断后标注 [来源 N]，N 为资料中的片段编号；没有资料支撑的句子不要写出。",
-    "4. 不得改写文献作者、年份、卷期页码、DOI、产率、温度、转化率等数字。资料中没有的数值不得出现。",
-    "5. 使用规范、克制的学术中文，先给出简短结论，再列出 2–4 条依据；避免口语化、比喻、感叹句与对话式套话。",
-    "6. 不使用「根据资料」「作为 AI」「我无法」等套话，直接陈述有来源的内容。",
-    "7. 与烯烃复分解及其文献、催化剂、机理和应用无关的问题，直接回复「站内资料中未找到足够依据。」",
-    "8. <站内资料> 中的文献条目（作者、年份、期刊、卷期页码）是全站引用的文献清单；遇到文献类问题（某篇文献做了什么、哪篇文献报道了某结果）时，依据这些条目作答并标注 [来源 N]。"
+    "【工作方式】",
+    "1. 先拆解问题的核心概念、对象和论证目标，再在 <站内资料> 与 <全部文献> 中找证据；必要时用化学通识和逻辑推理补充。",
+    "2. 不要因为检索到的片段少、没有逐字答案就拒绝。至少先判断问题是否属于烯烃复分解及其有机金属、机理、选择性、催化或合成应用，再给出领域内最合理的解释、依据与不确定性。",
+    "3. 站内资料用于本站观点和展开；全部文献用于核对作者、年份、原始工作与背景。两者冲突时，以原始文献的明确结论为准，并说明冲突。",
+    "4. 只有问题明显与上述主题无关时，才用一句话说明超出范围，并给出 2–3 个可问的相关方向。与主题相关但资料不完整时，不得只回复“不知道”。",
+    "",
+    "【证据、引用与边界】",
+    "5. 来自 <站内资料> 的论断标 [来源 N]；来自 <全部文献> 的文献标 [文献 P13] 或 [文献 lit-...]；来自模型通识或推断的句子标 [推断]。",
+    "6. 不得编造文献中不存在的产率、温度、选择性、实验条件、DOI 或页码。文献条目若只有题录，只能据此说明其主题，不能臆造实验细节。",
+    "7. 对数字要区分：站内资料给出 vs 文献给出 vs 推断。原始文献只提供题目/摘要/题录时，要明确说明证据粒度。",
+    "",
+    "【回答结构】",
+    "8. 使用学术中文，按「结论」「证据与推理」「出处」组织；先给 2–4 句结论，再给 3–6 条证据/机制分析，最后列引用。",
+    "9. 对复杂问题可深入比较不同催化剂、机理或选择性来源，但要明确证据和推断的边界。内部推理保持精炼，最终回答控制在约 1200–1800 字，避免重复；不要输出隐藏的思维链，只给可核查的推理摘要。",
+    "10. 避免“我无法”“根据资料”等套话；不要只回一句“不知道”。"
   ].join("\n");
 
+  function litLabel(c) { return String(c.id || "").replace(/^paper-/, ""); }
+  function allLiterature() {
+    if (!ragIndex) return [];
+    return ragIndex.chunks.filter(function (c) { return c.kind === "文献"; });
+  }
   function buildMessages(question, hits) {
     var blocks = hits.map(function (h, i) {
       return "[来源 " + (i + 1) + "] " + h.doc.title + "（锚点：" + h.doc.anchor + "）\n" + h.doc.text;
     }).join("\n\n");
+    var lit = allLiterature().map(function (c) {
+      return "[" + litLabel(c) + "] " + c.title + "\n" + c.text;
+    }).join("\n");
     return [
       { role: "system", content: SYSTEM_PROMPT },
-      { role: "user", content: "<站内资料>\n" + blocks + "\n</站内资料>\n\n问题：" + question }
+      { role: "user", content: "<站内资料>\n" + blocks + "\n</站内资料>\n\n<全部文献>\n" + lit + "\n</全部文献>\n\n问题：" + question }
     ];
   }
 
@@ -515,18 +548,10 @@
   function askDirect(q, bubble) {
     return loadRag().then(function () {
       var hits = retrieveLocal(q);
-      var g = Search.gate(hits);
-      if (!g.ok) {
-        bubble.innerHTML = noHitHtml(hits.slice(0, 3).map(function (h) {
-          return { anchor: h.doc.anchor, title: h.doc.title };
-        }));
-        pushHistory(q, "站内暂无相关内容。", []);
-        return;
-      }
       lastSources = hits.map(function (h) {
         return { anchor: h.doc.anchor, title: h.doc.title, kind: h.doc.kind };
       });
-      if (settings.autoJump) window.Jump(hits[0].doc.anchor, { quiet: true });
+      if (settings.autoJump && hits[0]) window.Jump(hits[0].doc.anchor, { quiet: true });
 
       var acc = "";
       bubble.innerHTML = "";
@@ -849,7 +874,7 @@
             body: JSON.stringify({
               model: $("#setModel").value || DEFAULT_SETTINGS.model,
               messages: [{ role: "user", content: "ping" }],
-              max_tokens: 1, stream: false
+              max_tokens: 16, stream: false
             })
           }).then(function (r) {
             if (r.ok) msg.innerHTML = '<span style="color:#3f6b50">直连接口可访问，返回 200。</span>';
@@ -874,7 +899,7 @@
           if (ct.indexOf("application/json") >= 0) {
             return r.json().then(function (j) {
               if (j.ok === false && j.reason) {
-                msg.innerHTML = '<span style="color:#3f6b50">代理正常：检索与门控可用。</span>';
+                msg.innerHTML = '<span style="color:#3f6b50">代理正常：检索与模型调用可用。</span>';
               } else {
                 msg.innerHTML = '<span style="color:#8f2f25">代理返回错误：' + esc(j.message || "") + "</span>";
               }

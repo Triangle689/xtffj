@@ -1,11 +1,10 @@
 ﻿/* ===========================================================================
    functions/api/ask.js — Cloudflare Pages Function：站内问答代理
    ---------------------------------------------------------------------------
-   浏览器只发问题；检索、命中判定、拼上下文、调用 DeepSeek 全部在这边完成。
+   浏览器只发问题；检索、拼上下文、调用 DeepSeek 全部在这边完成。
    这样客户端既拿不到 Key，也无法伪造上下文去骗 Key。
 
    POST /api/ask   { q: string }
-   200 application/json  → { ok:false, reason, suggestions:[{anchor,title}] }  未命中
    200 text/event-stream → event: meta {ok:true, sources:[…]}  +  data: {delta}
    4xx/5xx application/json → { ok:false, error, message }
 
@@ -14,11 +13,11 @@
      DEEPSEEK_MODEL    可选，默认 deepseek-chat
    =========================================================================== */
 
-import { buildIndex, search, gate } from "../lib/search.mjs";
+import { buildIndex, search } from "../lib/search.mjs";
 import { buildMessages } from "../lib/prompt.mjs";
 
 const MAX_Q = 300;
-const TOP_K = 5;
+const TOP_K = 10;
 const UPSTREAM = "https://api.deepseek.com/chat/completions";
 
 /* 索引缓存：每个 isolate 只从 ASSETS 取一次 rag-index.json */
@@ -104,17 +103,6 @@ export async function onRequestPost({ request, env }) {
   }
 
   const hits = search(store.idx, q, TOP_K);
-  const g = gate(hits);
-
-  if (!g.ok) {
-    return json({
-      ok: false,
-      reason: g.reason,
-      question: q,
-      suggestions: hits.slice(0, 3).map((h) => ({ anchor: h.doc.anchor, title: h.doc.title })),
-    });
-  }
-
   const sources = hits.map((h) => ({
     anchor: h.doc.anchor,
     title: h.doc.title,
@@ -122,13 +110,15 @@ export async function onRequestPost({ request, env }) {
   }));
 
   /* ---------- 6. 调 DeepSeek（流式） ---------- */
+  const model = env.DEEPSEEK_MODEL || "deepseek-reasoner";
+  const literature = store.chunks.filter((c) => c.kind === "文献");
   const payload = {
-    model: env.DEEPSEEK_MODEL || "deepseek-chat",
-    messages: buildMessages(q, hits),
-    temperature: 0.1,
+    model,
+    messages: buildMessages(q, hits, literature),
     stream: true,
-    max_tokens: 700,
+    max_tokens: 16384,
   };
+  if (!/reasoner/i.test(model)) payload.temperature = 0.1;
 
   const upstream = await fetch(UPSTREAM, {
     method: "POST",
