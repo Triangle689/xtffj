@@ -63,6 +63,7 @@
     if (i === cur && !opts.force) return;
     cur = i;
     if (window.__glossClose) window.__glossClose();
+    var _rp = root.querySelector('[data-ru9pop]'); if (_rp) _rp.hidden = true;
     paint();
     if (!opts.silent) {
       try { history.replaceState(null, '', '#act-4/' + (cur + 1)); }
@@ -74,6 +75,8 @@
     if (active) return;
     active = true;
     docEl.classList.add('deck4');
+    var tb = document.querySelector('.topbar');
+    if (tb) docEl.style.setProperty('--deck-top', Math.round(tb.getBoundingClientRect().height) + 'px');
     paint();
     requestAnimationFrame(fitStage);
   }
@@ -82,6 +85,7 @@
     if (!active) return;
     active = false;
     docEl.classList.remove('deck4');
+    docEl.style.removeProperty('--deck-top');
     if (stage) stage.style.transform = '';
   }
 
@@ -93,11 +97,16 @@
     if (!stage || !active) return;
     stage.style.transform = '';
     var vh = window.innerHeight;
-    var cy = vh / 2;
-    var sr = stage.getBoundingClientRect();
-    if (!sr.height) return;
-    var limit = vh - 44; /* 底部仅保留 HUD 控件区，正文不被遮挡 */
-    var scale = 1;
+    var top = parseFloat(getComputedStyle(docEl).getPropertyValue('--deck-top')) || 0;
+    var availH = Math.max(1, vh - top);
+    var sw = stage.offsetWidth;
+    var sh = stage.offsetHeight;
+    if (!sw || !sh) return;
+    var cy = top + availH / 2;
+    var limit = vh - 44; /* 底部保留 HUD 控件区，正文不被遮挡 */
+    /* 先让 1600×900 的整张舞台放进「顶栏以下」的可见区域 */
+    var scale = Math.min(1, window.innerWidth / sw, availH / sh);
+    /* 再检查每页内容，必要时继续缩小，保证正文不压到 HUD */
     slides.forEach(function (s) {
       if (s.classList.contains('d4-s12')) return; /* 满屏图页自适配 */
       var r = s.getBoundingClientRect();
@@ -107,10 +116,9 @@
         var b = nodes[i].getBoundingClientRect().bottom - r.top;
         if (b > bottom) bottom = b;
       }
-      var absBottom = sr.top + bottom;
-      if (absBottom > limit) {
-        var denom = absBottom - cy;
-        if (denom > 0) scale = Math.min(scale, (limit - cy) / denom);
+      if (bottom > sh / 2) {
+        var s2 = (limit - cy) / (bottom - sh / 2);
+        scale = Math.min(scale, s2);
       }
     });
     if (scale < 0.999) {
@@ -199,12 +207,16 @@
     var k = e.key;
 
     if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown') {
-      e.preventDefault(); go(cur + 1);
+      e.preventDefault();
+      if (cur >= total - 1) { location.hash = '#act-5'; return; }
+      go(cur + 1);
     } else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') {
-      e.preventDefault(); go(cur - 1);
+      e.preventDefault();
+      if (cur <= 0) { location.hash = '#act-3'; return; }
+      go(cur - 1);
     } else if (k === ' ' || k === 'Spacebar') {
       var onControl = t && t.closest && t.closest('button, a, [role="button"]');
-      if (!onControl) { e.preventDefault(); go(cur + 1); }
+      if (!onControl) { e.preventDefault(); if (cur >= total - 1) { location.hash = '#act-5'; return; } go(cur + 1); }
     } else if (k === 'Home') {
       e.preventDefault(); go(0);
     } else if (k === 'End') {
@@ -427,6 +439,22 @@
   document.addEventListener('click', function (e) {
     if (origPop && !origPop.hidden && !e.target.closest('[data-orig]') && !e.target.closest('[data-origpop]')) closeOrig();
   });
+
+  /* ---------------------------------------------------------------- Ru-9 结构弹窗（P21 互动） */
+  var ru9Btn = root.querySelector('[data-ru9]');
+  var ru9Pop = root.querySelector('[data-ru9pop]');
+  if (ru9Btn && ru9Pop) {
+    ru9Btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      ru9Pop.hidden = !ru9Pop.hidden;
+    });
+    ru9Pop.addEventListener('click', function () { ru9Pop.hidden = true; });
+    document.addEventListener('click', function (e) {
+      if (ru9Pop.hidden) return;
+      if (e.target.closest('[data-ru9]') || e.target.closest('[data-ru9pop]')) return;
+      ru9Pop.hidden = true;
+    });
+  }
 
   /* ---------------------------------------------------------------- 初始化 */
   var first = indexFromHash(location.hash);

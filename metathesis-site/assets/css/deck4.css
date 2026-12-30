@@ -37,16 +37,16 @@
 #act-4 .d4-teaser__main .btn { margin-top: 22px; }
 
 /* ---------------------------------------------------------------- 幻灯片模式 */
-html.deck4 { overflow: hidden !important; }
-html.deck4 body { overflow: hidden !important; height: 100vh !important; }
-html.deck4 body > *:not(main):not(#gloss-pop) { display: none !important; }
+html.deck4 { --deck-top: 64px; overflow: hidden !important; }
+html.deck4 body { overflow: hidden !important; height: 100vh !important; zoom: 1 !important; }
+html.deck4 body > *:not(main):not(#gloss-pop):not(.topbar):not(.search-layer):not(.atlas-layer):not(.drawer):not(.drawer-scrim):not(.mobile-menu) { display: none !important; }
 html.deck4 main { padding-top: 0 !important; height: 100vh; overflow: hidden; }
 html.deck4 main > *:not(#act-4) { display: none !important; }
 
 html.deck4 #act-4 {
-  /* 版面单位：1600×900 舞台的 1/1600；超过 1600 宽时不再放大（保持 36 px 键长） */
+  /* 版面单位：1600×900 舞台的 1/1600；舞台放在顶部导航栏之下 */
   --px: min(calc(min(100vw, 177.7778vh) / 1600), 1px);
-  position: fixed; inset: 0; z-index: 900; display: block;
+  position: fixed; left: 0; right: 0; top: var(--deck-top); bottom: 0; z-index: 90; display: block;
   background: var(--page-bg);
   overflow: hidden;
   cursor: default;
@@ -578,10 +578,24 @@ html.deck4 #act-4 .gloss-term { border-bottom: 2px dotted var(--coral-ink); }
 html.deck4 #act-4 .gloss-term:hover, html.deck4 #act-4 .gloss-term:focus-visible { color: var(--coral-ink); background: rgba(244, 114, 48, .10); }
 
 /* rev7：P5 改为 Scheme 13（Mo 二酚盐 RORCM）；P21 用王溯等 2020 图式 2 讲机理 */
-#act-4 .d4-fig--s13 { width: calc(840 * var(--px)); }
-#act-4 .d4-img-s13 { width: calc(800 * var(--px)); }
+#act-4 .d4-fig--s13 { width: calc(1000 * var(--px)); }
+#act-4 .d4-img-s13 { width: calc(960 * var(--px)); }
 #act-4 .d4-ks { display: flex; align-items: flex-start; gap: calc(16 * var(--px)); }
-#act-4 .d4-fig--ks2 { width: calc(560 * var(--px)); }
-#act-4 .d4-img-ks2 { width: calc(528 * var(--px)); }
+#act-4 .d4-fig--ks2 { width: calc(840 * var(--px)); }
+#act-4 .d4-img-ks2 { width: calc(808 * var(--px)); }
 #act-4 .d4-fig--ks9 { width: calc(250 * var(--px)); }
 #act-4 .d4-img-ks9 { width: calc(218 * var(--px)); }
+
+
+/* P21：文字精简、重点句、Ru-9 弹窗 */
+#act-4 .d4-ks__text { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: calc(16 * var(--px)); }
+#act-4 .d4-ks__key { margin: 0; padding: calc(12 * var(--px)) calc(18 * var(--px)); border-left: calc(6 * var(--px)) solid var(--coral); background: rgba(255, 255, 255, .62); font: 600 calc(36 * var(--px))/1.55 var(--serif); color: var(--ink); }
+#act-4 .d4-ks__btn { border: 1px solid var(--rule); background: var(--paper-2); padding: calc(10 * var(--px)) calc(24 * var(--px)); font: 600 calc(28 * var(--px))/1.2 var(--sans); color: var(--ink); border-radius: 999px; cursor: pointer; }
+#act-4 .d4-ks__btn:hover { border-color: var(--ink); }
+#act-4 .d4-ks__pop { z-index: 30; }
+
+/* P23：Nguyen 2016 Fig. 1B,C 主图，文字精简 */
+#act-4 .d4-s23 { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: calc(14 * var(--px)); }
+#act-4 .d4-s23 .d4-fig--s23 { width: calc(1200 * var(--px)); max-width: 100%; }
+#act-4 .d4-s23 .d4-fig--s23 img { width: 100%; max-width: 100%; height: auto; }
+#act-4 .d4-s23 .d4-s19__lead { margin: 0; font-size: calc(31 * var(--px)); padding: calc(6 * var(--px)) calc(20 * var(--px)); }
