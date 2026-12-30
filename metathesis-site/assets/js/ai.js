@@ -190,7 +190,7 @@
     var wrap = document.createElement("div");
     wrap.className = "msg " + role;
     wrap.innerHTML = '<div class="who">' + (role === "user" ? "你" : "智能体") + "</div>"
-      + '<div class="bubble">' + html + "</div>";
+      + '<div class="bubble"' + (role === "user" ? ' style="background:#1d3557;color:#fff"' : '') + '>' + html + "</div>";
     $("#aiBody").appendChild(wrap);
     scrollBottom();
     return wrap;

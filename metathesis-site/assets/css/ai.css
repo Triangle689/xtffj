@@ -75,7 +75,7 @@
 }
 .msg .bubble { font-size: 14px; line-height: 1.8; color: var(--ink-2); }
 .msg.user .bubble {
-  background: var(--navy); color: #fff; border-radius: 13px 13px 4px 13px;
+  background: #1d3557; color: #fff; border-radius: 13px 13px 4px 13px;
   padding: 10px 14px; display: inline-block; max-width: 92%;
 }
 .msg.bot .bubble {
