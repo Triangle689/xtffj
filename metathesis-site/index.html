@@ -29,7 +29,21 @@ html { overflow-x: clip; }
 
 .topbar { left: 0; right: 0; width: 100%; }
 .brand { display: flex; align-items: center; height: 64px; }
-</style></head>
+
+/* responsive/flow normalisation */
+body { zoom: 1 !important; }
+.topbar { position: relative !important; left: auto !important; right: auto !important; width: 100% !important; }
+html { scroll-padding-top: 16px; }
+.merged-deck { padding-top: 0 !important; height: 100vh !important; }
+.merged-deck__frame { height: 100vh !important; }
+@media (max-width: 640px) { .merged-deck { padding-top: 0 !important; } .merged-deck__frame { height: 100vh !important; } }
+.to-top { display: none !important; }
+#act-1 .stage__tabs { top: 0 !important; }
+#act-1 .stage__panel { scroll-margin-top: 16px !important; }
+#act-3 .r03-slide { padding-top: calc(var(--r03-pad) + 8px) !important; }
+#act-1 img, #act-3 img { max-width: 100%; height: auto; }
+</style>
+<link rel="stylesheet" href="assets/css/act1-deck.css"></head>
 <body id="top" class="mode-atlas">
 <a class="skip-link" href="#main">跳到正文</a>
 
@@ -173,7 +187,7 @@ body.mode-atlas #act-1 p { display: block !important; }
       <section aria-labelledby="stage-title">
         <div class="content-sub reveal">
           <h3 id="stage-title">路线图：四个阶段</h3>
-          <p>左侧为四个阶段索引；点击可定位到对应阶段。</p>
+          <p>阶段索引；点击可定位到对应阶段。</p>
         </div>
 
         <div class="stage reveal" data-stage>
@@ -7476,7 +7490,6 @@ body.mode-atlas #act-3 .r03-slide { min-height: 100vh; }
             <ul class="d4-list">
               <li>手性二酚盐形成刚性手性口袋；t-Bu 提供大<strong>空阻</strong>。</li>
               <li>烯烃只能从背离 t-Bu 的一面接近（中间体模型 I）→ 仅生成一种非对映体金属杂环丁烷。</li>
-              <li>开环即得单一对映体：<strong class="d4-em">5 元环 93% 收率，&gt;99:1 er</strong>；k<sub>rel</sub> &gt; 50。</li>
             </ul>
           </div>
         </div>
@@ -7492,9 +7505,6 @@ body.mode-atlas #act-3 .r03-slide { min-height: 100vh; }
           <div>
             <ul class="d4-list d4-list--tight">
               <li>手性 Mo 二酚盐 Mo-3a / Mo-3c 催化对映选择性 RORCM：环张力释放、五元环 → 六元环重排推动反应。</li>
-              <li>a) 环戊烯醇 → 叔高烯丙基硅醚：<strong class="d4-em">94% 收率，98:2 er</strong>（Mo-3c，5.0 mol%）。</li>
-              <li>b) 双环骨架（africanol 中间体）：<strong class="d4-em">97% 收率，93.5:6.5 er</strong>（Mo-3a，3.0 mol%）。</li>
-              <li>c) 2,2-二取代二氢吡喃（tipranavir 片段）：<strong class="d4-em">95% 收率，95.5:4.5 er</strong>（Mo-3a，5.0 mol%）。</li>
             </ul>
           </div>
         </div>
@@ -7871,8 +7881,6 @@ body.mode-atlas #act-3 .r03-slide { min-height: 100vh; }
           </figure>
           <div>
             <ul class="d4-list">
-              <li>Z-59（&gt;98:2 Z:E）+ 60 → Z-61；E-59 → E-61。</li>
-              <li>1.0 mol% Ru-9，Z-丁烯 5–10 equiv。</li>
               <li>底物构型被<strong>原样传递</strong>：<strong class="d4-em">Z→Z，E→E</strong>。</li>
               <li>12–18 元 E-大环：<strong class="d4-em">&gt;99% E</strong>。</li>
             </ul>
@@ -7883,23 +7891,21 @@ body.mode-atlas #act-3 .r03-slide { min-height: 100vh; }
       <article class="d4-slide" data-d4-slide>
         <header class="d4-h"><h2>构型保持 ②：立体化学的起源（王溯等，2020）</h2></header>
         <div class="d4-body d4-s17">
-          <div class="d4-ks">
-            <figure class="d4-fig d4-fig--ks2">
-              <img class="d4-img-ks2" src="assets/deck4/scheme2-cn.png" width="1072" height="759" alt="王溯等（2020）图式 2：钌杂环丁烷的排列决定产物构型；E 路径经反式排列（II）得 E-烯烃，Z 路径经顺式排列（IV）得 Z-烯烃。" loading="lazy">
-              <figcaption>王溯等, <i>有机化学</i> <b>2020</b>, 40, 2725, 图式 2（钌催化烯烃复分解的立体选择性机理）。</figcaption>
-            </figure>
-            <figure class="d4-fig d4-fig--ks9">
-              <img class="d4-img-ks9" src="assets/deck4/ru9.png" width="1018" height="651" alt="二硫醇盐 Ru 催化剂 Ru-9：NHC 与螯合二硫醇盐配位，并带邻位异丙氧基苯亚甲基。" loading="lazy">
-              <figcaption>Ru-9（同文表 8；原始文献：Koh et al., <i>Nature</i> <b>2015</b>, 517, 181）。</figcaption>
-            </figure>
-          </div>
-          <div>
+          <figure class="d4-fig d4-fig--ks2">
+            <img class="d4-img-ks2" src="assets/deck4/scheme2-cn.png" width="1072" height="759" alt="王溯等（2020）图式 2：钌杂环丁烷的排列决定产物构型；E 路径经反式排列（II）得 E-烯烃，Z 路径经顺式排列（IV）得 Z-烯烃。" loading="lazy">
+            <figcaption>王溯等, <i>有机化学</i> <b>2020</b>, 40, 2725, 图式 2（钌催化烯烃复分解的立体选择性机理）。</figcaption>
+          </figure>
+          <div class="d4-ks__text">
             <ul class="d4-list d4-list--tight">
-              <li>王溯等（图式 2）：产物的 Z/E 由钌杂环丁烷的排列决定——顺式排列（IV）→ Z；反式排列（II）→ E。</li>
-              <li>构型保持：Z 底物经顺式路径回到 Z，E 底物经反式路径回到 E；环加成前后取代基的顺/反关系没有改变。</li>
-              <li>该综述指出：要得到单一构型，须把烯烃与钌卡宾的配位限制在一侧，环加成后的钌环须为全顺式或全反式排列。</li>
-              <li>Ru-9（二硫醇盐 Ru）即满足这一要求：Z-59 / E-59 分别只给 Z-61 / E-61。</li>
+              <li>王溯等图式 2：顺式排列（IV）→ Z；反式排列（II）→ E。</li>
+              <li>构型保持：Z 底物沿顺式路径回到 Z，E 底物沿反式路径回到 E。</li>
             </ul>
+            <p class="d4-ks__key">要得到单一构型，须把烯烃与钌卡宾的配位限制在一侧，环加成后的钌环须为全顺式或全反式排列。</p>
+            <button type="button" class="d4-ks__btn" data-ru9 aria-haspopup="dialog">点击查看 Ru-9 结构</button>
+            <div class="d4-origpop d4-ks__pop" data-ru9pop hidden>
+              <img src="assets/deck4/ru9.png" width="1018" height="651" alt="二硫醇盐 Ru 催化剂 Ru-9：NHC 与螯合二硫醇盐配位，并带邻位异丙氧基苯亚甲基。">
+              <p>Ru-9（王溯等, <i>有机化学</i> 2020, 40, 2725, 表 8；原始文献：Koh et al., <i>Nature</i> 2015, 517, 181）。</p>
+            </div>
           </div>
         </div>
       </article>
@@ -7913,7 +7919,6 @@ body.mode-atlas #act-3 .r03-slide { min-height: 100vh; }
           </figure>
           <div>
             <ul class="d4-list">
-              <li>Mo-1d：去除邻位取代基 → <strong class="d4-em">E:Z 89:11</strong>；20 equiv → <strong class="d4-em">93:7</strong>。</li>
               <li>多数底物 <strong class="d4-em">E:Z &gt;98:2</strong>，收率 54–95%。</li>
             </ul>
           </div>
@@ -8439,11 +8444,13 @@ body.mode-atlas #act-3 .r03-slide { min-height: 100vh; }
 </button>
 
 
-<script src="assets/js/site.js" defer></script><script src="assets/js/act1-report.js" defer></script><script src="assets/js/glossary.js" defer></script>
+<script src="assets/js/site.js" defer></script><script src="assets/js/act1-report.js" defer></script><script src="assets/js/act1-reveal.js" defer></script><script src="assets/js/glossary.js" defer></script>
 <script src="assets/js/v3.js" defer></script>
 <script src="assets/js/r03-deck.js" defer></script><script src="assets/js/merge-act3-gate.js" defer></script><script src="assets/js/search.js" defer></script>
 <script src="assets/js/rag-data.js" defer></script>
 <script src="assets/js/ai.js" defer></script>
 <script src="assets/js/deck4.js" defer></script>
+<script src="assets/js/act1-deck.js" defer></script>
+<script src="assets/js/nav-sync.js" defer></script>
 </body>
 </html>
